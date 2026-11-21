@@ -1,0 +1,3 @@
+archived now: 17 | cap: 100
+cap check raised as expected: 17 archived SQE fixture builds reached the cap of 17: run the full reset in docs/environment.md section 1, then `run_api_tests.ps1 seed`
+archived after check (unchanged): 17

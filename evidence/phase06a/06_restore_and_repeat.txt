@@ -1,0 +1,18 @@
+# state left by run 2, then restore 2026-11-21T14:48:13Z
+before restore: "allocations": 1,
+before restore: "stock_allocated": 12.0
+before restore: "allocations": 0,
+before restore: "stock_allocated": 0.0
+before restore: FIXTURE NOT AT BASELINE
+restore: FIXTURE AT BASELINE (exit 0)
+run 3: PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_01_manager_can_read_build
+run 3: PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_02_viewer_can_read_build
+run 3: PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_03_viewer_cannot_allocate
+run 3: PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_04_manager_allocates_valid_quantity
+run 3: PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_05_zero_quantity_rejected
+run 3: PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_06_quantity_above_available_rejected
+run 3: PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_07_allocation_persisted_and_read_back
+run 3: PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_08_repeated_allocation_behaviour
+run 3: ============================== 8 passed in 52.23s ==============================
+final restore: FIXTURE AT BASELINE
+final verify: FIXTURE AT BASELINE (exit 0)

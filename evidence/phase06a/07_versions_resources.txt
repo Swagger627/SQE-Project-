@@ -1,0 +1,22 @@
+# Environment and versions, 2026-11-21T14:50:01Z
+InvenTree API: InvenTree 1.7.3 apiVersion 570
+test image: python 3.14.10
+pytest                                       9.1.1
+pytest-django                                4.14.0
+requests                                     2.34.2
+docker: 29.8.0
+app containers:
+inventree-proxy caddy:alpine Up 17 minutes (healthy)
+inventree-worker inventree/inventree:1.7.3 Up 6 minutes (healthy)
+inventree-server inventree/inventree:1.7.3 Up 16 minutes (healthy)
+inventree-db postgres:17 Up 17 minutes (healthy)
+inventree-cache redis:7-alpine Up 17 minutes (healthy)
+container memory:
+inventree-proxy 14.01MiB / 7.381GiB
+inventree-worker 661.2MiB / 7.381GiB
+inventree-server 577.9MiB / 7.381GiB
+inventree-db 75.61MiB / 7.381GiB
+inventree-cache 8.473MiB / 7.381GiB
+host RAM free 0.89 / 15.25 GB
+C: free 20.92 GB
+D: free 63.68 GB

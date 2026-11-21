@@ -1,0 +1,23 @@
+# Environment, versions and resources, 2026-11-21T17:00:25Z
+InvenTree API: InvenTree 1.7.3 apiVersion 570
+test image: python 3.14.10
+pytest                                       9.1.1
+requests                                     2.34.2
+commands: ./scripts/run_api_tests.ps1 selfcheck | test | restore | verify
+app containers:
+inventree-proxy Up 2 hours (healthy)
+inventree-worker Up 2 hours (healthy)
+inventree-server Up 2 hours (healthy)
+inventree-db Up 2 hours (healthy)
+inventree-cache Up 2 hours (healthy)
+inventree-proxy 14.45MiB / 7.381GiB
+inventree-worker 987.5MiB / 7.381GiB
+inventree-server 741.9MiB / 7.381GiB
+inventree-db 75.39MiB / 7.381GiB
+inventree-cache 7.48MiB / 7.381GiB
+host RAM free 2.67 / 15.25 GB
+C: free 21.04 GB
+SQE record accumulation (InvenTree forbids deleting COMPLETE builds):
+  archived SQE builds (BO95xx) 17
+  SQE assembly outputs 17
+  demo builds untouched 28

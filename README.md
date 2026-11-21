@@ -18,9 +18,9 @@ SE3002 Software Quality Engineering, Final Project, Fall 2026. Group of three st
 | Path | Owner | Contents |
 |---|---|---|
 | `upstream/` | **Upstream (not our work)** | Unmodified InvenTree backend source pinned to the commit above, plus its manifest. See [upstream/BASELINE.md](upstream/BASELINE.md). |
-| `scripts/` | Team | Our helper scripts (`verify_upstream.py`, `run_team_tests.ps1`) |
+| `scripts/` | Team | Our helper scripts (`verify_upstream.py`, `run_team_tests.ps1`, `run_api_tests.ps1`) |
 | `docker/test/` | Team | Minimal test image (official 1.7.3 image plus test tools) |
-| `tests/team/` | Team | **Our own tests**, created when testing starts. Upstream tests live under `upstream/` and earn no marks. |
+| `tests/team/` | Team | **Our own tests**: `unit/` (Student 1), `api/` (Student 2: fixture, seed and API tests), `mutation/`. Upstream tests live under `upstream/` and earn no marks. |
 | `docs/` | Team | Project documents: requirements, business rules, test basis, traceability, environment and the AI-use log. Further documents are added when written. |
 | `evidence/` | Team | Curated evidence that is committed (reports and screenshots referenced by the final report). Temporary tool output goes to `out/`, which is ignored by Git. |
 | `local/` | Not committed | Machine-specific scratch setup (Docker env, test accounts) |
@@ -36,9 +36,15 @@ SE3002 Software Quality Engineering, Final Project, Fall 2026. Group of three st
 
 ## Current phase
 
-**Phase 05B: test management foundation.** The baseline was imported in Phase 04A, and the test
+**Phase 06B: W2 API integration (Student 2).** The baseline was imported in Phase 04A, and the test
 environment was checked in Phase 04B (one feasibility test module, 2 tests; evidence in
-`evidence/phase04b/`). The test basis (05A) and test management (05B) are documented:
+`evidence/phase04b/`). The test basis (05A) and test management (05B/05C) are documented. Phase 06A
+added a repeatable SQE fixture (roles, users, records) and 8 W1 API tests. Phase 06B adds 10 W2 API
+tests (output completion, finish, stock consumption read-back, rejected finishes, over-allocation
+options, role decisions) and a restore self-check; checkpoint 06B-C capped the archived fixture builds
+(a known InvenTree limitation, see docs/environment.md §3) and audited the 20 role decisions. W1+W2: 18/18 passed (evidence in
+`evidence/phase06a/` and `evidence/phase06b/`; commands in
+[docs/environment.md](docs/environment.md#3-api-tests-and-test-data-student-2-area)).
 
 | Document | Contents |
 |---|---|
@@ -53,8 +59,9 @@ environment was checked in Phase 04B (one feasibility test module, 2 tests; evid
 | [docs/traceability.md](docs/traceability.md) | Traceability matrix (FR, BR, risk, technique, tests) and the provisional 59-function inventory |
 | [docs/environment.md](docs/environment.md) | How to run the application, reset it, and run our tests |
 
-The full test suites have not been written yet. All results except the 2 feasibility tests are
-PENDING.
+Executed so far: 2 feasibility unit tests and 18 API tests (W1 and W2). Requirements coverage
+(GQM-01) is still **0/12 fully verified**: 10/12 are partially tested and 2/12 not tested, because
+unit, browser, EP/BVA-generator and mutation tests are still to come. Everything else is PENDING.
 
 ## Verify the imported baseline
 

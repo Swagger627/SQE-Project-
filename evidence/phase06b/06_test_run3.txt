@@ -1,0 +1,40 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.1.1, pluggy-1.7.0
+rootdir: /work/tests/team/api
+configfile: pytest.ini
+plugins: platformdirs-4.13.5
+collected 18 items
+
+tests/team/api/test_w1_allocation_api.py ........                        [ 44%]
+tests/team/api/test_w2_completion_api.py ..........                      [100%]
+
+==================================== PASSES ====================================
+----------------- generated xml file: /work/out/api/junit.xml ------------------
+=========================== short test summary info ============================
+PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_01_manager_can_read_build
+PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_02_viewer_can_read_build
+PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_03_viewer_cannot_allocate
+PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_04_manager_allocates_valid_quantity
+PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_05_zero_quantity_rejected
+PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_06_quantity_above_available_rejected
+PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_07_allocation_persisted_and_read_back
+PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_08_repeated_allocation_behaviour
+PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_01_happy_path_consumes_exactly_the_allocation
+PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_02_repeated_finish_after_completion_rejected
+PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_03_finish_from_pending_rejected
+PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_04_finish_with_incomplete_output_rejected
+PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_05_partial_allocation_needs_accept_unallocated
+PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_06_overallocation_rejected_then_trimmed
+PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_07_overallocation_accepted_consumes_all
+PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_r1_viewer_denied_w2_actions
+PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_r2_manager_can_hold_and_cancel_but_not_delete
+PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_r3_manager_can_create_build
+======================== 18 passed in 141.97s (0:02:21) ========================
+exit code: 0 | 143.3 s
+restore after run 3: restore: nothing to change
+restore after run 3:   "build": "BO9001",
+restore after run 3:   "stock_batch": "SQE-W1",
+restore after run 3:   "build": "BO9002",
+restore after run 3:   "stock_batch": "SQE-W2",
+restore after run 3: FIXTURE AT BASELINE
+final verify: FIXTURE AT BASELINE

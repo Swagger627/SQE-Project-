@@ -43,15 +43,18 @@ W2 L238-616 and L694-816), `S/build/models.py`, `S/build/tasks.py` (L201-400),
 | 02B-RACE | Conflicting finish/cancel/hold (BO0029, BO0031) | Inconsistent end states, see DC-01 | PRELIMINARY (same) |
 | 04B-U1 | `tests/team/unit/test_build_allocation_quantity.py` | 2 passed (qty = available accepted; available + 1 rejected); `validate` 15/19 statements, 6/10 branches | **Committed**: `evidence/phase04b/06`, `07`, `09`, `10` |
 | 04B-M1 | Cosmic Ray on `serializers.py` L977 | 7 of 8 mutants killed; `!=` survived | **Committed**: `evidence/phase04b/cr-*.txt` |
+| 06A-API | `tests/team/api/test_w1_allocation_api.py` (API-W1-01 to 08) on the SQE fixture BO9001 | 8 passed (runs 2 and 3; run 1 had 2 failures in our own assertions, kept). Valid 201 with read-back; qty 0 and 101 rejected with records unchanged; viewer 403; repeated allocation merged into one record (12) | **Executed**: `evidence/phase06a/` (not yet committed) |
+| 06B-API | `tests/team/api/test_w2_completion_api.py` (API-W2-01 to 07, R1 to R3) on the SQE fixture BO9002 | 10 passed, together with W1 (17/17 in runs 1 and 2, 18/18 in run 3). Stock 100 → 90 after finish with exactly the allocation consumed; partial 6 → 94; over-allocation trim → 90, accept → 88; invalid finishes rejected with no change; 20/20 role decisions as expected | **Executed**: `evidence/phase06b/` (not yet committed) |
 
 **Still requiring formal, evidence-producing tests** (none of the PRELIMINARY items count as evidence):
-1. The finish/cancel race (DC-01).
-2. The role actions not yet verified (create output, complete output, finish, hold, cancel; viewer delete).
-3. Shared stock read-back after W2.
-4. Repeated allocation (DC-03).
-5. The consumable allocation response (DC-02).
+1. The finish/cancel race (DC-01). Still open; Student 1's deterministic test.
+2. ~~The role actions not yet verified~~: **done** in 06B (all 20 decisions automated).
+3. ~~Shared stock read-back after W2~~: **done** in 06B (API-W2-01, 05, 06, 07).
+4. ~~Repeated allocation (DC-03)~~: **done** in 06A (API-W1-08).
+5. The consumable allocation response (DC-02). Still open (needs a consumable BOM line in the fixture).
 
-Re-running the PRELIMINARY 02B-W1, 02B-W2 and 02B-R1 observations as formal tests is also planned.
+The PRELIMINARY 02B-W1, 02B-W2 and 02B-R1 observations have been re-run as formal tests (06A-API and
+06B-API), and the results agree. The rows above are kept as history.
 
 ## 5. How expected outcomes were established
 
@@ -82,8 +85,14 @@ None of these is a confirmed defect yet, and no GitHub Issues have been created.
 |---|---|---|---|---|---|
 | DC-01 | Conflicting finish and cancel (and hold) requests are all accepted while the finish task is queued. Results: BO0029 ended COMPLETE with **no stock consumed**; BO0031 ended CANCELLED **after** consuming stock. | A-01: the final state should be consistent. Root cause in source: each task re-checks only its own target (`tasks.py` L288 checks CANCELLED; L341 checks COMPLETE), and deferred targets keep the status unchanged while queued (`transition.py` L184-201). | 02B-RACE (PRELIMINARY); source analysis (Phase 03) | Stock records contradict build status (stock overstated or understated); a status cannot be trusted | A deterministic integration test that patches `offload_task` and runs the queued tasks in both orders. **Pending.** |
 | DC-02 | Allocating to a consumable line returns 201 and echoes the item, but no allocation is created. | Skipping is intended (`S/build/models.py` L1594-1596; docs `bom.md` L94); the misleading success response is uncertain (A-02). | 02B-W1 (PRELIMINARY; screw line) | The client or UI believes stock was reserved when it was not | An API test asserting the response versus the read-back; decide whether to report it as an endpoint weakness |
-| DC-03 | Repeating an allocation increases the existing allocation (16 against 8 required) with 201. | **Likely intended:** allocation merges by key (`models.py` L1604-1612) and over-allocation is resolved at finish (BR-04; docs `build.md` L243-246). It is relevant to the "repeated requests, no duplicates" testing requirement: no duplicate record is created. | 02B-W1 (PRELIMINARY) | Accidental double submission over-reserves stock until finish | An API test on repeated requests; read back the record count and quantity; check that BR-04 handles it at finish |
+| DC-03 | Repeating an allocation increases the existing allocation (16 against 8 required) with 201. | **Likely intended:** allocation merges by key (`models.py` L1604-1612) and over-allocation is resolved at finish (BR-04; docs `build.md` L243-246). It is relevant to the "repeated requests, no duplicates" testing requirement: no duplicate record is created. | 02B-W1 (PRELIMINARY) | Accidental double submission over-reserves stock until finish | **Tested:** API-W1-08 (3 × 4 merged into one record of 12, no duplicate) and API-W2-06/07 (an over-allocation of 12 is rejected by default at finish, then `trim` consumes 10 and `accept` consumes 12). Behaves as documented, so this is **not a defect**. |
 | DC-04 | Disallowed transitions return messages containing internal enum representations, for example `source value should be [<BuildStatus.PENDING: 10>, …], is 40`. | The rejection itself is correct (BR-03). Whether the message wording is a defect is a usability and information-disclosure question; it is not a functional failure. | 02B-W2 (PRELIMINARY); produced by django-fsm via `transition.py` | Confusing error for users; exposes internal codes | API and browser checks of the message shown to users |
+
+**Fixture limitation (checkpoint 06B-C).** InvenTree 1.7.3 offers no supported way to remove a COMPLETE
+build (API deletion only for CANCELLED; no transition out of COMPLETE). Each API suite run therefore
+leaves 5 archived SQE builds (BO95xx) with their outputs and consumed stock splits. They are isolated
+from the tests and capped at 100 (`docs/environment.md` §3). This is a test-environment limitation,
+not a product defect: preventing deletion of completed builds preserves stock history by design.
 
 ## 8. Test environment constraints
 

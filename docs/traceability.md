@@ -1,10 +1,15 @@
 # Requirements traceability
 
-Updated in Phase 05B (risks and planned verification added). Function IDs `Fxx` refer to the
+Updated in Phase 05B (risks and planned verification), Phase 06A (W1 API tests) and Phase 06B (W2 API tests). Function IDs `Fxx` refer to the
 inventory in §3, which is **provisional until call-path validation**. Risk IDs are defined in the
 [risk register](risk-register.md). Test IDs are assigned when tests are designed: **TBD** means not
-yet designed. Only the Phase 04B feasibility tests have been executed. Requirements coverage is
-**not** claimed: GQM-01 = **0/12 FULLY VERIFIED**; 1/12 PARTIALLY TESTED (FR-03); 11/12 NOT TESTED.
+yet designed. Executed so far: the Phase 04B feasibility unit tests, the Phase 06A API tests API-W1-01 to API-W1-08
+(`tests/team/api/test_w1_allocation_api.py`; evidence `evidence/phase06a/`) and the Phase 06B API tests
+API-W2-01 to API-W2-07 and API-W2-R1 to API-W2-R3 (`tests/team/api/test_w2_completion_api.py`; evidence
+`evidence/phase06b/`; re-run twice at checkpoint 06B-C, 18/18 each, `evidence/phase06b/review_06bc/`).
+The 20 role decisions (10 actions × 2 roles) were audited from the saved observations and none is
+double-counted. Requirements coverage is **not** claimed: GQM-01 = **0/12 FULLY VERIFIED**;
+10/12 PARTIALLY TESTED (FR-01 to FR-03, FR-06 to FR-12); 2/12 NOT TESTED (FR-04, FR-05).
 
 Result statuses:
 - **NOT TESTED**: no team test has been executed. A PRELIMINARY Phase 02B observation does not count as a test.
@@ -36,18 +41,18 @@ Levels: U = unit, I = integration, A = API, E = browser end-to-end, P = performa
 
 | FR | WF | BR | Risk IDs | Source functions | Planned techniques | Levels | Unit test ID | API test ID | Browser test ID | Result |
 |---|---|---|---|---|---|---|---|---|---|---|
-| FR-01 | W1 | BR-01 | PR-06, PR-08, PR-10 | F14, F49, F50, F22-F25, F55-F57 | EP, RB, RR, UC, A11Y, PERF | U, A, E, P | TBD | TBD | TBD | NOT TESTED (PRELIMINARY 02B-W1) |
-| FR-02 | W1 | BR-01 | PR-02 | F47 | EP, BVA, MUT | U, A | TBD | TBD | - | NOT TESTED (PRELIMINARY 02B-W1) |
-| FR-03 | W1 | BR-01 | PR-02 | F48 (L966-980) | EP, BVA, RB, MUT, UC | U, A, E | `test_build_allocation_quantity.py::test_quantity_equal_to_available_is_accepted`, `::test_quantity_above_available_is_rejected` (04B feasibility) | TBD | TBD | **PARTIALLY TESTED**: 2 of 2 executed feasibility unit tests passed (evidence `evidence/phase04b/06`, `07`, `10`). Not yet run: the full EP/BVA set (incl. A − 0.00001; mutant `!=` survived, 04B-M1), API read-back, mutation gate and browser tests. F48 at 15/19 statements and 6/10 branches. |
+| FR-01 | W1 | BR-01 | PR-06, PR-08, PR-10 | F14, F49, F50, F22-F25, F55-F57 | EP, RB, RR, UC, A11Y, PERF | U, A, E, P | TBD | API-W1-04, API-W1-07, API-W1-08 | TBD | **PARTIALLY TESTED**: 3 API tests passed (valid allocation 201; persisted record and read-back, stock reserved not consumed; repeated allocation merged into one record). Not yet run: EP on other stock and line types, unit, E2E, PERF. |
+| FR-02 | W1 | BR-01 | PR-02 | F47 | EP, BVA, MUT | U, A | TBD | API-W1-05 | - | **PARTIALLY TESTED**: API-W1-05 passed (quantity 0 gives 400 and no change). Not yet run: negative and 3-point BVA values from generated data, unit tests, mutation. |
+| FR-03 | W1 | BR-01 | PR-02 | F48 (L966-980) | EP, BVA, RB, MUT, UC | U, A, E | `test_build_allocation_quantity.py::test_quantity_equal_to_available_is_accepted`, `::test_quantity_above_available_is_rejected` (04B feasibility) | API-W1-06 | TBD | **PARTIALLY TESTED**: 2 of 2 feasibility unit tests passed (evidence `evidence/phase04b/06`, `07`, `10`); API-W1-06 passed (101 against 100 available gives 400 and read-back unchanged, `evidence/phase06a/`). Not yet run: the full EP/BVA set (incl. A − 0.00001; mutant `!=` survived, 04B-M1), mutation gate and browser tests. F48 at 15/19 statements and 6/10 branches. |
 | FR-04 | W1 | - (CD-02) | PR-08 | F46, F48 (L959-964) | EP, MCDC (CD-02), RB | U, A | TBD | TBD | - | NOT TESTED (PRELIMINARY 02B-W1) |
 | FR-05 | W1 | BR-04 (related; CD-05, CD-06) | PR-08 | F48 (L983-997) | EP, MCDC (CD-05, CD-06) | U, A | TBD | TBD | - | NOT TESTED |
-| FR-06 | W1 | - | PR-05 | F55-F57, permission classes | RBAC | A, E | - | TBD | TBD | NOT TESTED (PRELIMINARY 02B-R1) |
-| FR-07 | W2 | BR-03 | PR-07, PR-09 | F21, F30-F36, F12, F13, F17, F52, F58 | EP, BVA (output quantity), FI, UC, A11Y | U, I, A, E | TBD | TBD | TBD | NOT TESTED (PRELIMINARY 02B-W2) |
-| FR-08 | W2 | BR-03 (CD-07) | PR-04 | F43, F03 | ST, MCDC (CD-07) | U, A | TBD | TBD | - | NOT TESTED (PRELIMINARY 02B-W2, partial) |
-| FR-09 | W2 | **BR-02 (CD-01)**, CD-04 | PR-03 | F41, F42, F19, F16, F15, F24, F02 | DT, MCDC (critical: CD-01, CD-04), RB, UC | U, A, E | TBD | TBD | TBD | NOT TESTED (PRELIMINARY: CD-04 rejection seen in 02B-W2; CD-01 not exercised) |
-| FR-10 | W2 | BR-04 (CD-03) | PR-03, PR-06 | F40, F44, F11, F18, F25 | DT (2 × 3), MCDC (CD-03), RB | U, A | TBD | TBD | - | NOT TESTED (PRELIMINARY 02B-W2) |
-| FR-11 | W2 | BR-03 | PR-01, PR-07 | F07, F54, F51, F59, F06, F29 (CD-10) | ORD, RB, RR, FI, MUT | U, I, A | TBD | TBD | TBD | NOT TESTED (PRELIMINARY 02B-W2; DC-01 open) |
-| FR-12 | W2 | BR-03 | PR-01, PR-04, PR-05 | F07-F10, F37-F39, F53, F21 (auto-issue) | ST, ORD, RBAC, UC | U, I, A, E | TBD | TBD | TBD | NOT TESTED (PRELIMINARY 02B-W2, 02B-R1, partial) |
+| FR-06 | W1 | - | PR-05 | F55-F57, permission classes | RBAC | A, E | - | API-W1-01 to API-W1-04; API-W2-R1 (viewer create build), API-W2-R3 (manager create build) | TBD | **PARTIALLY TESTED**: build read, create and allocate decisions for both roles as expected (manager 200/201/201; viewer 200/403/403; records unchanged on denial). Not yet run: the browser access checks. |
+| FR-07 | W2 | BR-03 | PR-07, PR-09 | F21, F30-F36, F12, F13, F17, F52, F58 | EP, BVA (output quantity), FI, UC, A11Y | U, I, A, E | TBD | API-W2-01, API-W2-04 | TBD | **PARTIALLY TESTED**: output created (201) and completed (200 queued, polled until completed; in stock at the SQE location; build completed = 5); finish refused while an output is in production. Not yet run: EP/BVA on output quantity, fault injection, unit, E2E, A11Y. |
+| FR-08 | W2 | BR-03 (CD-07) | PR-04 | F43, F03 | ST, MCDC (CD-07) | U, A | TBD | API-W2-03, API-W2-04 | - | **PARTIALLY TESTED**: finish from PENDING gives 400 "must be in production state" (after the field check on `accept_incomplete`); with an incomplete output, 400 "has incomplete outputs"; no state change. Not yet run: unit tests and MC/DC for CD-07. |
+| FR-09 | W2 | **BR-02 (CD-01)**, CD-04 | PR-03 | F41, F42, F19, F16, F15, F24, F02 | DT, MCDC (critical: CD-01, CD-04), RB, UC | U, A, E | TBD | API-W2-05, API-W2-03 (accept_incomplete) | TBD | **PARTIALLY TESTED**: CD-01 exercised at API level: 6 of 10 allocated and no flag gives 400 on `accept_unallocated` with no change; with the flag, COMPLETE and exactly 6 consumed (stock 94). CD-04: 400 on `accept_incomplete`. Not yet run: the full decision table, MCC/MC-DC, unit, E2E. |
+| FR-10 | W2 | BR-04 (CD-03) | PR-03, PR-06 | F40, F44, F11, F18, F25 | DT (2 × 3), MCDC (CD-03), RB | U, A | TBD | API-W2-06, API-W2-07 | - | **PARTIALLY TESTED**: allocated 12 of 10 required: default (reject) gives 400 with no change; `trim` consumes 10 (stock 90); `accept` consumes 12 (stock 88). Not yet run: unit tests and MC/DC for CD-03. |
+| FR-11 | W2 | BR-03 | PR-01, PR-07 | F07, F54, F51, F59, F06, F29 (CD-10) | ORD, RB, RR, FI, MUT | U, I, A | TBD | API-W2-01, API-W2-02 | TBD | **PARTIALLY TESTED**: finish gives COMPLETE (polled); stock reduced by exactly the allocation (100 to 90); allocations removed; outputs kept; repeated finish gives 400 with no second consumption. Not yet run: deterministic ordering (DC-01, Student 1), fault injection, mutation. |
+| FR-12 | W2 | BR-03 | PR-01, PR-04, PR-05 | F07-F10, F37-F39, F53, F21 (auto-issue) | ST, ORD, RBAC, UC | U, I, A, E | TBD | API-W2-01 (issue), API-W2-02/03 (finish state rule), API-W2-R1, API-W2-R2 | TBD | **PARTIALLY TESTED**: PENDING to PRODUCTION (issue), PENDING to ON_HOLD (hold), ON_HOLD to CANCELLED (cancel), PRODUCTION to COMPLETE (finish); COMPLETE to finish rejected; viewer 403 on all transitions; manager 403 on delete. Not yet run: the full state-transition table (every disallowed transition per state), ORD (DC-01), E2E. |
 
 Every FR has at least one planned verification at API or unit level. The browser column is "-" where
 the requirement is not a visible UI flow; it is then verified at API and unit level.
@@ -56,9 +61,9 @@ the requirement is not a visible UI flow; it is then verified at API and unit le
 
 | Candidate | Related FR / BR | Status |
 |---|---|---|
-| DC-01 finish/cancel race | FR-11, FR-12 / BR-03 | Deterministic test pending |
+| DC-01 finish/cancel race | FR-11, FR-12 / BR-03 | Deterministic test pending (Student 1). Not reproduced in 06B: the API tests never overlap finish, cancel or hold. |
 | DC-02 consumable allocation returns success | FR-01 / BR-01 | Uncertain (API weakness) |
-| DC-03 repeated allocation increases quantity | FR-01, FR-10 / BR-04 | Likely by design; repeated-request test needed |
+| DC-03 repeated allocation increases quantity | FR-01, FR-10 / BR-04 | **Closed as not a defect**: API-W1-08 (one merged record of 12, no duplicate) and API-W2-06/07 (over-allocation rejected by default at finish; `trim` consumes 10, `accept` consumes 12). Behaves as documented. |
 | DC-04 internal codes in transition errors | FR-12 / BR-03 | Usability question |
 
 Details are in [test-basis.md §7](test-basis.md#7-defect-candidates-not-requirements).

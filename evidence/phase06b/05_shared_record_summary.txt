@@ -1,0 +1,20 @@
+# Shared-record summary extracted from observations_run2.jsonl (run 2)
+
+API-W2-01 happy path (HTTP: {'allocate': 201, 'issue': 201, 'create_output': 201, 'complete': 200, 'complete_body': {'pending': True, 'complete': False, 'success': False, 'http_status': 200}, 'finish': 201, 'finish_body': {'accept_overallocated': 'reject', 'accept_unallocated': False, 'accept_incomplete': False}} )
+start          status=10 completed=0.0 line 0.0/10.0 allocations=[] stock=100.0 (allocated 0.0) outputs=[]
+after_allocate status=10 completed=0.0 line 10.0/10.0 allocations=[10.0] stock=100.0 (allocated 10.0) outputs=[]
+before_finish  status=20 completed=5.0 line 10.0/10.0 allocations=[10.0] stock=100.0 (allocated 10.0) outputs=[(5.0, 'done')]
+final          status=40 completed=5.0 line 0.0/10.0 allocations=[] stock=90.0 (allocated 0.0) outputs=[(5.0, 'done')]
+W2-05 partial 6        final stock=94.0 allocations=[] status=40
+W2-06 over 12 trim     final stock=90.0 allocations=[] status=40
+W2-07 over 12 accept   final stock=88.0 allocations=[] status=40
+w2_02_repeated_finish_after_completion_rejected {'status': 400, 'body': {'non_field_errors': ['Build order must be in production state']}} | state unchanged: True
+w2_03_finish_from_pending_rejected {'first': {'payload': {}, 'status': 400, 'body': {'accept_incomplete': ['Required build quantity has not been completed']}}, 'second': {'payload': {'accept_incomplete': True}, 'status': 400, 'body': {'non_field_errors': ['Build order must be in production state']}}} | state unchanged: True
+w2_04_finish_with_incomplete_output_rejected {'status': 400, 'body': {'non_field_errors': ['Build order has incomplete outputs']}} | state unchanged: True
+W2-R1 viewer decisions: {'create-output': 403, 'complete': 403, 'finish': 403, 'hold': 403, 'cancel': 403, 'delete': 403} | state unchanged: True
+W2-R2 manager: {'hold': 201, 'status_after_hold': 25, 'cancel': 201, 'delete_manager': 403, 'delete_viewer': 403, 'build_exists_after': 200}
+archived SQE builds (BO95xx) 11
+fixture builds BO9001/BO9002 2
+SQE assembly outputs (completed stock) 11
+SQE-W2 batch items (original + consumed splits) 12
+demo builds (non-SQE) 28

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="8" time="50.074" timestamp="2026-11-21T14:45:58.871879+00:00" hostname="ed9cadb74862"><testcase classname="test_w1_allocation_api" name="test_api_w1_01_manager_can_read_build" time="4.751" /><testcase classname="test_w1_allocation_api" name="test_api_w1_02_viewer_can_read_build" time="4.761" /><testcase classname="test_w1_allocation_api" name="test_api_w1_03_viewer_cannot_allocate" time="5.927" /><testcase classname="test_w1_allocation_api" name="test_api_w1_04_manager_allocates_valid_quantity" time="5.515" /><testcase classname="test_w1_allocation_api" name="test_api_w1_05_zero_quantity_rejected" time="6.285"><failure message="KeyError: 0">manager = &lt;sqe_fixture.Api object at 0x7f4a3ff29e80&gt;
+w1 = {'build': 29, 'line': 438, 'stock': 1388, 'available': 100.0}
+readback = &lt;function readback.&lt;locals&gt;._read at 0x7f4a3fee7060&gt;
+observe = &lt;function observe.&lt;locals&gt;._obs at 0x7f4a3fee73d0&gt;
+
+    def test_api_w1_05_zero_quantity_rejected(manager, w1, readback, observe):
+        payload, status, body = allocate(manager, w1, 0)
+        after = readback(w1)
+        observe(method='POST', path='/api/build/{BO9001}/allocate/', actor='sqe_manager', payload=payload,
+                status=status, body=body, readback=after)
+        assert status == 400
+&gt;       assert 'Quantity must be greater than zero' in str(body['items'][0]['quantity'])
+                                                           ^^^^^^^^^^^^^^^^
+E       KeyError: 0
+
+tests/team/api/test_w1_allocation_api.py:65: KeyError</failure></testcase><testcase classname="test_w1_allocation_api" name="test_api_w1_06_quantity_above_available_rejected" time="5.999"><failure message="KeyError: 0">manager = &lt;sqe_fixture.Api object at 0x7f4a3ff29e80&gt;
+w1 = {'build': 29, 'line': 438, 'stock': 1388, 'available': 100.0}
+readback = &lt;function readback.&lt;locals&gt;._read at 0x7f4a3fee68d0&gt;
+observe = &lt;function observe.&lt;locals&gt;._obs at 0x7f4a3fee6610&gt;
+
+    def test_api_w1_06_quantity_above_available_rejected(manager, w1, readback, observe):
+        payload, status, body = allocate(manager, w1, w1['available'] + 1)
+        after = readback(w1)
+        observe(method='POST', path='/api/build/{BO9001}/allocate/', actor='sqe_manager', payload=payload,
+                status=status, body=body, readback=after)
+        assert status == 400
+&gt;       assert 'Available quantity (100) exceeded' in str(body['items'][0]['quantity'])
+                                                          ^^^^^^^^^^^^^^^^
+E       KeyError: 0
+
+tests/team/api/test_w1_allocation_api.py:75: KeyError</failure></testcase><testcase classname="test_w1_allocation_api" name="test_api_w1_07_allocation_persisted_and_read_back" time="6.007" /><testcase classname="test_w1_allocation_api" name="test_api_w1_08_repeated_allocation_behaviour" time="10.453" /></testsuite></testsuites>

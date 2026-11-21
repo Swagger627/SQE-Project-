@@ -1,0 +1,48 @@
+# two consecutive W1+W2 runs, 2026-11-21T17:10:50Z
+counts before: 
+run 1: PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_01_manager_can_read_build
+run 1: PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_02_viewer_can_read_build
+run 1: PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_03_viewer_cannot_allocate
+run 1: PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_04_manager_allocates_valid_quantity
+run 1: PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_05_zero_quantity_rejected
+run 1: PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_06_quantity_above_available_rejected
+run 1: PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_07_allocation_persisted_and_read_back
+run 1: PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_08_repeated_allocation_behaviour
+run 1: PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_01_happy_path_consumes_exactly_the_allocation
+run 1: PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_02_repeated_finish_after_completion_rejected
+run 1: PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_03_finish_from_pending_rejected
+run 1: PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_04_finish_with_incomplete_output_rejected
+run 1: PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_05_partial_allocation_needs_accept_unallocated
+run 1: PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_06_overallocation_rejected_then_trimmed
+run 1: PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_07_overallocation_accepted_consumes_all
+run 1: PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_r1_viewer_denied_w2_actions
+run 1: PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_r2_manager_can_hold_and_cancel_but_not_delete
+run 1: PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_r3_manager_can_create_build
+run 1: ======================== 18 passed in 138.44s (0:02:18) ========================
+restore after run 1: BO9001: removed 1 allocation record(s) totalling 12.0
+verify after run 1: archived SQE fixture runs: 22 (cap 100; full reset clears them)
+verify after run 1: FIXTURE AT BASELINE
+counts after run 1: 
+run 2: PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_01_manager_can_read_build
+run 2: PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_02_viewer_can_read_build
+run 2: PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_03_viewer_cannot_allocate
+run 2: PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_04_manager_allocates_valid_quantity
+run 2: PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_05_zero_quantity_rejected
+run 2: PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_06_quantity_above_available_rejected
+run 2: PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_07_allocation_persisted_and_read_back
+run 2: PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_08_repeated_allocation_behaviour
+run 2: PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_01_happy_path_consumes_exactly_the_allocation
+run 2: PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_02_repeated_finish_after_completion_rejected
+run 2: PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_03_finish_from_pending_rejected
+run 2: PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_04_finish_with_incomplete_output_rejected
+run 2: PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_05_partial_allocation_needs_accept_unallocated
+run 2: PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_06_overallocation_rejected_then_trimmed
+run 2: PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_07_overallocation_accepted_consumes_all
+run 2: PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_r1_viewer_denied_w2_actions
+run 2: PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_r2_manager_can_hold_and_cancel_but_not_delete
+run 2: PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_r3_manager_can_create_build
+run 2: ======================== 18 passed in 139.51s (0:02:19) ========================
+restore after run 2: BO9001: removed 1 allocation record(s) totalling 12.0
+verify after run 2: archived SQE fixture runs: 27 (cap 100; full reset clears them)
+verify after run 2: FIXTURE AT BASELINE
+counts after run 2: 

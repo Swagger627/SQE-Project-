@@ -1,0 +1,16 @@
+# record counts after run 2 (re-captured with correct quoting; the in-loop query failed, see 02_two_runs.txt), 2026-11-21T17:16:10Z
+archived SQE builds (BO95xx) = 27
+fixture builds BO9001/BO9002 = 2
+demo builds (not BO9xxx) = 28
+SQE assembly outputs = 27
+SQE-W1 stock items = 1
+SQE-W2 items in stock (original) = 1
+SQE-W2 consumed splits = 27
+SQE parts = 2
+SQE BOM lines = 1
+SQE groups = 2
+SQE users = 2
+stray BO9098 = 0
+fixture stock quantities:
+SQE-W1 100.00000
+SQE-W2 100.00000

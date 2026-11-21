@@ -1,0 +1,111 @@
+[
+ {
+  "scenario": "issued",
+  "before_restore": {
+   "status": 20,
+   "stock": 100.0
+  },
+  "restore_actions": [
+   "BO9002: status 20 -> cancelled",
+   "BO9002: deleted (pk 57)",
+   "BO9002: re-created (pk 59)"
+  ],
+  "after_restore_W2": {
+   "build": "BO9002",
+   "status": 10,
+   "quantity": 5.0,
+   "outputs": 0,
+   "lines": [
+    {
+     "required": 10.0,
+     "allocated": 0.0
+    }
+   ],
+   "allocations": 0,
+   "stock_batch": "SQE-W2",
+   "stock_quantity": 100.0,
+   "stock_allocated": 0.0
+  },
+  "counts": {
+   "fixture_builds": {
+    "BO9001": 1,
+    "BO9002": 1
+   },
+   "archived_builds": 16
+  },
+  "at_baseline": true
+ },
+ {
+  "scenario": "completed",
+  "before_restore": {
+   "status": 40,
+   "stock": 90.0
+  },
+  "restore_actions": [
+   "BO9002: COMPLETE -> archived as BO9516",
+   "BO9002: re-created (pk 60)",
+   "SQE-W2: re-counted 90.0 -> 100"
+  ],
+  "after_restore_W2": {
+   "build": "BO9002",
+   "status": 10,
+   "quantity": 5.0,
+   "outputs": 0,
+   "lines": [
+    {
+     "required": 10.0,
+     "allocated": 0.0
+    }
+   ],
+   "allocations": 0,
+   "stock_batch": "SQE-W2",
+   "stock_quantity": 100.0,
+   "stock_allocated": 0.0
+  },
+  "counts": {
+   "fixture_builds": {
+    "BO9001": 1,
+    "BO9002": 1
+   },
+   "archived_builds": 17
+  },
+  "at_baseline": true
+ },
+ {
+  "scenario": "cancelled",
+  "before_restore": {
+   "status": 30,
+   "stock": 100.0
+  },
+  "restore_actions": [
+   "BO9002: deleted (pk 60)",
+   "BO9002: re-created (pk 61)"
+  ],
+  "after_restore_W2": {
+   "build": "BO9002",
+   "status": 10,
+   "quantity": 5.0,
+   "outputs": 0,
+   "lines": [
+    {
+     "required": 10.0,
+     "allocated": 0.0
+    }
+   ],
+   "allocations": 0,
+   "stock_batch": "SQE-W2",
+   "stock_quantity": 100.0,
+   "stock_allocated": 0.0
+  },
+  "counts": {
+   "fixture_builds": {
+    "BO9001": 1,
+    "BO9002": 1
+   },
+   "archived_builds": 17
+  },
+  "at_baseline": true
+ }
+]
+SELFCHECK PASS
+exit code: 0

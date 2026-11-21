@@ -84,9 +84,7 @@ least 8 in total and at least 3 per workflow.
 
 ## 3. Roles and access matrix
 
-The two test roles are InvenTree groups created through the admin API during Phase 02B, by a scratch
-helper that has not been committed yet. A committed seed script is planned (see the test plan). The
-roles are not part of the demo data and must be re-created after every reset.
+The two test roles are InvenTree groups created by the seed script `tests/team/api/sqe_fixture.py` (Phase 06A, not yet committed; `./scripts/run_api_tests.ps1 seed`), which is safe to repeat. They are not part of the demo data and must be re-seeded after a full reset.
 
 | Role | Build ruleset | Stock, part, stock-location rulesets |
 |---|---|---|
@@ -101,17 +99,20 @@ roles are not part of the demo data and must be re-created after every reset.
 - The build action endpoints are POST requests whose queryset model is `Build` (for example `api.py`
   L928-933), so they require build **add**, not *change*.
 
-| Action (endpoint) | Manager expected | Viewer expected | Evidence |
+| Action (endpoint) | Manager expected | Viewer expected | Evidence (automated API tests; all observed = expected) |
 |---|---|---|---|
-| View build (`GET /api/build/{id}/`) | 200 | 200 | Viewer 200 observed, **PRELIMINARY** (02B-R1) |
-| Create build, test setup only (`POST /api/build/`) | 201 | 403 | Manager 201 and viewer 403 observed, **PRELIMINARY** (02B-R1) |
-| Allocate stock (`POST …/allocate/`) | 201 | 403 | Both observed, **PRELIMINARY** (02B-R1) |
-| Issue build (`POST …/issue/`) | 201 | 403 | Both observed, **PRELIMINARY** (02B-R1) |
-| Create output, W2 setup step (`POST …/create-output/`) | 201 | 403 | NOT VERIFIED (inferred from the POST→add rule) |
-| Complete output (`POST …/complete/`) | 200 (task reference) | 403 | NOT VERIFIED (inferred) |
-| Finish build (`POST …/finish/`) | 201 | 403 | NOT VERIFIED (inferred) |
-| Hold build (`POST …/hold/`) | 201 | 403 | NOT VERIFIED (inferred) |
-| Cancel build (`POST …/cancel/`) | 201 | 403 | NOT VERIFIED (inferred) |
-| Delete build, permission check only (`DELETE /api/build/{id}/`) | 403 (no delete permission) | 403 | Manager 403 observed, **PRELIMINARY** (02B-R1); viewer NOT VERIFIED |
+| View build (`GET /api/build/{id}/`) | 200 | 200 | Manager 200 (API-W1-01); viewer 200 (API-W1-02) |
+| Create build, test setup only (`POST /api/build/`) | 201 | 403 | Manager 201 (API-W2-R3, record removed again); viewer 403 and nothing created (API-W2-R1) |
+| Allocate stock (`POST …/allocate/`) | 201 | 403 | Manager 201 (API-W1-04); viewer 403, records unchanged (API-W1-03) |
+| Issue build (`POST …/issue/`) | 201 | 403 | Manager 201 (API-W2-01); viewer 403 (API-W2-R1) |
+| Create output, W2 setup step (`POST …/create-output/`) | 201 | 403 | Manager 201 (API-W2-01); viewer 403 (API-W2-R1) |
+| Complete output (`POST …/complete/`) | 200 (queued task) | 403 | Manager 200, output completed after polling (API-W2-01); viewer 403 (API-W2-R1) |
+| Finish build (`POST …/finish/`) | 201 | 403 | Manager 201, COMPLETE after polling (API-W2-01); viewer 403 (API-W2-R1) |
+| Hold build (`POST …/hold/`) | 201 | 403 | Manager 201, status ON_HOLD (API-W2-R2); viewer 403 (API-W2-R1) |
+| Cancel build (`POST …/cancel/`) | 201 | 403 | Manager 201, then CANCELLED (API-W2-R2); viewer 403 (API-W2-R1) |
+| Delete build (`DELETE /api/build/{id}/`) | 403 (no delete permission) | 403 | Manager 403 and viewer 403 on a CANCELLED build, which still exists (API-W2-R2); viewer 403 on an active build (API-W2-R1) |
 
-PRELIMINARY means observed during the Phase 02B exploratory session without saved raw output. Every row still needs a formal test. The NOT VERIFIED rows must be confirmed by the security and API tests (Student 3 and Student 2).
+All 20 decisions (10 actions × 2 roles) were confirmed by automated API tests in Phases 06A and 06B
+(`evidence/phase06a/`, `evidence/phase06b/`). The source-derived expectation (POST requires build
+*add*; DELETE requires build *delete*) held for every endpoint, so no correction was needed. The
+browser-level access checks (Student 3) are still to be done.

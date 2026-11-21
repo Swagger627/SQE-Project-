@@ -1,0 +1,34 @@
+# restore, second full run, restore, verify 2026-11-21T16:52:58Z
+restore after run 1: BO9002: deleted (pk 40)
+restore after run 1: BO9002: re-created (pk 41)
+restore after run 1:   "build": "BO9001",
+restore after run 1:   "stock_batch": "SQE-W1",
+restore after run 1:   "build": "BO9002",
+restore after run 1:   "stock_batch": "SQE-W2",
+restore after run 1: FIXTURE AT BASELINE
+run 2: PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_01_manager_can_read_build
+run 2: PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_02_viewer_can_read_build
+run 2: PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_03_viewer_cannot_allocate
+run 2: PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_04_manager_allocates_valid_quantity
+run 2: PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_05_zero_quantity_rejected
+run 2: PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_06_quantity_above_available_rejected
+run 2: PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_07_allocation_persisted_and_read_back
+run 2: PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_08_repeated_allocation_behaviour
+run 2: PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_01_happy_path_consumes_exactly_the_allocation
+run 2: PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_02_repeated_finish_after_completion_rejected
+run 2: PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_03_finish_from_pending_rejected
+run 2: PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_04_finish_with_incomplete_output_rejected
+run 2: PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_05_partial_allocation_needs_accept_unallocated
+run 2: PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_06_overallocation_rejected_then_trimmed
+run 2: PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_07_overallocation_accepted_consumes_all
+run 2: PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_r1_viewer_denied_w2_actions
+run 2: PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_r2_manager_can_hold_and_cancel_but_not_delete
+run 2: ======================== 17 passed in 136.88s (0:02:16) ========================
+restore after run 2: BO9002: deleted (pk 48)
+restore after run 2: BO9002: re-created (pk 49)
+restore after run 2:   "build": "BO9001",
+restore after run 2:   "stock_batch": "SQE-W1",
+restore after run 2:   "build": "BO9002",
+restore after run 2:   "stock_batch": "SQE-W2",
+restore after run 2: FIXTURE AT BASELINE
+final verify: FIXTURE AT BASELINE
