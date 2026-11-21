@@ -1,0 +1,139 @@
+# Requirements traceability
+
+Updated in Phase 05B (risks and planned verification added). Function IDs `Fxx` refer to the
+inventory in §3, which is **provisional until call-path validation**. Risk IDs are defined in the
+[risk register](risk-register.md). Test IDs are assigned when tests are designed: **TBD** means not
+yet designed. Only the Phase 04B feasibility tests have been executed. Requirements coverage is
+**not** claimed: GQM-01 = **0/12 FULLY VERIFIED**; 1/12 PARTIALLY TESTED (FR-03); 11/12 NOT TESTED.
+
+Result statuses:
+- **NOT TESTED**: no team test has been executed. A PRELIMINARY Phase 02B observation does not count as a test.
+- **PARTIALLY TESTED**: some planned mandatory tests have run and passed, but not all of the techniques and levels in the row.
+- **FULLY VERIFIED**: every planned mandatory test in the row has run and passed.
+
+Only FULLY VERIFIED counts towards GQM-01. **PRELIMINARY** marks a Phase 02B exploratory observation whose raw
+output was not saved; it guides test design but is not evidence.
+
+Technique abbreviations:
+- EP: equivalence partitioning
+- BVA: 3-point boundary value analysis
+- DT: decision table
+- ST: state-transition testing
+- MCDC: MCC plus MC/DC
+- RB: read-back of shared records
+- RR: repeated-request test
+- RBAC: role-based access checks
+- ORD: deterministic ordering test
+- FI: fault injection (recovery)
+- MUT: mutation
+- UC: use case (Playwright)
+- A11Y: accessibility and usability tools
+- PERF: k6
+
+Levels: U = unit, I = integration, A = API, E = browser end-to-end, P = performance.
+
+## 1. Requirements traceability matrix
+
+| FR | WF | BR | Risk IDs | Source functions | Planned techniques | Levels | Unit test ID | API test ID | Browser test ID | Result |
+|---|---|---|---|---|---|---|---|---|---|---|
+| FR-01 | W1 | BR-01 | PR-06, PR-08, PR-10 | F14, F49, F50, F22-F25, F55-F57 | EP, RB, RR, UC, A11Y, PERF | U, A, E, P | TBD | TBD | TBD | NOT TESTED (PRELIMINARY 02B-W1) |
+| FR-02 | W1 | BR-01 | PR-02 | F47 | EP, BVA, MUT | U, A | TBD | TBD | - | NOT TESTED (PRELIMINARY 02B-W1) |
+| FR-03 | W1 | BR-01 | PR-02 | F48 (L966-980) | EP, BVA, RB, MUT, UC | U, A, E | `test_build_allocation_quantity.py::test_quantity_equal_to_available_is_accepted`, `::test_quantity_above_available_is_rejected` (04B feasibility) | TBD | TBD | **PARTIALLY TESTED**: 2 of 2 executed feasibility unit tests passed (evidence `evidence/phase04b/06`, `07`, `10`). Not yet run: the full EP/BVA set (incl. A − 0.00001; mutant `!=` survived, 04B-M1), API read-back, mutation gate and browser tests. F48 at 15/19 statements and 6/10 branches. |
+| FR-04 | W1 | - (CD-02) | PR-08 | F46, F48 (L959-964) | EP, MCDC (CD-02), RB | U, A | TBD | TBD | - | NOT TESTED (PRELIMINARY 02B-W1) |
+| FR-05 | W1 | BR-04 (related; CD-05, CD-06) | PR-08 | F48 (L983-997) | EP, MCDC (CD-05, CD-06) | U, A | TBD | TBD | - | NOT TESTED |
+| FR-06 | W1 | - | PR-05 | F55-F57, permission classes | RBAC | A, E | - | TBD | TBD | NOT TESTED (PRELIMINARY 02B-R1) |
+| FR-07 | W2 | BR-03 | PR-07, PR-09 | F21, F30-F36, F12, F13, F17, F52, F58 | EP, BVA (output quantity), FI, UC, A11Y | U, I, A, E | TBD | TBD | TBD | NOT TESTED (PRELIMINARY 02B-W2) |
+| FR-08 | W2 | BR-03 (CD-07) | PR-04 | F43, F03 | ST, MCDC (CD-07) | U, A | TBD | TBD | - | NOT TESTED (PRELIMINARY 02B-W2, partial) |
+| FR-09 | W2 | **BR-02 (CD-01)**, CD-04 | PR-03 | F41, F42, F19, F16, F15, F24, F02 | DT, MCDC (critical: CD-01, CD-04), RB, UC | U, A, E | TBD | TBD | TBD | NOT TESTED (PRELIMINARY: CD-04 rejection seen in 02B-W2; CD-01 not exercised) |
+| FR-10 | W2 | BR-04 (CD-03) | PR-03, PR-06 | F40, F44, F11, F18, F25 | DT (2 × 3), MCDC (CD-03), RB | U, A | TBD | TBD | - | NOT TESTED (PRELIMINARY 02B-W2) |
+| FR-11 | W2 | BR-03 | PR-01, PR-07 | F07, F54, F51, F59, F06, F29 (CD-10) | ORD, RB, RR, FI, MUT | U, I, A | TBD | TBD | TBD | NOT TESTED (PRELIMINARY 02B-W2; DC-01 open) |
+| FR-12 | W2 | BR-03 | PR-01, PR-04, PR-05 | F07-F10, F37-F39, F53, F21 (auto-issue) | ST, ORD, RBAC, UC | U, I, A, E | TBD | TBD | TBD | NOT TESTED (PRELIMINARY 02B-W2, 02B-R1, partial) |
+
+Every FR has at least one planned verification at API or unit level. The browser column is "-" where
+the requirement is not a visible UI flow; it is then verified at API and unit level.
+
+## 2. Defect candidates linked to requirements
+
+| Candidate | Related FR / BR | Status |
+|---|---|---|
+| DC-01 finish/cancel race | FR-11, FR-12 / BR-03 | Deterministic test pending |
+| DC-02 consumable allocation returns success | FR-01 / BR-01 | Uncertain (API weakness) |
+| DC-03 repeated allocation increases quantity | FR-01, FR-10 / BR-04 | Likely by design; repeated-request test needed |
+| DC-04 internal codes in transition errors | FR-12 / BR-03 | Usability question |
+
+Details are in [test-basis.md §7](test-basis.md#7-defect-candidates-not-requirements).
+
+## 3. Server-side function inventory (pending coverage validation)
+
+This is the Phase 03 inventory (F01-F57), regenerated from the pinned source with exact line ranges,
+plus two functions found on the W2 call path in Phase 05A (F58-F59). It is **PROVISIONAL**: a candidate scope. Each
+function must be confirmed on a W1/W2 call path (coverage contexts from API-level runs) and then
+either covered to 100% statements and branches or explicitly justified. Entries marked "path to
+verify" may be bypassed by `bulk_create` in `Build.allocate_stock`. CC* is an approximate cyclomatic
+complexity counted from the syntax tree (decision points + 1); it is not the SonarQube value.
+Paths are relative to `upstream/InvenTree/src/backend/InvenTree/`.
+
+| ID | File | Function | Lines | CC* | Workflow / rule |
+|---|---|---|---|---|---|
+| F01 | `build/models.py` | `Build.clean` | 225-250 | 9 | Setup (build creation) - inclusion to justify |
+| F02 | `build/models.py` | `Build.remaining` | 531-533 | 1 | W2 |
+| F03 | `build/models.py` | `Build.incomplete_count` | 602-609 | 2 | W2 |
+| F04 | `build/models.py` | `Build.is_partially_allocated` | 590-592 | 1 | W1/W2 |
+| F05 | `build/models.py` | `Build.can_complete` | 649-671 | 6 | W2 |
+| F06 | `build/models.py` | `Build.complete_allocations` | 674-977 | 33 | W2 |
+| F07 | `build/models.py` | `Build.complete_build` | 1009-1046 | 5 | W2 |
+| F08 | `build/models.py` | `Build.issue_build` | 1054-1064 | 1 | W2 (BR-03) |
+| F09 | `build/models.py` | `Build.hold_build` | 1078-1082 | 1 | BR-03 |
+| F10 | `build/models.py` | `Build.cancel_build` | 1095-1121 | 2 | BR-03 |
+| F11 | `build/models.py` | `Build.trim_allocated_stock` | 1278-1328 | 7 | W2 |
+| F12 | `build/models.py` | `Build.can_complete_output` | 1407-1469 | 11 | W2 |
+| F13 | `build/models.py` | `Build.complete_build_output` | 1472-1544 | 4 | W2 |
+| F14 | `build/models.py` | `Build.allocate_stock` | 1547-1661 | 12 | W1 |
+| F15 | `build/models.py` | `Build.unallocated_lines` | 1994-2015 | 3 | W2 |
+| F16 | `build/models.py` | `Build.is_fully_allocated` | 2017-2026 | 1 | W2 |
+| F17 | `build/models.py` | `Build.is_output_fully_allocated` | 2028-2056 | 3 | W2 |
+| F18 | `build/models.py` | `Build.is_overallocated` | 2058-2076 | 1 | W2 |
+| F19 | `build/models.py` | `Build.are_untracked_parts_allocated` | 522-524 | 1 | W2 |
+| F20 | `build/models.py` | `Build.is_active` | 2079-2086 | 1 | W1/W2 |
+| F21 | `build/models.py` | `Build.create_build_output` | 1141-1250 | 12 | W2 (precondition step) |
+| F22 | `build/models.py` | `BuildLine.allocated_quantity` | 2268-2280 | 2 | W1/W2 |
+| F23 | `build/models.py` | `BuildLine.unallocated_quantity` | 2282-2291 | 1 | W1/W2 |
+| F24 | `build/models.py` | `BuildLine.is_fully_allocated` | 2293-2300 | 2 | W1/W2 |
+| F25 | `build/models.py` | `BuildLine.is_overallocated` | 2302-2306 | 1 | W1/W2 |
+| F26 | `build/models.py` | `BuildItem.save` | 2336-2339 | 1 | W1 - path to verify |
+| F27 | `build/models.py` | `BuildItem.clean` | 2341-2425 | 19 | W1 - path to verify |
+| F28 | `build/models.py` | `BuildItem.check_allocated_quantity` | 2427-2487 | 8 | W1 - path to verify |
+| F29 | `build/models.py` | `BuildItem.complete_allocation` | 2499-2518 | 2 | W2 |
+| F30 | `build/serializers.py` | `BuildOutputSerializer.validate_output` | 257-290 | 8 | W2 |
+| F31 | `build/serializers.py` | `BuildOutputQuantitySerializer.validate` | 318-340 | 5 | W2 |
+| F32 | `build/serializers.py` | `BuildOutputCreateSerializer.validate_quantity` | 379-400 | 5 | W2 (precondition step) |
+| F33 | `build/serializers.py` | `BuildOutputCreateSerializer.validate` | 442-470 | 5 | W2 (precondition step) |
+| F34 | `build/serializers.py` | `BuildOutputCreateSerializer.save` | 472-486 | 2 | W2 (precondition step) |
+| F35 | `build/serializers.py` | `BuildOutputCompleteSerializer.validate_location` | 582-589 | 3 | W2 |
+| F36 | `build/serializers.py` | `BuildOutputCompleteSerializer.validate` | 607-616 | 2 | W2 |
+| F37 | `build/serializers.py` | `BuildIssueSerializer.save` | 627-630 | 1 | W2 (BR-03) |
+| F38 | `build/serializers.py` | `BuildHoldSerializer.save` | 641-645 | 1 | BR-03 |
+| F39 | `build/serializers.py` | `BuildCancelSerializer.save` | 680-691 | 2 | BR-03 |
+| F40 | `build/serializers.py` | `BuildCompleteSerializer.validate_accept_overallocated` | 740-747 | 3 | W2 |
+| F41 | `build/serializers.py` | `BuildCompleteSerializer.validate_accept_unallocated` | 758-765 | 3 | W2 |
+| F42 | `build/serializers.py` | `BuildCompleteSerializer.validate_accept_incomplete` | 776-783 | 3 | W2 |
+| F43 | `build/serializers.py` | `BuildCompleteSerializer.validate` | 785-801 | 5 | W2 |
+| F44 | `build/serializers.py` | `BuildCompleteSerializer.save` | 803-816 | 2 | W2 |
+| F45 | `build/serializers.py` | `BuildAllocationItemSerializer.validate_build_line` | 889-907 | 4 | W1 |
+| F46 | `build/serializers.py` | `BuildAllocationItemSerializer.validate_stock_item` | 918-923 | 2 | W1 |
+| F47 | `build/serializers.py` | `BuildAllocationItemSerializer.validate_quantity` | 929-934 | 2 | W1 |
+| F48 | `build/serializers.py` | `BuildAllocationItemSerializer.validate` | 945-998 | 9 | W1 |
+| F49 | `build/serializers.py` | `BuildAllocationSerializer.validate` | 1036-1045 | 2 | W1 |
+| F50 | `build/serializers.py` | `BuildAllocationSerializer.save` | 1047-1053 | 1 | W1 |
+| F51 | `build/tasks.py` | `complete_build_allocations` | 89-107 | 3 | W2 |
+| F52 | `build/tasks.py` | `complete_build_outputs` | 201-260 | 6 | W2 |
+| F53 | `build/tasks.py` | `cancel_build` | 264-320 | 5 | BR-03 |
+| F54 | `build/tasks.py` | `complete_build` | 324-400 | 6 | W2 |
+| F55 | `build/api.py` | `BuildOrderContextMixin.get_build` | 743-748 | 2 | W1/W2 |
+| F56 | `build/api.py` | `BuildOrderContextMixin.get_serializer_context` | 750-765 | 2 | W1/W2 |
+| F57 | `build/api.py` | `BuildOrderContextMixin.create` | 767-777 | 1 | W1/W2 |
+| | | *Added in Phase 05A (found on the W2 call path)* | | | |
+| F58 | `build/api.py` | `BuildOutputComplete.post` | 859-891 | 4 | W2 |
+| F59 | `build/models.py` | `Build.complete_outstanding_allocations` | 980-1001 | 1 | W2 |
+
+Total: 59 candidate functions; summed CC* = 253.

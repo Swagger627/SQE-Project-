@@ -1,0 +1,48 @@
+# Phase 05C documentation audit, 2026-11-21T14:20:46Z
+# HEAD before commit: 94aafdd0d37a83193deb32e5362dbd18bb8c0220; command: python evidence/phase05/check_docs.py (run from repo root)
+
+PASS functional requirements: 12 (W1 6, W2 6)
+PASS exactly 2 connected workflows (W1, W2)
+PASS business rules: ['BR-01', 'BR-02', 'BR-03', 'BR-04']
+PASS BR-02 names a real source decision (serializers.py L762)
+PASS roles defined: ['Manager', 'Viewer']
+PASS risk IDs unique (14)
+PASS product risks 10 (>= 8), project risks 4 (>= 2)
+PASS 5x5 scores = L x I and levels consistent []
+PASS every risk placed in the correct matrix cell []
+     top scores: [(20, 'PR-01'), (16, 'PJ-03'), (15, 'PR-03'), (12, 'PR-07')]
+PASS all FR/BR/risk/CD IDs defined []
+PASS all relative links and anchors resolve []
+PASS traceability rows: 12
+PASS every FR has risk, technique and level
+     statuses: {'NOT TESTED': 11, 'PARTIALLY TESTED': 1}
+PASS FR-03 PARTIALLY TESTED; every FR has a defined status
+PASS GQM-01 reported as 0/12 fully verified (traceability, progress log)
+PASS no remaining 1/12 coverage claim
+PASS RC-01 uses FULLY VERIFIED coverage
+PASS 14 PERT rows correct []
+PASS totals O=150 M=237 P=391 E=248.17
+     owner sums: {'Shared (lead S2)': 19.0, 'S1': 100.17, 'S2': 43.33, 'S3': 58.67, 'Shared (lead S3)': 10.33, 'Shared': 16.67} | sum 248.17
+PASS owner allocations sum to the PERT total
+PASS schedule marked PROVISIONAL
+PASS past effort marked NOT RECORDED
+PASS release criteria: 3
+PASS all release-criterion actuals PENDING
+PASS RC-01 tied to PR-03 and RC-02 tied to PR-01 (highest product risks)
+PASS every RC has a quantitative target
+PASS every RC has a measurement method and evidence source
+PASS known finish/cancel issue (DC-01) disclosed in the release decision
+PASS mandatory gates G-01..G-09 kept separate from RCs
+PASS test plan sections A-Q present (ABCDEFGHIJKLMNOPQ)
+PASS test plan contains "Entry criteria"
+PASS test plan contains "Exit criteria"
+PASS test plan contains "Suspension criteria"
+PASS test plan contains "Resumption criteria"
+PASS GQM metrics and control actions in the progress log
+PASS function inventory marked PROVISIONAL
+
+RESULT: PASS
+
+# Upstream baseline: python scripts/verify_upstream.py
+Altered / missing / unexpected / excluded-present: 0 / 0 / 0 / 0
+RESULT: PASS
