@@ -1,0 +1,10 @@
+>  "unrelated_stock": {
+>   "batch": "SQE-X",
+    "quantity": 10.0,
+    "allocated": 0.0
+   },
+> archived SQE fixture runs: 27 (cap 100; full reset clears them)
+> FIXTURE AT BASELINE
+SQE parts = 3
+SQE-X stock items = 1
+SQE-CMP-099 in any BOM = 0

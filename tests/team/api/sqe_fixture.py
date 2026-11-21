@@ -9,6 +9,8 @@ Creates (if missing) and restores (always) a minimal, identifiable data set thro
     parts      SQE-ASM-001 "SQE Assembly" (assembly), SQE-CMP-001 "SQE Component" (untracked component)
     BOM        1 line: 2 x SQE-CMP-001 per SQE-ASM-001 (not consumable, not optional)
     stock      SQE-CMP-001 batch "SQE-W1": 100 and batch "SQE-W2": 100, at SQE Test Location
+    unrelated  SQE-CMP-099 "SQE Unrelated Component" with batch "SQE-X": 10 (not in the BOM; used only as
+               the "stock item of another part" invalid class, FR-04; never successfully allocated)
     builds     BO9001 (W1 allocation tests), BO9002 (reserved for W2): 5 x SQE-ASM-001 each,
                status PENDING, no outputs, no allocations -> required component quantity = 10
 
@@ -43,6 +45,8 @@ ASSEMBLY = {'IPN': 'SQE-ASM-001', 'name': 'SQE Assembly', 'assembly': True, 'com
 COMPONENT = {'IPN': 'SQE-CMP-001', 'name': 'SQE Component', 'assembly': False, 'component': True}
 BOM_QTY = 2
 STOCK = {'W1': ('SQE-W1', 100), 'W2': ('SQE-W2', 100)}
+UNRELATED = {'IPN': 'SQE-CMP-099', 'name': 'SQE Unrelated Component', 'assembly': False, 'component': True}
+UNRELATED_STOCK = ('SQE-X', 10)
 BUILDS = {'W1': ('BO9001', 'SQE fixture W1 allocation'), 'W2': ('BO9002', 'SQE fixture W2 completion')}
 BUILD_QTY = 5
 PENDING, CANCELLED, COMPLETE = 10, 30, 40
@@ -169,7 +173,19 @@ def ensure_data(a):
     for ref, title in BUILDS.values():
         if not get_build(a, ref):
             a.post('/api/build/', {'part': asm, 'quantity': BUILD_QTY, 'reference': ref, 'title': title}, expect=201)
+    other = find_part(a, UNRELATED['IPN']) or a.post('/api/part/', {**UNRELATED, 'description': 'SQE synthetic fixture (not in any BOM)', 'active': True, 'trackable': False}, expect=201)[1]
+    batch, qty = UNRELATED_STOCK
+    if not [s for s in a.items(f"/api/stock/?part={other['pk']}&batch={batch}&limit=100") if s['batch'] == batch]:
+        a.post('/api/stock/', {'part': other['pk'], 'quantity': qty, 'location': loc, 'batch': batch}, expect=201)
     return {'location': loc, 'assembly': asm, 'component': cmp_}
+
+
+def unrelated_stock_item(a):
+    """In-stock item of a part that is not in the SQE BOM (invalid stock_item class for FR-04)."""
+    other = find_part(a, UNRELATED['IPN'])
+    batch = UNRELATED_STOCK[0]
+    found = [s for s in a.items(f"/api/stock/?part={other['pk']}&batch={batch}&in_stock=true&limit=100") if s['batch'] == batch] if other else []
+    return min(found, key=lambda s: s['pk']) if found else None
 
 
 def get_build(a, ref):
@@ -296,6 +312,8 @@ def state(a):
             'allocations': len(allocs), 'stock_batch': s['batch'], 'stock_quantity': float(s['quantity']), 'stock_allocated': float(s.get('allocated') or 0),
         }
     groups = {g['name'] for g in a.items('/api/user/group/?limit=100')}
+    u = unrelated_stock_item(a)
+    out['unrelated_stock'] = {'batch': u['batch'], 'quantity': float(u['quantity']), 'allocated': float(u.get('allocated') or 0)} if u else None
     out['roles_present'] = sorted(set(ROLES) & groups)
     out['users_present'] = sorted(u['username'] for u in a.items('/api/user/?search=sqe_&limit=100') if u['username'] in USERS)
     return out
@@ -303,6 +321,7 @@ def state(a):
 
 def at_baseline(s):
     ok = s['roles_present'] == sorted(ROLES) and s['users_present'] == sorted(USERS)
+    ok &= s.get('unrelated_stock') == {'batch': UNRELATED_STOCK[0], 'quantity': float(UNRELATED_STOCK[1]), 'allocated': 0.0}
     for key in ('W1', 'W2'):
         w = s[key]
         ok &= (w['status'] == PENDING and w['quantity'] == BUILD_QTY and not w['outputs'] and w['allocations'] == 0

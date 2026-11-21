@@ -1,0 +1,5 @@
+# probe: allocate on BO9001 using the build line of BO9002 (same assembly part)
+status 201 body {"items": [{"build_line": 487, "stock_item": 1388, "quantity": "1.00000", "output": null}]}
+allocations BO9001: [] | BO9002: [1.0]
+restore: ['BO9002: removed 1 allocation record(s) totalling 1.0']
+at baseline: True

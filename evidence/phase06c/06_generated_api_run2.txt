@@ -1,0 +1,70 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.1.1, pluggy-1.7.0
+rootdir: /work/tests/team/api
+configfile: pytest.ini
+plugins: platformdirs-4.13.5
+collected 55 items
+
+tests/team/api/test_generated_data.py ........x......................... [ 61%]
+.....................                                                    [100%]
+
+==================================== PASSES ====================================
+------- generated xml file: /work/out/phase06c/junit_generated_run2.xml --------
+=========================== short test summary info ============================
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[path:id:EP:valid-reference]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[path:id:EP:invalid-nonexistent-id]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[path:id:EP:invalid-wrong-type]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items:EP:invalid-empty-list]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items:EP:invalid-wrong-type]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items:EP:omitted]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].build_line:EP:valid-reference]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].build_line:EP:invalid-nonexistent-id]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].build_line:EP:invalid-wrong-type]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].build_line:EP:null]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].build_line:EP:omitted]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].stock_item:EP:valid-reference]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].stock_item:EP:invalid-nonexistent-id]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].stock_item:EP:invalid-stock-item-of-another-part]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].stock_item:EP:invalid-wrong-type]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].stock_item:EP:null]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].stock_item:EP:omitted]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].quantity:BVA:lower-below]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].quantity:BVA:lower-at]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].quantity:BVA:lower-above]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].quantity:BVA:upper-below]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].quantity:BVA:upper-at]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].quantity:BVA:upper-above]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].quantity:EP:valid-representative]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].quantity:EP:invalid-below-minimum]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].quantity:EP:invalid-above-runtime-maximum]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].quantity:EP:invalid-above-schema-maximum]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].quantity:EP:invalid-too-many-decimal-places]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].quantity:EP:invalid-wrong-type]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].quantity:EP:null]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].quantity:EP:omitted]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].output:EP:invalid-nonexistent-id]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].output:EP:invalid-wrong-type]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].output:EP:null]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].output:EP:omitted]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[path:id:EP:valid-reference]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[path:id:EP:invalid-nonexistent-id]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[path:id:EP:invalid-wrong-type]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[body:accept_overallocated:EP:enum-reject]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[body:accept_overallocated:EP:enum-accept]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[body:accept_overallocated:EP:enum-trim]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[body:accept_overallocated:EP:invalid-not-in-enum]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[body:accept_overallocated:EP:null]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[body:accept_overallocated:EP:omitted]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[body:accept_unallocated:EP:true]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[body:accept_unallocated:EP:false]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[body:accept_unallocated:EP:invalid-wrong-type]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[body:accept_unallocated:EP:null]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[body:accept_unallocated:EP:omitted]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[body:accept_incomplete:EP:true]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[body:accept_incomplete:EP:false]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[body:accept_incomplete:EP:invalid-wrong-type]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[body:accept_incomplete:EP:null]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[body:accept_incomplete:EP:omitted]
+XFAIL tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].build_line:EP:invalid-line-of-another-build] - DC-05: a build line of another build is accepted and allocated to that other build
+================== 54 passed, 1 xfailed in 408.59s (0:06:48) ===================
+exit code: 0 | 409.9 s

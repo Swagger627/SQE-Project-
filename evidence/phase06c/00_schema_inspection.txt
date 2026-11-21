@@ -1,0 +1,64 @@
+# Live OpenAPI schema of the pinned app: GET http://localhost/api/schema/?format=json (as superuser), 2026-11-21
+openapi 3.0.3 | title InvenTree API | API version 570 | 292 paths | sha256 7dce861f3b76ba8106dc57e4fa9eff2900d8a3288293bc2d9cb29f255d9eb044 | 2386424 bytes (full file kept in out/, not committed)
+
+POST /api/build/{id}/allocate/  operationId=build_allocate_create  documented responses=['201']
+  params: ['id(path)']
+  items (required): {'type': 'array'}
+    build_line (required): {'type': 'integer'}
+    stock_item (required): {'type': 'integer'}
+    quantity (required): {'type': 'string', 'format': 'decimal', 'pattern': '^-?\\d{0,10}(?:\\.\\d{0,5})?$'}
+    output: {'type': 'integer', 'nullable': True}
+
+POST /api/build/{id}/issue/  operationId=build_issue_create  documented responses=['201']
+  params: ['id(path)']
+
+POST /api/build/{id}/hold/  operationId=build_hold_create  documented responses=['201']
+  params: ['id(path)']
+
+POST /api/build/{id}/cancel/  operationId=build_cancel_create  documented responses=['201']
+  params: ['id(path)']
+  remove_allocated_stock: {'type': 'boolean', 'default': False}
+  remove_incomplete_outputs: {'type': 'boolean', 'default': False}
+
+POST /api/build/{id}/create-output/  operationId=build_create_output_create  documented responses=['201']
+  params: ['id(path)']
+  quantity (required): {'type': 'string', 'format': 'decimal', 'pattern': '^-?\\d{0,10}(?:\\.\\d{0,5})?$'}
+  batch_code: {'type': 'string', 'maxLength': 100}
+  serial_numbers: {'type': 'string'}
+  location: {'type': 'integer', 'nullable': True}
+  auto_allocate: {'type': 'boolean', 'nullable': True, 'default': False}
+
+POST /api/build/{id}/complete/  operationId=build_complete_create  documented responses=['200']
+  params: ['id(path)']
+  outputs (required): {'type': 'array'}
+    output (required): {'type': 'integer'}
+    quantity: {'type': 'string', 'format': 'decimal', 'pattern': '^-?\\d{0,10}(?:\\.\\d{0,5})?$'}
+  location (required): {'type': 'integer'}
+  status_custom_key: {'type': 'integer', 'default': 10, 'enum': [10, 50, 55, 60, 65, 70, 75, 85, 150]}
+  accept_incomplete_allocation: {'type': 'boolean', 'default': False}
+  notes: {'type': 'string', 'maxLength': 512}
+
+POST /api/build/{id}/finish/  operationId=build_finish_create  documented responses=['201']
+  params: ['id(path)']
+  accept_overallocated: {'type': 'string', 'default': 'reject', 'enum': ['reject', 'accept', 'trim']}
+  accept_unallocated: {'type': 'boolean', 'default': False}
+  accept_incomplete: {'type': 'boolean', 'default': False}
+
+GET /api/build/{id}/  operationId=build_retrieve  documented responses=['200']
+  params: ['id(path)']
+
+GET /api/build/line/  operationId=build_line_list  documented responses=['200']
+  params: ['build(query)', 'limit(query)']
+
+GET /api/build/item/  operationId=build_item_list  documented responses=['200']
+  params: ['build(query)', 'limit(query)']
+
+GET /api/stock/{id}/  operationId=stock_retrieve  documented responses=['200']
+  params: ['id(path)']
+
+Differences from the pinned implementation (recorded in the focused spec, info.x-sqe-schema-differences):
+1. Decimal inputs are string + pattern ^-?\d{0,10}(?:\.\d{0,5})?$ with no minimum; serializers enforce min_value=0
+   (serializers.py L925-927) and validate_quantity rejects 0 (L929-934). Probe: -0.00001 -> 400, 0 -> 400.
+2. The runtime limit 'quantity <= unallocated stock' (serializers.py L966-980) is absent. Probe: 100.00001 -> 400.
+3. Only success codes are documented; 400/403/404 occur (06A/06B evidence and probes).
+4. Nothing states that the build line must belong to the URL's build; the code does not check it (DC-05 probe).

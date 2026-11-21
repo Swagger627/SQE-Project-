@@ -1,0 +1,8 @@
+# Fixture after the full regression, 2026-11-21T18:07:02Z
+BO9001: removed 1 allocation record(s) totalling 12.0
+archived SQE fixture runs: 32 (cap 100; full reset clears them)
+FIXTURE AT BASELINE
+archived SQE builds = 32
+demo builds = 28
+SQE parts = 3
+SQE-X items = 1

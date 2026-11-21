@@ -1,0 +1,247 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "SQE focused spec: InvenTree Build Order W1/W2 endpoints",
+    "version": "InvenTree 1.7.3 (API version 570)",
+    "description": "Hand-written subset of the InvenTree 1.7.3 REST API (upstream commit 67229e49308256def6b01806a2ee0cd81f52a7dc) covering only W1 (allocate stock) and W2 (complete outputs, finish). Derived from the live /api/schema/ of the pinned application and corrected against the pinned source. Source references are relative to upstream/InvenTree/src/backend/InvenTree/. Vendor extensions (x-sqe-*) carry what standard OpenAPI cannot express: runtime limits, fixture references for valid ids, invalid reference classes, requirement links and sources. Decimal quantities are modelled as number + multipleOf; on the wire they are sent as decimal strings (as the live schema's format: decimal), so boundary values stay exact.",
+    "x-sqe-upstream-commit": "67229e49308256def6b01806a2ee0cd81f52a7dc",
+    "x-sqe-schema-differences": [
+      "Live schema types decimals as string with pattern ^-?\\d{0,10}(?:\\.\\d{0,5})?$ and no minimum; the serializers enforce min_value=0 (serializers.py L925-927) and validate_quantity rejects 0 (L929-934).",
+      "Live schema does not document the runtime limit quantity <= unallocated stock (serializers.py L966-980).",
+      "Live schema lists only success responses; 400 (validation), 403 (permission) and 404 (unknown build) are observed and source-documented.",
+      "Live schema does not state that the build line must belong to the build in the URL; the pinned code does not check it (defect candidate DC-05)."
+    ]
+  },
+  "paths": {
+    "/api/build/{id}/allocate/": {
+      "post": {
+        "operationId": "build_allocate",
+        "summary": "W1: allocate stock items to the build order given in the URL",
+        "x-sqe-workflow": "W1",
+        "x-sqe-source": "build/api.py L990-1003 (view), build/serializers.py L872-1053",
+        "parameters": [{"$ref": "#/components/parameters/BuildIdW1"}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/BuildAllocation"}}}},
+        "responses": {
+          "201": {"description": "Allocation created or merged into the existing record for the same (line, stock item, output)"},
+          "400": {"description": "Validation or business-rule rejection (field errors keyed by item index as a string, e.g. items['0'].quantity)"},
+          "403": {"description": "Role lacks build add permission"},
+          "404": {"description": "Build not found"}
+        }
+      }
+    },
+    "/api/build/{id}/issue/": {
+      "post": {
+        "operationId": "build_issue",
+        "summary": "W2: PENDING or ON_HOLD -> PRODUCTION",
+        "x-sqe-workflow": "W2",
+        "x-sqe-source": "build/models.py L1048-1064",
+        "parameters": [{"$ref": "#/components/parameters/BuildIdW2"}],
+        "responses": {"201": {"description": "Issued"}, "400": {"description": "Invalid transition"}, "403": {"description": "Forbidden"}, "404": {"description": "Build not found"}}
+      }
+    },
+    "/api/build/{id}/hold/": {
+      "post": {
+        "operationId": "build_hold",
+        "summary": "State transition: PENDING or PRODUCTION -> ON_HOLD",
+        "x-sqe-workflow": "W2",
+        "x-sqe-source": "build/models.py L1072-1082",
+        "parameters": [{"$ref": "#/components/parameters/BuildIdW2"}],
+        "responses": {"201": {"description": "On hold"}, "400": {"description": "Invalid transition"}, "403": {"description": "Forbidden"}, "404": {"description": "Build not found"}}
+      }
+    },
+    "/api/build/{id}/cancel/": {
+      "post": {
+        "operationId": "build_cancel",
+        "summary": "State transition: active -> CANCELLED (deferred; status changes when the background task finishes)",
+        "x-sqe-workflow": "W2",
+        "x-sqe-source": "build/models.py L1090-1121, build/tasks.py L264-320, build/serializers.py L648-691",
+        "parameters": [{"$ref": "#/components/parameters/BuildIdW2"}],
+        "requestBody": {"required": false, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/BuildCancel"}}}},
+        "responses": {"201": {"description": "Accepted (deferred)"}, "400": {"description": "Validation error or invalid transition"}, "403": {"description": "Forbidden"}, "404": {"description": "Build not found"}}
+      }
+    },
+    "/api/build/{id}/create-output/": {
+      "post": {
+        "operationId": "build_create_output",
+        "summary": "W2: create build output(s); a PENDING build moves to PRODUCTION",
+        "x-sqe-workflow": "W2",
+        "x-sqe-source": "build/serializers.py L343-486, build/models.py L1141-1250",
+        "parameters": [{"$ref": "#/components/parameters/BuildIdW2"}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/BuildOutputCreate"}}}},
+        "responses": {"201": {"description": "Outputs created (list of stock items, is_building = true)"}, "400": {"description": "Validation error"}, "403": {"description": "Forbidden"}, "404": {"description": "Build not found"}}
+      }
+    },
+    "/api/build/{id}/complete/": {
+      "post": {
+        "operationId": "build_complete_outputs",
+        "summary": "W2: complete build outputs (queued to the background worker)",
+        "x-sqe-workflow": "W2",
+        "x-sqe-source": "build/api.py L852-891, build/serializers.py L238-340 and L556-616, build/tasks.py L201-260",
+        "parameters": [{"$ref": "#/components/parameters/BuildIdW2"}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/BuildOutputComplete"}}}},
+        "responses": {"200": {"description": "Task queued (task_id, pending); completion must be confirmed by read-back"}, "400": {"description": "Validation error"}, "403": {"description": "Forbidden"}, "404": {"description": "Build not found"}}
+      }
+    },
+    "/api/build/{id}/finish/": {
+      "post": {
+        "operationId": "build_finish",
+        "summary": "W2: finish the build order (deferred COMPLETE; consumes untracked allocations)",
+        "x-sqe-workflow": "W2",
+        "x-sqe-source": "build/serializers.py L694-816, build/models.py L1004-1046, build/tasks.py L324-400",
+        "x-sqe-note": "Field validators run before the object-level state check (DRF), so a PENDING build returns field errors for unmet overrides before 'Build order must be in production state'.",
+        "parameters": [{"$ref": "#/components/parameters/BuildIdW2"}],
+        "requestBody": {"required": false, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/BuildFinish"}}}},
+        "responses": {"201": {"description": "Accepted (deferred COMPLETE)"}, "400": {"description": "Business-rule or validation rejection"}, "403": {"description": "Forbidden"}, "404": {"description": "Build not found"}}
+      }
+    },
+    "/api/build/{id}/": {
+      "get": {
+        "operationId": "build_read", "summary": "Read-back: build status, quantity, completed",
+        "parameters": [{"$ref": "#/components/parameters/BuildIdW1"}],
+        "responses": {"200": {"description": "Build"}, "403": {"description": "Forbidden"}, "404": {"description": "Not found"}}
+      }
+    },
+    "/api/build/line/": {
+      "get": {
+        "operationId": "build_line_list", "summary": "Read-back: required and allocated quantity per BOM line",
+        "parameters": [{"$ref": "#/components/parameters/BuildFilter"}, {"$ref": "#/components/parameters/Limit"}],
+        "responses": {"200": {"description": "Paginated build lines"}}
+      }
+    },
+    "/api/build/item/": {
+      "get": {
+        "operationId": "build_item_list", "summary": "Read-back: allocation records (BuildItem)",
+        "parameters": [{"$ref": "#/components/parameters/BuildFilter"}, {"$ref": "#/components/parameters/Limit"}],
+        "responses": {"200": {"description": "Paginated allocation records"}}
+      }
+    },
+    "/api/stock/{id}/": {
+      "get": {
+        "operationId": "stock_read", "summary": "Read-back: stock item quantity and allocated quantity",
+        "parameters": [{"name": "id", "in": "path", "required": true, "schema": {"type": "integer", "x-sqe-valid-example": "$stock:W1"}}],
+        "responses": {"200": {"description": "Stock item"}, "404": {"description": "Not found"}}
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "BuildIdW1": {"name": "id", "in": "path", "required": true, "schema": {"type": "integer", "x-sqe-valid-example": "$build:W1", "x-sqe-requirement": "FR-01", "x-sqe-source": "build/api.py L740-777 (BuildOrderContextMixin.get_build -> 404)"}},
+      "BuildIdW2": {"name": "id", "in": "path", "required": true, "schema": {"type": "integer", "x-sqe-valid-example": "$build:W2", "x-sqe-requirement": "FR-07", "x-sqe-source": "build/api.py L740-777 (BuildOrderContextMixin.get_build -> 404)"}},
+      "BuildFilter": {"name": "build", "in": "query", "required": false, "schema": {"type": "integer", "x-sqe-valid-example": "$build:W1", "x-sqe-requirement": "FR-01", "x-sqe-source": "build/api.py (BuildLine/BuildItem filters)"}},
+      "Limit": {"name": "limit", "in": "query", "required": true, "schema": {"type": "integer", "minimum": 1, "x-sqe-valid-example": 100, "x-sqe-requirement": "FR-01", "x-sqe-source": "live schema: limit required for paginated lists"}}
+    },
+    "schemas": {
+      "BuildAllocation": {
+        "type": "object",
+        "required": ["items"],
+        "x-sqe-source": "build/serializers.py L1001-1053",
+        "properties": {
+          "items": {
+            "type": "array", "minItems": 1,
+            "description": "'Allocation items must be provided' when empty (serializers.py L1042)",
+            "x-sqe-requirement": "FR-01",
+            "items": {"$ref": "#/components/schemas/BuildAllocationItem"}
+          }
+        }
+      },
+      "BuildAllocationItem": {
+        "type": "object",
+        "required": ["build_line", "stock_item", "quantity"],
+        "x-sqe-source": "build/serializers.py L872-998",
+        "properties": {
+          "build_line": {
+            "type": "integer",
+            "description": "BOM line of the build in the URL",
+            "x-sqe-valid-example": "$line:W1",
+            "x-sqe-invalid-references": [
+              {"label": "line-of-another-build", "value": "$line:W2", "assumption": "A-07: the line must belong to the build in the URL (api.py L990-999 docstring: 'The BuildOrder object is specified by the URL'); the pinned code only compares parts (serializers.py L889-907)", "known_defect": "DC-05"}
+            ],
+            "x-sqe-requirement": "FR-01", "x-sqe-source": "serializers.py L880-907"
+          },
+          "stock_item": {
+            "type": "integer",
+            "x-sqe-valid-example": "$stock:W1",
+            "x-sqe-invalid-references": [
+              {"label": "stock-item-of-another-part", "value": "$stock:UNRELATED", "rule": "'Selected stock item does not match BOM line' (serializers.py L959-964, CD-02)"}
+            ],
+            "x-sqe-requirement": "FR-04", "x-sqe-source": "serializers.py L909-923, L959-964"
+          },
+          "quantity": {
+            "type": "number",
+            "multipleOf": 0.00001,
+            "minimum": 0, "exclusiveMinimum": true,
+            "maximum": 9999999999.99999,
+            "description": "max_digits=15, decimal_places=5, min_value=0; must be > 0; must not exceed the stock item's unallocated quantity",
+            "x-sqe-runtime-maximum": {"context": "available_quantity", "inclusive": true, "source": "serializers.py L966-980 (unallocated quantity of the referenced stock item at request time)"},
+            "x-sqe-valid-example": "4",
+            "x-sqe-requirement": "FR-02, FR-03, BR-01", "x-sqe-source": "serializers.py L925-934, L966-980"
+          },
+          "output": {
+            "type": "integer", "nullable": true,
+            "description": "Build output; required for tracked sub-parts, forbidden for untracked (serializers.py L983-997). The fixture line is untracked.",
+            "x-sqe-requirement": "FR-05", "x-sqe-source": "serializers.py L936-943, L983-997"
+          }
+        }
+      },
+      "BuildCancel": {
+        "type": "object",
+        "x-sqe-source": "build/serializers.py L648-691",
+        "properties": {
+          "remove_allocated_stock": {"type": "boolean", "default": false, "x-sqe-requirement": "FR-12"},
+          "remove_incomplete_outputs": {"type": "boolean", "default": false, "x-sqe-requirement": "FR-12"}
+        }
+      },
+      "BuildOutputCreate": {
+        "type": "object",
+        "required": ["quantity"],
+        "x-sqe-source": "build/serializers.py L343-486",
+        "properties": {
+          "quantity": {
+            "type": "number", "multipleOf": 0.00001,
+            "minimum": 0, "exclusiveMinimum": true, "maximum": 9999999999.99999,
+            "description": "> 0 (L379-400); integer only for trackable assemblies (not the fixture). No upper limit relative to the build quantity (over-production allowed).",
+            "x-sqe-valid-example": "5", "x-sqe-requirement": "FR-07", "x-sqe-source": "serializers.py L355-400"
+          },
+          "batch_code": {"type": "string", "maxLength": 100, "x-sqe-requirement": "FR-07", "x-sqe-source": "live schema"},
+          "serial_numbers": {"type": "string", "x-sqe-requirement": "FR-07", "x-sqe-source": "serializers.py L426-440 (not applicable to the untracked fixture)"},
+          "location": {"type": "integer", "nullable": true, "x-sqe-requirement": "FR-07", "x-sqe-source": "live schema"},
+          "auto_allocate": {"type": "boolean", "nullable": true, "default": false, "x-sqe-requirement": "FR-07", "x-sqe-source": "live schema"}
+        }
+      },
+      "BuildOutputComplete": {
+        "type": "object",
+        "required": ["outputs", "location"],
+        "x-sqe-source": "build/serializers.py L556-616",
+        "properties": {
+          "outputs": {"type": "array", "minItems": 1, "x-sqe-requirement": "FR-07", "items": {"$ref": "#/components/schemas/BuildOutputQuantity"}},
+          "location": {"type": "integer", "x-sqe-valid-example": "$location", "x-sqe-requirement": "FR-07", "x-sqe-source": "serializers.py L574-589 (structural locations rejected, CD-08)"},
+          "status_custom_key": {"type": "integer", "default": 10, "enum": [10, 50, 55, 60, 65, 70, 75, 85, 150], "x-sqe-requirement": "FR-07", "x-sqe-source": "live schema (stock status codes)"},
+          "accept_incomplete_allocation": {"type": "boolean", "default": false, "x-sqe-requirement": "FR-07", "x-sqe-source": "serializers.py L278-290"},
+          "notes": {"type": "string", "maxLength": 512, "x-sqe-requirement": "FR-07", "x-sqe-source": "live schema"}
+        }
+      },
+      "BuildOutputQuantity": {
+        "type": "object",
+        "required": ["output"],
+        "x-sqe-source": "build/serializers.py L293-340",
+        "properties": {
+          "output": {"type": "integer", "x-sqe-valid-example": "$output:W2", "x-sqe-requirement": "FR-07", "x-sqe-source": "serializers.py L257-290 (must be in production and belong to the build)"},
+          "quantity": {
+            "type": "number", "multipleOf": 0.00001, "minimum": 0, "exclusiveMinimum": true, "maximum": 9999999999.99999,
+            "x-sqe-runtime-maximum": {"context": "output_quantity", "inclusive": true, "source": "serializers.py L318-340 (quantity of the output being completed)"},
+            "x-sqe-requirement": "FR-07", "x-sqe-source": "serializers.py L304-340"
+          }
+        }
+      },
+      "BuildFinish": {
+        "type": "object",
+        "x-sqe-source": "build/serializers.py L694-816",
+        "properties": {
+          "accept_overallocated": {"type": "string", "enum": ["reject", "accept", "trim"], "default": "reject", "x-sqe-requirement": "FR-10, BR-04", "x-sqe-source": "serializers.py L694-705, L730-747"},
+          "accept_unallocated": {"type": "boolean", "default": false, "x-sqe-requirement": "FR-09, BR-02", "x-sqe-source": "serializers.py L748-765 (CD-01)"},
+          "accept_incomplete": {"type": "boolean", "default": false, "x-sqe-requirement": "FR-09", "x-sqe-source": "serializers.py L766-783 (CD-04)"}
+        }
+      }
+    }
+  }
+}

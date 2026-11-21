@@ -1,0 +1,13 @@
+# precision probe on BO9001 / SQE-W1 (available 100), restore before each request
+quantity='0.000001'     -> 400  allocations=[]  error={"quantity": ["Ensure that there are no more than 5 decimal places."]}
+quantity='0.00001'      -> 201  allocations=[1e-05]  error=null
+quantity='0.00000'      -> 400  allocations=[]  error={"quantity": ["Quantity must be greater than zero"]}
+quantity='-0.00001'     -> 400  allocations=[]  error={"quantity": ["Ensure this value is greater than or equal to 0."]}
+quantity='99.99999'     -> 201  allocations=[99.99999]  error=null
+quantity='100.00000'    -> 201  allocations=[100.0]  error=null
+quantity='100.00001'    -> 400  allocations=[]  error={"quantity": ["Available quantity (100) exceeded"]}
+quantity='12345678901'  -> 400  allocations=[]  error={"quantity": ["Ensure that there are no more than 10 digits before the decimal point."]}
+quantity=1e-05          -> 201  allocations=[1e-05]  error=null
+quantity='abc'          -> 400  allocations=[]  error={"quantity": ["A valid number is required."]}
+quantity=None           -> 400  allocations=[]  error={"quantity": ["This field may not be null."]}
+restored: True

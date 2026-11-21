@@ -86,6 +86,15 @@ to `local/sqe-test-accounts.env` (ignored).
 ./scripts/run_api_tests.ps1 selfcheck # drives BO9002 to issued, completed and cancelled (one at a time) and checks restore after each
 ```
 
+**Generated EP/BVA test data (Phase 06C).** `python tests/team/api/generate_test_data.py` regenerates
+`tests/team/api/generated/test_data.json` from `tests/team/api/openapi/sqe-build-api.json`; this runs on
+Windows Python (standard library only) or in the test image. `./scripts/run_api_tests.ps1 test` runs it
+together with the hand-written API tests (`test_generator.py` and `test_generated_data.py` are in the
+same folder). The constraint-change demo is
+`python tests/team/api/openapi/make_constraint_demo.py out/constraint-demo`. Details:
+[api-test-data-generation.md](api-test-data-generation.md). The full API suite takes about 10 minutes
+(the generated part about 7).
+
 **Fixture baseline** (`tests/team/api/sqe_fixture.py`). All records are identified by the `SQE`
 prefix and the `BO90xx` references:
 
@@ -96,6 +105,7 @@ prefix and the `BO90xx` references:
 | Parts | `SQE-ASM-001` (assembly) and `SQE-CMP-001` (untracked component); BOM: 2 × component per assembly |
 | Stock | `SQE-CMP-001` batch `SQE-W1` = 100 and batch `SQE-W2` = 100, at "SQE Test Location" |
 | Builds | `BO9001` (W1 tests) and `BO9002` (W2 tests), each 5 × assembly, PENDING, no outputs, no allocations (10 required) |
+| Unrelated record (06C) | Part `SQE-CMP-099` (in no BOM) with stock batch `SQE-X` = 10: the "stock item of another part" class (FR-04); never successfully allocated |
 
 **How tests stay independent.** Each W1 test restores `BO9001` and `SQE-W1`, and each W2 test
 restores `BO9002` and `SQE-W2`, before it runs:

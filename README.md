@@ -59,8 +59,12 @@ options, role decisions) and a restore self-check; checkpoint 06B-C capped the a
 | [docs/traceability.md](docs/traceability.md) | Traceability matrix (FR, BR, risk, technique, tests) and the provisional 59-function inventory |
 | [docs/environment.md](docs/environment.md) | How to run the application, reset it, and run our tests |
 
-Executed so far: 2 feasibility unit tests and 18 API tests (W1 and W2). Requirements coverage
-(GQM-01) is still **0/12 fully verified**: 10/12 are partially tested and 2/12 not tested, because
+Phase 06C adds the OpenAPI-driven EP/BVA test-data generator ([docs/api-test-data-generation.md](docs/api-test-data-generation.md)):
+184 generated cases from a focused spec, of which 55 (allocate and finish) drive real API tests.
+
+Executed so far: 2 feasibility unit tests, 18 hand-written API tests (W1 and W2), 11 generator checks and
+55 generated API cases. Requirements coverage
+(GQM-01) is still **0/12 fully verified**: all 12 are partially tested, because
 unit, browser, EP/BVA-generator and mutation tests are still to come. Everything else is PENDING.
 
 ## Verify the imported baseline

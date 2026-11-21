@@ -1,0 +1,102 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.1.1, pluggy-1.7.0
+rootdir: /work/tests/team/api
+configfile: pytest.ini
+plugins: platformdirs-4.13.5
+collected 84 items
+
+tests/team/api/test_generated_data.py ........x......................... [ 40%]
+.....................                                                    [ 65%]
+tests/team/api/test_generator.py ...........                             [ 78%]
+tests/team/api/test_w1_allocation_api.py ........                        [ 88%]
+tests/team/api/test_w2_completion_api.py ..........                      [100%]
+
+==================================== PASSES ====================================
+----------------- generated xml file: /work/out/api/junit.xml ------------------
+=========================== short test summary info ============================
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[path:id:EP:valid-reference]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[path:id:EP:invalid-nonexistent-id]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[path:id:EP:invalid-wrong-type]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items:EP:invalid-empty-list]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items:EP:invalid-wrong-type]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items:EP:omitted]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].build_line:EP:valid-reference]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].build_line:EP:invalid-nonexistent-id]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].build_line:EP:invalid-wrong-type]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].build_line:EP:null]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].build_line:EP:omitted]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].stock_item:EP:valid-reference]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].stock_item:EP:invalid-nonexistent-id]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].stock_item:EP:invalid-stock-item-of-another-part]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].stock_item:EP:invalid-wrong-type]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].stock_item:EP:null]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].stock_item:EP:omitted]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].quantity:BVA:lower-below]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].quantity:BVA:lower-at]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].quantity:BVA:lower-above]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].quantity:BVA:upper-below]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].quantity:BVA:upper-at]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].quantity:BVA:upper-above]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].quantity:EP:valid-representative]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].quantity:EP:invalid-below-minimum]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].quantity:EP:invalid-above-runtime-maximum]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].quantity:EP:invalid-above-schema-maximum]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].quantity:EP:invalid-too-many-decimal-places]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].quantity:EP:invalid-wrong-type]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].quantity:EP:null]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].quantity:EP:omitted]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].output:EP:invalid-nonexistent-id]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].output:EP:invalid-wrong-type]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].output:EP:null]
+PASSED tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].output:EP:omitted]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[path:id:EP:valid-reference]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[path:id:EP:invalid-nonexistent-id]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[path:id:EP:invalid-wrong-type]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[body:accept_overallocated:EP:enum-reject]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[body:accept_overallocated:EP:enum-accept]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[body:accept_overallocated:EP:enum-trim]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[body:accept_overallocated:EP:invalid-not-in-enum]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[body:accept_overallocated:EP:null]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[body:accept_overallocated:EP:omitted]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[body:accept_unallocated:EP:true]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[body:accept_unallocated:EP:false]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[body:accept_unallocated:EP:invalid-wrong-type]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[body:accept_unallocated:EP:null]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[body:accept_unallocated:EP:omitted]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[body:accept_incomplete:EP:true]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[body:accept_incomplete:EP:false]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[body:accept_incomplete:EP:invalid-wrong-type]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[body:accept_incomplete:EP:null]
+PASSED tests/team/api/test_generated_data.py::test_generated_finish_input_validation[body:accept_incomplete:EP:omitted]
+PASSED tests/team/api/test_generator.py::test_gen_01_reads_the_specification
+PASSED tests/team/api/test_generator.py::test_gen_02_deterministic
+PASSED tests/team/api/test_generator.py::test_gen_03_boundaries_follow_constraints
+PASSED tests/team/api/test_generator.py::test_gen_04_required_and_optional
+PASSED tests/team/api/test_generator.py::test_gen_05_valid_and_invalid_classes_distinct_and_single_fault
+PASSED tests/team/api/test_generator.py::test_gen_06_decimal_boundaries_exact
+PASSED tests/team/api/test_generator.py::test_gen_07_unsupported_features_reported[<lambda>-unsupported schema keyword]
+PASSED tests/team/api/test_generator.py::test_gen_07_unsupported_features_reported[<lambda>-unsupported or missing type]
+PASSED tests/team/api/test_generator.py::test_gen_07_unsupported_features_reported[<lambda>-needs multipleOf]
+PASSED tests/team/api/test_generator.py::test_gen_08_case_ids_unique
+PASSED tests/team/api/test_generator.py::test_gen_09_committed_generated_file_is_current
+PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_01_manager_can_read_build
+PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_02_viewer_can_read_build
+PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_03_viewer_cannot_allocate
+PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_04_manager_allocates_valid_quantity
+PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_05_zero_quantity_rejected
+PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_06_quantity_above_available_rejected
+PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_07_allocation_persisted_and_read_back
+PASSED tests/team/api/test_w1_allocation_api.py::test_api_w1_08_repeated_allocation_behaviour
+PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_01_happy_path_consumes_exactly_the_allocation
+PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_02_repeated_finish_after_completion_rejected
+PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_03_finish_from_pending_rejected
+PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_04_finish_with_incomplete_output_rejected
+PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_05_partial_allocation_needs_accept_unallocated
+PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_06_overallocation_rejected_then_trimmed
+PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_07_overallocation_accepted_consumes_all
+PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_r1_viewer_denied_w2_actions
+PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_r2_manager_can_hold_and_cancel_but_not_delete
+PASSED tests/team/api/test_w2_completion_api.py::test_api_w2_r3_manager_can_create_build
+XFAIL tests/team/api/test_generated_data.py::test_generated_allocate[body:items[0].build_line:EP:invalid-line-of-another-build] - DC-05: a build line of another build is accepted and allocated to that other build
+================== 83 passed, 1 xfailed in 552.97s (0:09:12) ===================
+exit code: 0 | 555 s

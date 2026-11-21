@@ -1,0 +1,13 @@
+old spec 9af35da71c66 -> new spec 6480420265e0
+cases: 184 -> 184
+CHANGED  build_allocate:body:items[0].quantity:BVA:lower-above  value '0.00001' -> '1.01', expected valid -> valid
+CHANGED  build_allocate:body:items[0].quantity:BVA:lower-at  value '0.00000' -> '1.00', expected invalid -> valid
+CHANGED  build_allocate:body:items[0].quantity:BVA:lower-below  value '-0.00001' -> '0.99', expected invalid -> invalid
+CHANGED  build_allocate:body:items[0].quantity:BVA:upper-above  value '100.00001' -> '100.01', expected invalid -> invalid
+CHANGED  build_allocate:body:items[0].quantity:BVA:upper-at  value '100.00000' -> '100.00', expected valid -> valid
+CHANGED  build_allocate:body:items[0].quantity:BVA:upper-below  value '99.99999' -> '99.99', expected valid -> valid
+CHANGED  build_allocate:body:items[0].quantity:EP:invalid-above-runtime-maximum  value '101.00000' -> '101.00', expected invalid -> invalid
+CHANGED  build_allocate:body:items[0].quantity:EP:invalid-above-schema-maximum  value '10000000000.00000' -> '10000000000.01', expected invalid -> invalid
+CHANGED  build_allocate:body:items[0].quantity:EP:invalid-below-minimum  value '-1.00000' -> '0.00', expected invalid -> invalid
+CHANGED  build_allocate:body:items[0].quantity:EP:invalid-too-many-decimal-places  value '50.000001' -> '50.501', expected invalid -> invalid
+CHANGED  build_allocate:body:items[0].quantity:EP:valid-representative  value '50.00000' -> '50.50', expected valid -> valid
