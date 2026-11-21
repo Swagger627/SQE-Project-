@@ -1,0 +1,10 @@
+Cosmic Ray 8.9.0, target: build/serializers.py line 977 "if quantity > q:" (BR1)
+line 977  AddNot                               worker=NORMAL    test=KILLED    +        if not quantity > q:
+line 977  ReplaceComparisonOperator_Gt_Eq      worker=NORMAL    test=KILLED    +        if quantity == q:
+line 977  ReplaceComparisonOperator_Gt_GtE     worker=NORMAL    test=KILLED    +        if quantity >= q:
+line 977  ReplaceComparisonOperator_Gt_Is      worker=NORMAL    test=KILLED    +        if quantity is q:
+line 977  ReplaceComparisonOperator_Gt_IsNot   worker=NORMAL    test=KILLED    +        if quantity is not q:
+line 977  ReplaceComparisonOperator_Gt_Lt      worker=NORMAL    test=KILLED    +        if quantity < q:
+line 977  ReplaceComparisonOperator_Gt_LtE     worker=NORMAL    test=KILLED    +        if quantity <= q:
+line 977  ReplaceComparisonOperator_Gt_NotEq   worker=NORMAL    test=SURVIVED  +        if quantity != q:
+executed mutants: 8 | killed: 7 | survived: 1 | mutation score: 7/8 = 87.5%

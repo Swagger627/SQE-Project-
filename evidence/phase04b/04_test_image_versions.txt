@@ -1,0 +1,8 @@
+Python 3.14.10
+coverage                                     7.17.0
+Django                                       5.2.17
+parso                                        0.8.7
+pytest                                       9.1.1
+pytest-django                                4.14.0
+cosmic_ray                                   8.9.0
+cosmic-ray, version 8.9.0

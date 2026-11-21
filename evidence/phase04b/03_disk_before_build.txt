@@ -1,0 +1,11 @@
+# Disk BEFORE test image build 2026-11-21T10:18:19Z
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          29        11        9.7GB     1.973GB (20%)
+Containers      13        5         241MB     221.7MB (91%)
+Local Volumes   9         5         8.067GB   97.03MB (1%)
+Build Cache     144       0         4.976GB   2.616GB
+IMAGE                       ID             DISK USAGE   CONTENT SIZE   EXTRA
+inventree/inventree:1.7.3   bd58a1d1891d       2.09GB          545MB   U    
+C: free 10.88 GB
+D: free 63.69 GB
+docker vhdx 22.95 GB

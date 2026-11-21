@@ -1,0 +1,8 @@
+# Disk AFTER test image build 2026-11-21T10:19:17Z
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          30        11        9.794GB   2.067GB (21%)
+Containers      13        5         241MB     221.7MB (91%)
+Local Volumes   9         5         8.067GB   97.03MB (1%)
+Build Cache     166       0         5.604GB   2.616GB
+C: free 10.82 GB
+docker vhdx 23.01 GB

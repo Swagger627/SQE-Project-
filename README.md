@@ -18,7 +18,8 @@ SE3002 Software Quality Engineering, Final Project, Fall 2026. Group of three st
 | Path | Owner | Contents |
 |---|---|---|
 | `upstream/` | **Upstream (not our work)** | Unmodified InvenTree backend source pinned to the commit above, plus its manifest. See [upstream/BASELINE.md](upstream/BASELINE.md). |
-| `scripts/` | Team | Our helper scripts (currently `verify_upstream.py`) |
+| `scripts/` | Team | Our helper scripts (`verify_upstream.py`, `run_team_tests.ps1`) |
+| `docker/test/` | Team | Minimal test image (official 1.7.3 image plus test tools) |
 | `tests/team/` | Team | **Our own tests**, created when testing starts. Upstream tests live under `upstream/` and earn no marks. |
 | `docs/` | Team | Project documents (test plan, risk register, traceability and so on), added when written |
 | `evidence/` | Team | Curated evidence that is committed (reports and screenshots referenced by the final report). Temporary tool output goes to `out/`, which is ignored by Git. |
@@ -35,8 +36,11 @@ SE3002 Software Quality Engineering, Final Project, Fall 2026. Group of three st
 
 ## Current phase
 
-**Phase 04A: baseline import.** The pinned upstream backend has been imported and verified. No
-project tests have been written or run yet.
+**Phase 04B: test environment check.** The pinned upstream backend has been imported and verified
+(Phase 04A). A minimal test container and one feasibility test module (2 tests) have been run with
+branch coverage, plus a one-line Cosmic Ray experiment. Results are in `evidence/phase04b/` and
+setup steps in [docs/environment.md](docs/environment.md). The full unit-test suite has not been
+written yet.
 
 ## Verify the imported baseline
 

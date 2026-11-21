@@ -1,0 +1,5 @@
+coverage.py 7.17.0 | branch coverage: True | generated 2026-11-21T10:29:15.424915
+BuildAllocationItemSerializer.validate_build_line    statements 3/6  branches 1/4  combined 40%  missing lines [896, 901, 903]
+BuildAllocationItemSerializer.validate_stock_item    statements 2/3  branches 1/2  combined 60%  missing lines [921]
+BuildAllocationItemSerializer.validate_quantity      statements 2/3  branches 1/2  combined 60%  missing lines [932]
+BuildAllocationItemSerializer.validate               statements 15/19  branches 6/10  combined 72%  missing lines [962, 970, 984, 992]

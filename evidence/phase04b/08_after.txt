@@ -1,0 +1,23 @@
+# Phase 04B AFTER snapshot 2026-11-21T10:29:34Z
+inventree-proxy	caddy:alpine	Up 54 minutes (healthy)
+inventree-worker	inventree/inventree:1.7.3	Up 13 minutes (healthy)
+inventree-server	inventree/inventree:1.7.3	Up 54 minutes (healthy)
+inventree-db	postgres:17	Up About an hour (healthy)
+inventree-cache	redis:7-alpine	Up About an hour (healthy)
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          30        11        9.794GB   2.067GB (21%)
+Containers      13        5         241MB     221.7MB (91%)
+Local Volumes   9         5         8.067GB   97.03MB (1%)
+Build Cache     166       0         5.604GB   2.616GB
+sqe-inventree-test:1.7.3 2.17GB
+inventree/inventree:1.7.3 2.09GB
+inventree-proxy 16.14MiB / 7.381GiB
+inventree-worker 725.2MiB / 7.381GiB
+inventree-server 661.3MiB / 7.381GiB
+inventree-db 72.53MiB / 7.381GiB
+inventree-cache 6.539MiB / 7.381GiB
+RAM free 0.88 / 15.25 GB
+C: free 10.79 GB
+D: free 63.68 GB
+docker vhdx 23.04 GB
+5.9M	out

@@ -1,0 +1,14 @@
+# coverage.py configuration for our tests (run from tests/team/).
+[run]
+branch = True
+data_file = ../../out/coverage/.coverage
+source = ../../upstream/InvenTree/src/backend/InvenTree/build
+# Upstream tests and schema migrations are not business logic (and upstream tests are never run).
+omit =
+    */build/test*.py
+    */build/tests.py
+    */build/migrations/*
+
+[report]
+show_missing = True
+skip_empty = True
