@@ -1,0 +1,101 @@
+# reset before probing: nothing to change
+
+## Access (GET the SQE translation)
+  anonymous  GET /api/translations/sqe-translation-test/sqe-interface-strings/es/ -> 404
+  translator GET /api/translations/sqe-translation-test/sqe-interface-strings/es/ -> 200
+  reviewer   GET /api/translations/sqe-translation-test/sqe-interface-strings/es/ -> 200
+
+## W1 translate "Welcome" (translator)
+  before: state=0 target=['']
+  translator PATCH 'Welcome'            target='Bienvenido'                 state=20    -> 200 
+             read-back (admin): state=20 target=['Bienvenido']   (expect 200, state 20)
+  translator PATCH 'Welcome'            target='Bienvenido'                 state=20    -> 200 
+             read-back (admin): state=20 target=['Bienvenido']   (repeated identical request: expect 200, no change)
+  es units after repeat: 5
+
+## W2 review "Welcome"
+  translator PATCH 'Welcome'            target='Bienvenido'                 state=30    -> 400 {"type": "validation_error", "errors": [{"code": "invalid", "detail": "You do not have permission to approve translations.", "attr": "state"}]}
+             read-back (admin): state=20 target=['Bienvenido']   (BR-02: translator approves -> expect rejection)
+  reviewer   PATCH 'Welcome'            target='Bienvenido'                 state=30    -> 200 
+             read-back (admin): state=30 target=['Bienvenido']   (expect 200, state 30 approved)
+
+## BR-03 approved string protection ("Welcome" is approved)
+  translator PATCH 'Welcome'            target='Bienvenida'                 state=20    -> 403 {"type": "client_error", "errors": [{"code": "permission_denied", "detail": "Only reviewers can change approved strings. Please add a suggestion if you think the string should be changed.", "attr": null}]}
+             read-back (admin): state=30 target=['Bienvenido']   (expect denial: only reviewers change approved strings)
+  translator PATCH 'Welcome'            target='Bienvenido'                 state=10    -> 403 {"type": "client_error", "errors": [{"code": "permission_denied", "detail": "Only reviewers can change approved strings. Please add a suggestion if you think the string should be changed.", "attr": null}]}
+             read-back (admin): state=30 target=['Bienvenido']   (state-only change by translator: expect denial)
+  reviewer   PATCH 'Welcome'            target='Bienvenidos'                state=30    -> 200 
+             read-back (admin): state=30 target=['Bienvenidos']   (reviewer edits approved text, stays approved: expect 200, state 30)
+  reviewer   PATCH 'Welcome'            target='Bienvenidos'                state=20    -> 200 
+             read-back (admin): state=20 target=['Bienvenidos']   (reviewer un-approves to translated: expect 200, state 20)
+  reviewer   PATCH 'Welcome'            target='Te damos la bienvenida'     state=30    -> 200 
+             read-back (admin): state=11 target=['Te damos la bienvenida']   (22 chars > max-length 20 requested as approved: enforced check)
+
+## W2 alternative: send back for editing ("Cancel")
+  translator PATCH 'Cancel'             target='Cancelar'                   state=20    -> 200 
+             read-back (admin): state=20 target=['Cancelar']   (translator translates)
+  reviewer   PATCH 'Cancel'             target='Cancelar'                   state=10    -> 200 
+             read-back (admin): state=10 target=['Cancelar']   (reviewer marks needs editing: expect 200, state 10)
+  translator PATCH 'Cancel'             target='Anular'                     state=20    -> 200 
+             read-back (admin): state=20 target=['Anular']   (translator fixes it: expect 200, state 20)
+
+## BR-01 length ("Save changes", flag max-length:20, enforced check max-length)
+  translator PATCH 'Save changes'       target='GGGGGGGGGGGGGGGGGGG'        state=20    -> 200 
+             read-back (admin): state=20 target=['GGGGGGGGGGGGGGGGGGG']   (19 chars)
+  translator PATCH 'Save changes'       target='GGGGGGGGGGGGGGGGGGGG'       state=20    -> 200 
+             read-back (admin): state=20 target=['GGGGGGGGGGGGGGGGGGGG']   (20 chars)
+  translator PATCH 'Save changes'       target='GGGGGGGGGGGGGGGGGGGGG'      state=20    -> 200 
+             read-back (admin): state=11 target=['GGGGGGGGGGGGGGGGGGGGG']   (21 chars)
+  translator PATCH 'Save changes'       target='Guardar'                    state=20    -> 200 
+             read-back (admin): state=20 target=['Guardar']   (back to a short valid text)
+  translator PATCH 'Save changes'       target='<1199 chars>'               state=20    -> 200 
+             read-back (admin): state=11 target=['<1199 chars>']   (1199 chars; hard limit 10*(20+100) = 1200)
+  translator PATCH 'Save changes'       target='<1200 chars>'               state=20    -> 200 
+             read-back (admin): state=11 target=['<1200 chars>']   (1200 chars; hard limit 10*(20+100) = 1200)
+  translator PATCH 'Save changes'       target='<1201 chars>'               state=20    -> 400 {"type": "validation_error", "errors": [{"code": "invalid", "detail": "Translation text too long!", "attr": "target"}]}
+             read-back (admin): state=11 target=['<1200 chars>']   (1201 chars; hard limit 10*(20+100) = 1200)
+
+## BR-04 text/state consistency ("Invalid input", translator)
+  translator PATCH 'Invalid input'      target=''                           state=20    -> 400 {"type": "validation_error", "errors": [{"code": "blank", "detail": "This field may not be blank.", "attr": "target.0"}]}
+             read-back (admin): state=0 target=['']   (empty text + translated)
+  translator PATCH 'Invalid input'      target='Entrada'                    state=0     -> 400 {"type": "validation_error", "errors": [{"code": "invalid", "detail": "Can not use empty state with non empty target", "attr": "state"}]}
+             read-back (admin): state=0 target=['']   (text + untranslated)
+  translator PATCH 'Invalid input'      target='Entrada'                    state=11    -> 400 {"type": "validation_error", "errors": [{"code": "invalid", "detail": "This state cannot be set manually.", "attr": "state"}]}
+             read-back (admin): state=0 target=['']   (needs rewriting (set manually))
+  translator PATCH 'Invalid input'      target='Entrada'                    state=12    -> 400 {"type": "validation_error", "errors": [{"code": "invalid", "detail": "This state cannot be set manually.", "attr": "state"}]}
+             read-back (admin): state=0 target=['']   (needs checking (set manually))
+  translator PATCH 'Invalid input'      target='Entrada'                    state=5     -> 400 {"type": "validation_error", "errors": [{"code": "invalid_choice", "detail": "\"5\" is not a valid choice.", "attr": "state"}]}
+             read-back (admin): state=0 target=['']   (unknown state)
+  translator PATCH 'Invalid input'      target='Entrada'                    state=100   -> 400 {"type": "validation_error", "errors": [{"code": "invalid", "detail": "Invalid state", "attr": "state"}]}
+             read-back (admin): state=0 target=['']   (read-only state)
+  translator PATCH 'Invalid input'      target='Entrada'                    state=None  -> 400 {"type": "validation_error", "errors": [{"code": "invalid", "detail": "Please provide both state and target for a partial update", "attr": "state"}, {"code": "invalid", "detail": "Please provide both state and target for a partial update", "attr": "target"}]}
+             read-back (admin): state=0 target=['']   (state missing)
+  translator PATCH 'Invalid input'      target='Entrada'                    state=10    -> 200 
+             read-back (admin): state=10 target=['Entrada']   (text + needs editing)
+  translator PATCH 'Invalid input'      target='Entrada no válida'          state=20    -> 200 
+             read-back (admin): state=20 target=['Entrada no válida']   (text + translated)
+  translator PATCH 'Invalid input'      target=''                           state=0     -> 200 
+             read-back (admin): state=0 target=['']   (empty text + untranslated)
+
+## BR-02 decision: review enabled (A) x reviewer permission (B), on "Account settings"
+  translator PATCH 'Account settings'   target='Configuración'              state=20    -> 200 
+             read-back (admin): state=20 target=['Configuración']   (prepare: translated)
+  A=True  B=False:
+  translator PATCH 'Account settings'   target='Configuración'              state=30    -> 400 {"type": "validation_error", "errors": [{"code": "invalid", "detail": "You do not have permission to approve translations.", "attr": "state"}]}
+             read-back (admin): state=20 target=['Configuración']   (expect rejection)
+  A=True  B=True :
+  reviewer   PATCH 'Account settings'   target='Configuración'              state=30    -> 200 
+             read-back (admin): state=30 target=['Configuración']   (expect 200)
+  reviewer   PATCH 'Account settings'   target='Configuración'              state=20    -> 200 
+             read-back (admin): state=20 target=['Configuración']   (back to translated)
+  project translation_review -> False
+  A=False B=True :
+  reviewer   PATCH 'Account settings'   target='Configuración'              state=30    -> 400 {"type": "validation_error", "errors": [{"code": "invalid", "detail": "Translation reviews are turned off.", "attr": "state"}]}
+             read-back (admin): state=20 target=['Configuración']   (expect rejection: reviews turned off)
+  A=False B=False:
+  translator PATCH 'Account settings'   target='Configuración'              state=30    -> 400 {"type": "validation_error", "errors": [{"code": "invalid", "detail": "Translation reviews are turned off.", "attr": "state"}]}
+             read-back (admin): state=20 target=['Configuración']   (expect rejection)
+  project translation_review -> True (restored)
+
+# reset after probing: ["unit 'Welcome': state 11 -> 0 (untranslated)", "unit 'Save changes': state 11 -> 0 (untranslated)", "unit 'Cancel': state 20 -> 0 (untranslated)", "unit 'Account settings': state 20 -> 0 (untranslated)"]
+# baseline problems: none (FIXTURE AT BASELINE)

@@ -21,6 +21,8 @@ node_modules/
 !.env.example
 *.pem
 *.key
+# exception: the pinned upstream source is committed byte-for-byte (contains a public SAML test key)
+!upstream/weblate/weblate/trans/tests/data/saml.key
 
 # ---- Generated test output (curated evidence goes under evidence/) ----
 .coverage

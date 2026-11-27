@@ -1,0 +1,48 @@
+# Local Weblate stack for the SQE project.
+# Based on the official https://github.com/WeblateOrg/docker-compose/blob/c48b42db390742f92195efc4ac668fdf8096e1d1/docker-compose.yml
+# (the official configuration on the release day of weblate-2026.11.2). Changes, all documented in docs/environment.md:
+#   1. images pinned to exact tags and digests (the official file uses the floating `weblate/weblate` tag);
+#   2. the web port is published on 127.0.0.1:8080 only (README "ports: 80:8080" example, loopback only);
+#   3. variables come from the git-ignored local/weblate.env (template: environment.example);
+#   4. restart "unless-stopped" instead of "always", so a stopped stack stays stopped on this shared laptop.
+# The weblate container runs the web server and the Celery workers itself (official single-container image).
+name: sqe-weblate
+
+services:
+  cache:
+    image: valkey/valkey:9.1.3@sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7
+    volumes:
+      - redis-data:/data
+    command: [valkey-server, --save, '60', '1', --loglevel, warning]
+    restart: unless-stopped
+    read_only: true
+  database:
+    image: postgres:18-alpine@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    env_file:
+      - ../../local/weblate.env
+    restart: unless-stopped
+  weblate:
+    image: weblate/weblate:2026.11.2.0@sha256:559bb57e2cae8471386ac646cb852c615996d199d02a3f8894d004acb03a1b77
+    depends_on:
+      - cache
+      - database
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - weblate-data:/app/data
+      - weblate-cache:/app/cache
+    env_file:
+      - ../../local/weblate.env
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /run
+      - /tmp
+
+volumes:
+  weblate-cache: {}
+  weblate-data: {}
+  postgres-data: {}
+  redis-data: {}

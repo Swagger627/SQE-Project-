@@ -1,0 +1,8 @@
+anonymous  PATCH unit (translate)            -> 401 | read-back 0
+reviewer   PATCH untranslated unit, state 20 -> 200 | read-back 20
+translator PATCH translated unit, state 10   -> 200 | read-back 10
+translator DELETE unit                       -> 403 | units 5
+translator PATCH project settings            -> 403 | review True
+reviewer   PATCH project settings            -> 403 | review True
+reset: ["unit 'Invalid input': state 10 -> 0 (untranslated)", 'component: pending changes committed to the PO file']
+baseline problems: none

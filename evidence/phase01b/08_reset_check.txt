@@ -1,0 +1,40 @@
+## 1. dirty the fixture
+fixture dirtied; baseline problems now:
+  project settings {'slug': 'sqe-translation-test', 'translation_review': False, 'source_review': False, 'access_control': 100}
+  enforced_checks []
+  unit 'Cancel' not untranslated: {'state': 10, 'target': ['Cancelar'], 'flags': 'max-length:20', 'has_suggestion': False}
+  unit 'Save changes' not untranslated: {'state': 11, 'target': ['GGGGGGGGGGGGGGGGGGGGGGGGG'], 'flags': 'max-length:20', 'has_suggestion': False}
+  unit 'Welcome' not untranslated: {'state': 30, 'target': ['Bienvenido'], 'flags': 'max-length:20', 'has_suggestion': False}
+  sqe_translator teams ['Review']
+
+## 2. verify (expect NOT AT BASELINE, exit 1)
+  "sqe_reviewer": [
+   "Review"
+  ]
+ }
+}
+NOT AT BASELINE:
+  project settings {'slug': 'sqe-translation-test', 'translation_review': False, 'source_review': False, 'access_control': 100}
+  enforced_checks []
+  unit 'Cancel' not untranslated: {'state': 10, 'target': ['Cancelar'], 'flags': 'max-length:20', 'has_suggestion': False}
+  unit 'Save changes' not untranslated: {'state': 11, 'target': ['GGGGGGGGGGGGGGGGGGGGGGGGG'], 'flags': 'max-length:20', 'has_suggestion': False}
+  unit 'Welcome' not untranslated: {'state': 30, 'target': ['Bienvenido'], 'flags': 'max-length:20', 'has_suggestion': False}
+  sqe_translator teams ['Review']
+verify exit 1
+
+## 3. reset
+project sqe-translation-test: repaired ['translation_review']
+component: enforced_checks set to ['max-length']
+user sqe_translator: added to project team Translate
+user sqe_translator: removed from other project team http://localhost:8080/api/groups/13/
+unit 'Welcome': state 30 -> 0 (untranslated)
+unit 'Save changes': state 11 -> 0 (untranslated)
+unit 'Cancel': state 10 -> 0 (untranslated)
+FIXTURE AT BASELINE
+
+## 4. reset again (expect nothing to change)
+reset: nothing to change
+FIXTURE AT BASELINE
+
+## 5. verify
+FIXTURE AT BASELINE

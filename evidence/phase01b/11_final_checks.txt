@@ -1,0 +1,47 @@
+## Phase 01B final verification (2026-11-27T19:46:22Z)
+### 1. upstream baseline
+online check against GitHub WeblateOrg/weblate@3562388: manifest matches (2693 files)
+PASS
+### 2. health
+SERVICE    IMAGE                                                                                                 STATUS                    PORTS
+cache      valkey/valkey:9.1.3@sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7           Up 10 minutes             6379/tcp
+database   postgres:18-alpine@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71            Up 10 minutes             5432/tcp
+weblate    weblate/weblate:2026.11.2.0@sha256:559bb57e2cae8471386ac646cb852c615996d199d02a3f8894d004acb03a1b77   Up 10 minutes (healthy)   127.0.0.1:8080->8080/tcp
+API http://127.0.0.1:8080/api/ -> 200
+### 3. seed twice
+seed: nothing to change
+FIXTURE AT BASELINE
+seed: nothing to change
+FIXTURE AT BASELINE
+### 4. reset + verify
+reset: nothing to change
+FIXTURE AT BASELINE
+FIXTURE AT BASELINE
+### 9. unrelated Docker resources (expected unchanged: minikube, rahbar-chroma-real, 10 rahbar images, cpverify, redis 7.4.12, kicbase, chroma)
+minikube Exited (255) 6 days ago
+rahbar-chroma-real Exited (143) 3 weeks ago
+minikube
+rahbar-chroma-real
+chromadb/chroma:1.0.12 cpverify-frontend:latest kicbase/stable:v0.0.51 rahbar-api:2d25894 rahbar-api:5.2 rahbar-api:dev rahbar-api:sec rahbar-indexer:dev rahbar-indexer:pre43 rahbar-indexer:sec rahbar-ui:2d25894 rahbar-ui:dev rahbar-ui:sec redis:7.4.12-alpine3.21 
+### 10/11. git
+ M README.md
+ M docs/ai-use-log.md
+?? .gitattributes
+?? deploy/
+?? docs/environment.md
+?? docs/test-basis.md
+?? docs/workflows.md
+?? evidence/phase01b/
+?? scripts/
+?? upstream/
+visibility: private
+### 8. secret scan (files that would be committed, excluding upstream/)
+generated secrets checked: 7 values; files containing any of them: 0
+pattern scan done
+tool-name scan of files to be committed (excluding upstream/ and docs/ai-use-log.md):
+files matching: 1
+(the only matches are the file name docs/ai-use-log.md in the git status line and in the label above)
+sqe-weblate-weblate-1 cpu=38.57% mem=1.88GiB / 7.381GiB
+sqe-weblate-database-1 cpu=0.05% mem=77.41MiB / 7.381GiB
+sqe-weblate-cache-1 cpu=0.19% mem=10.8MiB / 7.381GiB
+C: free 31.8 GB; D: free 54.2 GB

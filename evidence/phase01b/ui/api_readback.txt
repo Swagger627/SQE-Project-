@@ -1,0 +1,6 @@
+API read-back (admin) after the UI save of W1: {"id": 6, "source": ["Welcome"], "target": ["Bienvenido"], "state": 20, "translated": true, "approved": false, "fuzzy": false, "has_failing_check": false}
+API read-back after the UI save of 21 chars on "Save changes": {"id": 7, "target": ["Guardar los cambios!!"], "state": 11, "translated": false, "fuzzy": true, "has_failing_check": true}
+API read-back after the rejected UI save of 1201 chars: {"id": 7, "target": ["Guardar los cambios!!"], "state": 11, "has_failing_check": true} (unchanged)
+API read-back after the reviewer approved "Welcome" in the UI: {"id": 6, "target": ["Bienvenido"], "state": 30, "approved": true, "translated": true}
+API read-back after the reviewer sent "Welcome" back (Needs editing) in the UI: {"id": 6, "target": ["Bienvenido"], "state": 10, "approved": false, "fuzzy": true}
+API read-back after re-approving "Welcome" (setup for the translator restriction check): {"id": 6, "target": ["Bienvenido"], "state": 30, "approved": true}

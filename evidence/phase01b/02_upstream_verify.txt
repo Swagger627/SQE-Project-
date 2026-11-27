@@ -1,0 +1,6 @@
+files: manifest 2693, on disk 2693; missing 0, extra 0, modified 0
+online check against GitHub WeblateOrg/weblate@3562388: manifest matches (2693 files)
+PASS
+  MODIFIED: weblate/api/views.py
+FAIL
+PASS

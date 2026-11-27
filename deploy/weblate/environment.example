@@ -1,0 +1,27 @@
+# Template for local/weblate.env (git-ignored). `scripts/weblate.ps1 init` creates local/weblate.env from this
+# file and fills every CHANGE_ME with a random value. Keys follow the official "environment" file of
+# WeblateOrg/docker-compose at c48b42db; values marked SQE differ from it.
+WEBLATE_DEBUG=0
+WEBLATE_LOGLEVEL=INFO
+WEBLATE_SITE_TITLE=SQE Weblate
+WEBLATE_SITE_DOMAIN=localhost:8080
+WEBLATE_ADMIN_NAME=SQE Admin
+WEBLATE_ADMIN_EMAIL=sqe-admin@example.com
+WEBLATE_ADMIN_PASSWORD=CHANGE_ME
+WEBLATE_SERVER_EMAIL=weblate@example.com
+WEBLATE_DEFAULT_FROM_EMAIL=weblate@example.com
+WEBLATE_ALLOWED_HOSTS=*
+# SQE: accounts are created by the seed script only
+WEBLATE_REGISTRATION_OPEN=0
+POSTGRES_PASSWORD=CHANGE_ME
+POSTGRES_USER=weblate
+POSTGRES_DB=weblate
+POSTGRES_HOST=database
+POSTGRES_PORT=
+POSTGRES_DATABASE=weblate
+REDIS_HOST=cache
+REDIS_PORT=6379
+WEBLATE_EMAIL_HOST=127.0.0.1
+WEBLATE_EMAIL_HOST_USER=
+WEBLATE_EMAIL_HOST_PASSWORD=
+CLIENT_MAX_BODY_SIZE=1000M

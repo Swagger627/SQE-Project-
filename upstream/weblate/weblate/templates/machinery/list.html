@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% load crispy_forms_tags humanize i18n icons permissions translations %}
+
+{% block breadcrumbs %}
+  {% if project %}
+    {% path_object_breadcrumbs project %}
+    <li class="breadcrumb-item">
+      <a href="{% url 'machinery-list' project=project.slug %}">{% translate "Translation services" %}</a>
+    </li>
+  {% elif workspace %}
+    <li class="breadcrumb-item"><a href="{{ workspace.get_absolute_url }}">{{ workspace }}</a></li>
+    <li class="breadcrumb-item"><a href="{% url 'workspace-machinery' workspace=workspace.pk %}">{% translate "Translation services" %}</a></li>
+  {% else %}
+    <li class="breadcrumb-item">
+      <a href="{% url 'manage' %}">{% translate "Manage" %}</a>
+    </li>
+    <li class="breadcrumb-item">
+      <a href="{% url 'manage-machinery' %}">{% translate "Translation services" %}</a>
+    </li>
+  {% endif %}
+{% endblock breadcrumbs %}
+
+{% block content %}
+  <div class="card">
+    <div class="card-header">
+      <h4 class="card-title">
+        {% documentation_icon 'admin/machine' right=True %}
+        {% translate "Configured translation services" %}
+      </h4>
+    </div>
+    <table class="table table-striped">
+      <tbody>
+        {% for service in configured_services %}
+          <tr>
+            <td>{% include "machinery/detail.html" with link=True %}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div class="card-footer">
+      {% if not configured_services %}
+        {% translate "There are no services currently installed." %}
+      {% else %}
+        {% blocktranslate count count=configured_services|length %}There is currently {{ count }} service installed.{% plural %}There are currently {{ count }} services installed.{% endblocktranslate %}
+      {% endif %}
+    </div>
+  </div>
+
+
+  <div class="card">
+    <div class="card-header">
+      <h4 class="card-title">
+        {% documentation_icon 'admin/machine' right=True %}
+        {% translate "Available translation services" %}
+      </h4>
+    </div>
+    <table class="table table-striped">
+      <tbody>
+        {% for service in available_services %}
+          <tr>
+            <td>{% include "machinery/detail.html" with link=True %}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div class="card-footer">
+      {% if not available_services %}
+        {% translate "Could not find any additional services." %}
+      {% else %}
+        {% translate "Some services will ask for additional configuration during installation." %}
+      {% endif %}
+    </div>
+  </div>
+
+{% endblock content %}

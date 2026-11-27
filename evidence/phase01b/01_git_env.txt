@@ -1,0 +1,25 @@
+## Task 1: Git, disk, RAM, Docker (2026-11-27T19:29:08Z)
+cwd: D:/SQE project
+HEAD: 51ccf26fac3cdbeae55e9e3e0f698eb43a3708df
+branch: main
+working tree changes: 1
+origin/main: 51ccf26fac3cdbeae55e9e3e0f698eb43a3708df
+visibility: private
+PDF blob: ac9cb1001d6f08843bb421a0463ddbadfe289229 (HEAD: ac9cb1001d6f08843bb421a0463ddbadfe289229)
+untracked at check time: ?? evidence/phase01b/  (only the evidence file being written)
+--- disk
+C: free 31.8 GB of 260.1 GB
+D: free 54.3 GB of 215 GB
+--- RAM: total 15.2 GB, available 2.9 GB
+CPU logical cores: 16
+--- Docker
+client 29.8.0 / server 29.8.0 (linux)
+OS=Docker Desktop CPUs=16 Mem=7924772864 Root=/var/lib/docker
+Docker data disk: C:\Users\fasee\AppData\Local\Docker\wsl\disk\docker_data.vhdx 23.06 GB (location unchanged, on C:)
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          14        2         4.781GB   2.052GB (42%)
+Containers      2         0         217.7MB   217.7MB (100%)
+Local Volumes   2         2         5.417GB   0B (0%)
+Build Cache     0         0         0B        0B
+
+WSL memory config (.wslconfig): none

@@ -1,0 +1,10 @@
+seed: nothing to change
+FIXTURE AT BASELINE
+## record counts after the 2nd seed
+projects total 1 | SQE projects 1
+components in SQE project 2
+translations ['en', 'es']
+es units 5
+users ['admin', 'anonymous', 'sqe_reviewer', 'sqe_translator', 'weblate:alerts', 'weblate:commit', 'weblate:team-assignment']
+sqe-interface-strings SQE Interface Strings is_glossary= False
+glossary SQE Translation Test is_glossary= True

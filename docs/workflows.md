@@ -1,0 +1,68 @@
+# Workflows, roles and shared record
+
+Module: **Translation and Review** of Weblate 2026.11.2. Both workflows work on the same **translation unit**
+(one source string in one language). W1 writes its text and state, and W2 reads and changes them.
+
+Unit states (`weblate/utils/state.py` L16-29):
+
+| Code | State |
+|---|---|
+| 0 | Empty (untranslated) |
+| 10 | Needs editing |
+| 11 | Needs editing (needs rewriting) |
+| 12 | Needs editing (needs checking) |
+| 20 | Translated |
+| 30 | Approved |
+| 100 | Read-only |
+
+## W1: Translate a string
+
+| | |
+|---|---|
+| Actor | Translator (`sqe_translator`, project team *Translate*) |
+| Starting condition | The unit is untranslated (state 0, empty text). The project has review turned on. |
+| User action | Open the unit, enter a Spanish translation, and save it as translated. In the API this is `PATCH /api/units/{id}/` with `{"target": [text], "state": 20}`. |
+| Expected outcome | The unit holds the text in state 20 (*Translated*). If the text is longer than the string's `max-length` flag, the enforced check stores it as *Needs rewriting* (11) instead. Text longer than the hard limit is rejected with no change (BR-01). |
+| Shared record | Writes the unit's `target` and `state` |
+
+## W2: Review a translation
+
+| | |
+|---|---|
+| Actor | Reviewer (`sqe_reviewer`, project team *Review*) |
+| Starting condition | The unit was translated in W1 (state 20) |
+| User action | Open the unit, check the text, then either **approve** it (`state: 30`) or **send it back** for editing (`state: 10`) |
+| Expected outcome | Approve: state 30, and from then on only reviewers can change the unit (BR-03). Send back: state 10, and the translator corrects it through W1 again. |
+| Shared record | Reads the text and state written by W1, then changes the state (and possibly the text) |
+
+## Roles
+
+These are the per-project teams Weblate creates for a private project (`weblate/auth/data.py`):
+- the *Translate* team has the role "Translate" (`TRANSLATE_PERMS`);
+- the *Review* team has the role "Review strings", which is `TRANSLATE_PERMS` plus `unit.review`,
+  `unit.override` and `comment.resolve` (L263-266).
+
+So the Reviewer can also translate.
+
+### Role-permission matrix (API, observed 2026-11-28)
+
+| Action | Translator: expected / observed | Reviewer: expected / observed | Anonymous | Evidence |
+|---|---|---|---|---|
+| View the SQE translation | allow / 200 | allow / 200 | deny / 404 (private project) | `07_api_probe_run3` |
+| Translate an untranslated unit (state 20) | allow / 200 | allow / 200 | deny / 401 | `07`, `10_role_probe` |
+| Mark a translated unit *needs editing* (state 10) | allow / 200 | allow / 200 | - | `07`, `10` |
+| Approve (state 30) | deny / 400 "You do not have permission to approve translations." | allow / 200 | - | `07` |
+| Change an approved unit (text or state) | deny / 403 "Only reviewers can change approved strings…" | allow / 200 | - | `07` |
+| Delete a unit | deny / 403 | not tested | - | `10` |
+| Change project settings | deny / 403 | deny / 403 | - | `10` |
+
+### The same workflows in the web UI (observed 2026-11-28, `evidence/phase01b/ui/`)
+
+| Step | Role | UI control | Result shown | API read-back |
+|---|---|---|---|---|
+| W1 translate *Welcome* | Translator | Editor: Spanish text box (counter `n/20`), *Needs editing* checkbox, **Save and stay** | Text saved, no failing checks | state 20 |
+| W1 over the 20-character check | Translator | same | "The translation has been saved, however there are some newly failing checks: … Maximum length of translation"; *Needs editing (Needs rewriting)* ticked; check marked **Enforced** | state 11 |
+| W1 over the hard limit (1,201 characters) | Translator | same | "Translation text too long!" (page banner and field error) | unchanged |
+| W2 approve | Reviewer | **Review state** radio buttons: Needs editing / Waiting for review / Approved | *Approved* selected | state 30 |
+| W2 send back | Reviewer | Review state → *Needs editing* | *Needs editing* selected | state 10 |
+| Change an approved unit | Translator | Review state fixed at *Approved*; save buttons disabled | "Only reviewers can change approved strings. Please add a suggestion if you think the string should be changed." | unchanged (the API also refuses with 403) |

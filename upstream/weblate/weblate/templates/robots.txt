@@ -1,0 +1,4 @@
+User-agent: *
+{% for rule in crawl_rules %}Allow: {{ rule }}
+{% endfor %}Disallow: /
+Sitemap: {{ sitemap_url }}

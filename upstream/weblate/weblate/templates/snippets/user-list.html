@@ -1,0 +1,36 @@
+{% load crispy_forms_tags i18n user_display %}
+
+{% if form %}
+  <form method="get" class="result-page-form">
+    {% crispy form %}
+  </form>
+{% endif %}
+
+{% if object_list %}
+  <div class="user-list">
+    {% for object in object_list %}
+      {% user_profile_access object as can_view_user %}
+      {% if can_view_user %}
+        <a href="{{ object.get_absolute_url }}" class="user-list-item">
+      {% else %}
+        <div class="user-list-item">
+      {% endif %}
+        <img class="avatar w128"
+             src="{% user_avatar object size=128 %}"
+             alt="{% translate "User avatar" %}" />
+        <h4>{{ object }}</h4>
+        <span class="middle-dot-divider">@{{ object.username }}</span>
+        {% if can_view_user %}
+          </a>
+        {% else %}
+          </div>
+        {% endif %}
+    {% endfor %}
+  </div>
+{% else %}
+  <p>
+    <em>{% translate "Could not find any such user." %}</em>
+  </p>
+{% endif %}
+
+{% include "paginator.html" %}

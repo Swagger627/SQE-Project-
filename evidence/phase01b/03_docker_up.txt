@@ -1,0 +1,5 @@
+﻿## first attempt failed: PowerShell ErrorActionPreference=Stop treated docker stderr progress as an error (script fixed)
+ Container sqe-weblate-weblate-1 Running 
+ Container sqe-weblate-cache-1 Running 
+ Container sqe-weblate-database-1 Running 
+Weblate is up: http://127.0.0.1:8080/ (45 s)

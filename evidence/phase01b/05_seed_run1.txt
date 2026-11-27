@@ -1,0 +1,74 @@
+﻿user sqe_translator: created
+user sqe_reviewer: created
+project sqe-translation-test: created
+component sqe-interface-strings: created from po/sqe.pot and po/es.po
+component: enforced_checks set to ['max-length']
+user sqe_translator: added to project team Translate
+user sqe_reviewer: added to project team Review
+{
+ "project": {
+  "slug": "sqe-translation-test",
+  "translation_review": true,
+  "source_review": false,
+  "access_control": 100
+ },
+ "component": {
+  "slug": "sqe-interface-strings",
+  "file_format": "po",
+  "filemask": "po/*.po",
+  "enforced_checks": [
+   "max-length"
+  ]
+ },
+ "units": {
+  "Account settings": {
+   "state": 0,
+   "target": [
+    ""
+   ],
+   "flags": "max-length:20",
+   "has_suggestion": false
+  },
+  "Cancel": {
+   "state": 0,
+   "target": [
+    ""
+   ],
+   "flags": "max-length:20",
+   "has_suggestion": false
+  },
+  "Invalid input": {
+   "state": 0,
+   "target": [
+    ""
+   ],
+   "flags": "max-length:20",
+   "has_suggestion": false
+  },
+  "Save changes": {
+   "state": 0,
+   "target": [
+    ""
+   ],
+   "flags": "max-length:20",
+   "has_suggestion": false
+  },
+  "Welcome": {
+   "state": 0,
+   "target": [
+    ""
+   ],
+   "flags": "max-length:20",
+   "has_suggestion": false
+  }
+ },
+ "team_membership": {
+  "sqe_translator": [
+   "Translate"
+  ],
+  "sqe_reviewer": [
+   "Review"
+  ]
+ }
+}
+FIXTURE AT BASELINE

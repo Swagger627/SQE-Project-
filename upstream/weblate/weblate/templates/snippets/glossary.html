@@ -1,0 +1,16 @@
+{% load i18n icons translations %}
+
+{% for item in glossary %}
+  {% cycle "glossary-striped" "" as glossary_row_class silent %}
+  {% if item.translation.component.is_multivalue %}
+    {% include "snippets/glossary-concept.html" %}
+  {% else %}
+    {% include "snippets/glossary-row.html" %}
+  {% endif %}
+{% empty %}
+  <tr>
+    <td colspan="4">
+      <em>{% translate "No related strings found in the glossary." %}</em>
+    </td>
+  </tr>
+{% endfor %}

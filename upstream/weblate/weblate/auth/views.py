@@ -1,0 +1,461 @@
+# Copyright © Michal Čihař <michal@weblate.org>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
+from django.contrib.auth.decorators import login_not_required, login_required
+from django.core.exceptions import PermissionDenied, ValidationError
+from django.db import transaction
+from django.forms import inlineformset_factory
+from django.http import Http404, HttpResponseRedirect
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
+from django.utils.decorators import method_decorator
+from django.utils.translation import gettext
+from django.views.generic import DetailView, UpdateView
+
+from weblate.accounts.models import TeamAuditLog
+from weblate.accounts.utils import (
+    has_recent_sensitive_verification,
+    sensitive_verification_redirect,
+)
+from weblate.auth.audit import audit_team_changes
+from weblate.auth.decorators import check_management_access
+from weblate.auth.forms import ProjectTeamForm, SitewideTeamForm, WorkspaceTeamForm
+from weblate.auth.models import (
+    AutoGroup,
+    Group,
+    Invitation,
+    InvitationBlockedAdminError,
+    InvitationExpiredError,
+    InvitationRemovedError,
+    InvitationUserMismatchError,
+    User,
+)
+from weblate.auth.utils import prefetch_membership_limit_languages
+from weblate.trans.forms import UserAddTeamForm, UserManageForm
+from weblate.trans.util import redirect_next, redirect_param
+from weblate.utils import messages
+from weblate.utils.views import get_paginator, show_form_errors
+from weblate.wladmin.forms import ChangedCharField
+
+if TYPE_CHECKING:
+    from typing import Any
+
+    from django.forms.models import BaseInlineFormSet
+    from django.http import HttpRequest, HttpResponse
+
+    from weblate.auth.models import (
+        AuthenticatedHttpRequest,
+    )
+
+
+@login_required
+def team_audit(request: AuthenticatedHttpRequest) -> HttpResponse:
+    """Expose team details only within the viewer's administrative scopes."""
+    user = request.user
+    if not user.is_superuser and not (
+        user.accessible_managed_projects.exists()
+        or user.workspaces_with_perm("workspace.edit_members").exists()
+    ):
+        raise PermissionDenied
+    entries = TeamAuditLog.objects.for_user(user).select_related(
+        "actor", "project", "workspace"
+    )
+    if project := request.GET.get("project"):
+        entries = entries.filter(project__slug=project)
+    if team := request.GET.get("team"):
+        try:
+            team_id = int(team)
+        except ValueError:
+            entries = entries.none()
+        else:
+            entries = entries.filter(team_id=team_id)
+    return render(
+        request,
+        "auth/team-audit.html",
+        {
+            "entries": get_paginator(request, entries),
+            "title": gettext("Team audit log"),
+        },
+    )
+
+
+@login_required
+def team_audit_detail(request: AuthenticatedHttpRequest, pk: int) -> HttpResponse:
+    entry = get_object_or_404(
+        TeamAuditLog.objects.for_user(request.user).select_related(
+            "actor", "project", "workspace"
+        ),
+        pk=pk,
+    )
+    return render(
+        request,
+        "auth/team-audit-detail.html",
+        {"entry": entry, "title": gettext("Team audit entry")},
+    )
+
+
+class TeamUpdateView(UpdateView):
+    model = Group
+    template_name = "auth/team.html"
+    request: AuthenticatedHttpRequest
+
+    auto_formset: type[BaseInlineFormSet] = inlineformset_factory(
+        Group,
+        AutoGroup,
+        fields=("match",),
+        extra=0,
+        field_classes={"match": ChangedCharField},
+    )
+
+    def get_form_class(self):
+        if self.object.defining_project:
+            return ProjectTeamForm
+        if self.object.defining_workspace:
+            return WorkspaceTeamForm
+        return SitewideTeamForm
+
+    def get_form(self, form_class=None):
+        if not self.request.user.has_perm("meta:team.edit", self.object):
+            return None
+        if (
+            self.object.defining_project is None
+            and self.object.defining_workspace is None
+        ):
+            check_management_access(self.request, "group.edit")
+        return super().get_form(form_class)
+
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        if self.object.defining_project:
+            kwargs["project"] = self.object.defining_project
+        if self.object.defining_workspace:
+            kwargs["workspace"] = self.object.defining_workspace
+        return kwargs
+
+    def get_object(self, queryset=None):
+        result = super().get_object(queryset=queryset)
+        user = self.request.user
+
+        if user.is_anonymous:
+            raise PermissionDenied
+
+        if (
+            not user.has_perm("meta:team.edit", result)
+            and not user.has_perm("meta:team.users", result)
+            and not user.groups.filter(pk=result.pk).exists()
+        ):
+            raise PermissionDenied
+
+        return result
+
+    def get_context_data(self, **kwargs) -> dict[str, Any]:
+        result = super().get_context_data(**kwargs)
+        user = self.request.user
+        result["can_view_team_audit"] = (
+            user.is_superuser
+            or (
+                self.object.defining_project_id is not None
+                and user.has_perm("project.edit", self.object.defining_project)
+            )
+            or (
+                self.object.defining_workspace_id is not None
+                and user.has_perm(
+                    "workspace.edit_members", self.object.defining_workspace
+                )
+            )
+        )
+        if result["can_view_team_audit"]:
+            result["team_audit_entries"] = get_paginator(
+                self.request,
+                TeamAuditLog.objects.for_user(user)
+                .filter(team=self.object)
+                .select_related("actor", "project", "workspace"),
+            )
+
+        if "auto_formset" not in result:
+            result["auto_formset"] = self.auto_formset(instance=self.object)
+
+        if self.request.user.has_perm("meta:team.users", self.object):
+            users = get_paginator(
+                self.request,
+                self.object.user_set.filter(is_active=True, is_bot=False).order(),
+            )
+            memberships = {
+                membership.user_id: membership
+                for membership in self.object.memberships.filter(
+                    user__in=users.object_list
+                ).prefetch_related(prefetch_membership_limit_languages())
+            }
+            for user in users:
+                user.team_membership = memberships.get(user.id)
+            result["users"] = users
+            result["add_user_form"] = UserAddTeamForm(team=self.object)
+            result["admins"] = self.object.admins.all()
+
+        return result
+
+    def handle_add_user(self, request: AuthenticatedHttpRequest):
+        form = UserAddTeamForm(request.POST, team=self.object)
+        if form.is_valid():
+            user = form.cleaned_data["user"]
+            had_membership = user.team_memberships.filter(group=self.object).exists()
+            if form.cleaned_data["make_admin"]:
+                self.object.admins.add(user)
+            else:
+                self.object.admins.remove(user)
+            user.add_team(request, self.object)
+            # The inline admin toggle links submit add_user=1 without the add-user
+            # form fields, so they should not alter existing language limits.
+            should_update_limit_languages = (
+                request.POST.get("add_user") != "1" or "limit_languages" in request.POST
+            )
+            if should_update_limit_languages:
+                user.team_memberships.get(group=self.object).set_limit_languages(
+                    form.cleaned_data["limit_languages"],
+                    request,
+                    audit=had_membership,
+                )
+        else:
+            show_form_errors(request, form)
+        return HttpResponseRedirect(self.get_success_url())
+
+    def handle_remove_user(self, request: AuthenticatedHttpRequest):
+        form = UserManageForm(request.POST)
+        if form.is_valid():
+            form.cleaned_data["user"].remove_team(request, self.object)
+        else:
+            show_form_errors(request, form)
+        return HttpResponseRedirect(self.get_success_url())
+
+    def handle_delete(self, request: AuthenticatedHttpRequest):
+        if self.object.defining_project:
+            fallback = f"{reverse('manage-access', kwargs={'project': self.object.defining_project.slug})}#teams"
+        elif self.object.defining_workspace:
+            fallback = reverse(
+                "workspace-access", kwargs={"pk": self.object.defining_workspace.pk}
+            )
+        elif request.user.is_superuser:
+            fallback = reverse("manage-teams")
+        else:
+            fallback = f"{reverse('manage_access')}#teams"
+        if self.object.internal and not self.object.defining_project:
+            messages.error(request, gettext("Cannot remove built-in team!"))
+        else:
+            self.object.delete()
+        return redirect_next(request.POST.get("next"), fallback)
+
+    # pylint: disable=arguments-differ
+    @transaction.atomic
+    def post(
+        self, request: HttpRequest, *args: object, **kwargs: object
+    ) -> HttpResponse:
+        if not isinstance(request.user, User):
+            raise PermissionDenied
+        self.object = self.get_object()
+        authenticated_request = cast("AuthenticatedHttpRequest", request)
+        with audit_team_changes(self.object, request.user, request):
+            return self.handle_team_post(authenticated_request)
+
+    def handle_team_post(self, request: AuthenticatedHttpRequest) -> HttpResponse:
+        if (
+            self.object.defining_project is None
+            and self.object.defining_workspace is None
+            and request.user.has_perm("group.edit")
+        ):
+            check_management_access(request, "group.edit")
+        if self.request.user.has_perm("meta:team.users", self.object):
+            if "add_user" in request.POST:
+                if not has_recent_sensitive_verification(request):
+                    return sensitive_verification_redirect(request, request.path)
+                return self.handle_add_user(request)
+            if "remove_user" in request.POST:
+                if not has_recent_sensitive_verification(request):
+                    return sensitive_verification_redirect(request, request.path)
+                return self.handle_remove_user(request)
+
+        form = self.get_form()
+        if form is None:
+            raise PermissionDenied
+        if not has_recent_sensitive_verification(request):
+            return sensitive_verification_redirect(request, request.path)
+
+        if "delete" in request.POST:
+            return self.handle_delete(request)
+
+        formset = self.auto_formset(instance=self.object, data=request.POST)
+        if form.is_valid() and formset.is_valid():
+            try:
+                with transaction.atomic():
+                    formset.save()
+                    return self.form_valid(form)
+            except ValidationError as error:
+                form.add_error(None, error)
+        return self.form_invalid(form, formset)
+
+    # pylint: disable=arguments-differ
+    def form_invalid(self, form, formset):
+        """If the form is invalid, render the invalid form."""
+        return self.render_to_response(
+            self.get_context_data(form=form, auto_formset=formset)
+        )
+
+
+@method_decorator(login_not_required, name="dispatch")
+class InvitationView(DetailView):
+    model = Invitation
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["invitation_matches_user"] = (
+            self.request.user.is_authenticated
+            and self.object.matches_user(self.request.user)
+        )
+        return context
+
+    def validate_invitation(
+        self, request: AuthenticatedHttpRequest
+    ) -> HttpResponse | None:
+        if self.object.is_expired():
+            request.session.pop("invitation_link", None)
+            messages.error(request, gettext("This invitation has expired."))
+            if request.user.is_authenticated:
+                return redirect_param("profile", "#account")
+            return redirect("register")
+
+        if request.user.is_authenticated:
+            request.session.pop("invitation_link", None)
+            if not self.object.matches_user(request.user):
+                messages.error(
+                    request,
+                    gettext(
+                        "This invitation can be accepted only by the e-mail address "
+                        "chosen by the inviter; it can't be used by your account."
+                    ),
+                )
+                return redirect_param("profile", "#account")
+            return None
+
+        if self.object.user:
+            request.session.pop("invitation_link", None)
+            return None
+
+        # When inviting new user go through registration.
+        request.session["invitation_link"] = str(self.object.pk)
+        return redirect("register")
+
+    def get(self, request: AuthenticatedHttpRequest, *args, **kwargs) -> HttpResponse:
+        self.object = self.get_object()
+        validation_result = self.validate_invitation(request)
+        if validation_result is not None:
+            return validation_result
+        context = self.get_context_data(object=self.object)
+        return self.render_to_response(context)
+
+    def handle_admin_action(
+        self, request: AuthenticatedHttpRequest, action: str
+    ) -> HttpResponse:
+        invitation = self.object
+        user = request.user
+        if action == "remove" and not has_recent_sensitive_verification(request):
+            return sensitive_verification_redirect(request, request.path)
+        project = invitation.group.defining_project
+        workspace = invitation.group.defining_workspace
+        # Permission check
+        if project:
+            allowed = user.has_perm("project.permissions", project)
+        elif workspace:
+            allowed = user.has_perm("workspace.edit_members", workspace)
+        else:
+            check_management_access(request, "user.edit")
+            allowed = True
+        if not allowed:
+            raise PermissionDenied
+
+        # Perform admin action
+        if action == "resend":
+            invitation.send_email()
+            messages.success(request, gettext("User invitation e-mail was sent."))
+        elif invitation.revoke():
+            messages.success(request, gettext("User invitation was removed."))
+        else:
+            messages.error(
+                request,
+                gettext("This invitation was already accepted or removed."),
+            )
+
+        # Redirect
+        if project:
+            return redirect("manage-access", project=project.slug)
+        if workspace:
+            return redirect(workspace)
+        return redirect("manage-users")
+
+    def post(self, request: AuthenticatedHttpRequest, **kwargs) -> HttpResponse:
+        self.object = invitation = self.get_object()
+        user = request.user
+
+        # Handle admin actions first
+        action = request.POST.get("action", "")
+        if action in {"resend", "remove"}:
+            return self.handle_admin_action(request, action)
+
+        # Check if invitation can be accepted
+        if not user.is_authenticated:
+            raise PermissionDenied
+
+        # Check if this is for us
+        validation_result = self.validate_invitation(request)
+        if validation_result is not None:
+            return validation_result
+
+        # Accept invitation
+        try:
+            invitation.accept(request, user)
+        except InvitationExpiredError:
+            messages.error(request, gettext("This invitation has expired."))
+            return redirect_param("profile", "#account")
+        except InvitationBlockedAdminError:
+            messages.error(
+                request,
+                gettext("Remove the project block before accepting this invitation."),
+            )
+            return redirect_param("profile", "#account")
+        except (InvitationRemovedError, InvitationUserMismatchError) as error:
+            raise Http404 from error
+
+        if invitation.group.defining_project:
+            return redirect(invitation.group.defining_project)
+        if invitation.group.defining_workspace:
+            return redirect(invitation.group.defining_workspace)
+        return redirect("home")
+
+
+def accept_invitation(
+    request: AuthenticatedHttpRequest | None, invitation: Invitation, user: User | None
+) -> None:
+    if user is None:
+        user = invitation.user
+    if user is None:
+        raise Http404
+
+    try:
+        invitation.accept(request, user)
+    except InvitationExpiredError as error:
+        messages.error(request, gettext("This invitation has expired."))
+        raise Http404 from error
+    except InvitationBlockedAdminError as error:
+        messages.error(
+            request,
+            gettext("Remove the project block before accepting this invitation."),
+        )
+        raise Http404 from error
+    except (InvitationRemovedError, InvitationUserMismatchError) as error:
+        raise Http404 from error
+
+    messages.success(
+        request, gettext("Accepted invitation to the %s team.") % invitation.group
+    )

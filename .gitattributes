@@ -1,0 +1,2 @@
+# Keep the imported upstream source byte-identical to the pinned commit (no line-ending conversion)
+upstream/weblate/** -text

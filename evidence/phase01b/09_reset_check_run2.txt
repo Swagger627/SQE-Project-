@@ -1,0 +1,31 @@
+## reset check run 2 (reset now commits pending changes; verify checks the PO file)
+## 0. verify before (pending changes from run 1 expected)
+NOT AT BASELINE:
+  pending changes not yet written to the PO file
+## 1. dirty
+  project settings {'slug': 'sqe-translation-test', 'translation_review': False, 'source_review': False, 'access_control': 100}
+  enforced_checks []
+  unit 'Cancel' not untranslated: {'state': 10, 'target': ['Cancelar'], 'flags': 'max-length:20', 'has_suggestion': False}
+  unit 'Save changes' not untranslated: {'state': 11, 'target': ['GGGGGGGGGGGGGGGGGGGGGGGGG'], 'flags': 'max-length:20', 'has_suggestion': False}
+  unit 'Welcome' not untranslated: {'state': 30, 'target': ['Bienvenido'], 'flags': 'max-length:20', 'has_suggestion': False}
+  sqe_translator teams ['Review']
+  pending changes not yet written to the PO file
+  PO file translations {'Welcome': 'Bienvenido', 'Save changes': 'GGGGGGGGGGGGGGGGGGGGGGGGG', 'Cancel': 'Cancelar', 'Account settings': '', 'Invalid input': ''}
+## 2. reset
+project sqe-translation-test: repaired ['translation_review']
+component: enforced_checks set to ['max-length']
+user sqe_translator: added to project team Translate
+user sqe_translator: removed from other project team http://localhost:8080/api/groups/13/
+unit 'Welcome': state 30 -> 0 (untranslated)
+unit 'Save changes': state 11 -> 0 (untranslated)
+unit 'Cancel': state 10 -> 0 (untranslated)
+component: pending changes committed to the PO file
+FIXTURE AT BASELINE
+## 3. reset again
+reset: nothing to change
+FIXTURE AT BASELINE
+## 4. PO file in Weblate's repository
+7c7ac69 chore(l10n): update Spanish translation
+9675873 chore(l10n): update Spanish translation
+90bced0 chore(l10n): update Spanish translation
+6
