@@ -1,5 +1,0 @@
-# Seed idempotency check 2026-11-21T14:45:01Z
-record counts after run 1: groups 2;users 2;parts 2;bom 1;locations 1;stock 2;builds 2;buildlines 2;
-FIXTURE AT BASELINE
-exit code: 0
-record counts after run 2: groups 2;users 2;parts 2;bom 1;locations 1;stock 2;builds 2;buildlines 2;

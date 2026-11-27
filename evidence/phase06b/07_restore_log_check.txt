@@ -1,2 +1,0 @@
-allocated 3 on BO9001; restore log: ['BO9001: removed 1 allocation record(s) totalling 3.0']
-at baseline: True

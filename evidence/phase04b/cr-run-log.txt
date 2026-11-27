@@ -1,6 +1,0 @@
-== cosmic-ray cosmic-ray, version 8.9.0 | python 3.14.10
-== baseline (unmutated)
-baseline OK
-jobs for whole file: 599
-jobs kept by line filter (line 977): 8
-exec seconds: 46

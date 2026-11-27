@@ -1,16 +1,32 @@
 # AI-use record
 
-Required by the assignment (section 7): tool, purpose, output, and what we checked or changed.
-The full prompts are kept by the team.
+Required by the assignment (section 7): tool, purpose, output, and what we checked or changed. This file is
+the **only** place in the repository where AI use is recorded. The full prompts are kept by the team.
 
 Two AI tools are used:
-- **ChatGPT (OpenAI):** project planner, prompt engineer and reviewer. It writes the phase prompts
-  (01 to 05C) that are given to Claude Code, and reviews Claude Code's reports between phases, for
-  example asking in 05C for the requirements-coverage metric to be corrected.
-- **Claude Code (Claude Opus 5.5):** carries out the investigation, documentation and verification
-  in the repository.
+- **ChatGPT (OpenAI):** project planner, prompt engineer and reviewer. It writes the phase prompts that are
+  given to Claude Code, and reviews Claude Code's reports between phases.
+- **Claude Code (Claude Opus 5.5):** carries out the investigation, implementation and verification in the
+  repository, following those prompts.
 
 The students decide and approve every step, and review all outputs before committing.
+
+## 1. Weblate project (current topic)
+
+| Date | Phase / owner | Tool | Purpose (prompt summary) | AI output | What the student verified or changed |
+|---|---|---|---|---|---|
+| 2026-11-27 | Topic change / all | Claude Code | Check whether our topic overlapped other groups (from screenshots of the registration sheet); propose unused systems; verify the chosen one | List of InvenTree registrations in all three sections; three candidates not in the sheet (Weblate, Kiwi TCMS, Paperless-ngx); Weblate checked through the GitHub API and its source at tag `weblate-2026.11.2` (licence, release, commit `3562388`, unit API, the four rules with source lines); registration text; restart prompt for ChatGPT (`local/chatgpt-restart-prompt.md`, git-ignored) | The team chose Weblate and decided to reuse the same repository. **To do by the team:** confirm the registration change with the instructor and update the sheet |
+| 2026-11-27 | Planning / all | ChatGPT | Restart plan and the Phase 01A prompt from the restart prompt | Phase 01A prompt ("Completely Remove InvenTree and Prepare for Weblate") | **To be completed by the team:** which plan items were accepted or changed |
+| 2026-11-28 | 01A / Student 1 | Claude Code (prompt by ChatGPT) | Retire InvenTree: inspect, then remove its files and Docker resources; prepare a clean workspace; local commit | Inspection of Git and Docker; `docker compose down` of the `inventree` project; removal of the 2 InvenTree-only images; `git rm` of 1,061 tracked files; deletion of 4,730 untracked or ignored files (InvenTree database, scratch output, test credentials, unfinished Phase 06D work); minimal `.gitignore`; new `README.md`; `evidence/phase01a/cleanup-record.md`; local commit (not pushed) | Ownership of every removed Docker resource was checked first (compose labels, mounts, containers using each image); other projects' resources and generic base images were kept. PDF blob unchanged. History not rewritten. **Student 1 to review** the cleanup record before pushing |
+
+Discarded AI output: the unfinished InvenTree Phase 06D work (generator and spec changes, about 40 new API
+tests, two documentation pages) was produced by Claude Code on 2026-11-22 to 2026-11-27 and never
+committed. It was deleted in Phase 01A and is not part of the submission.
+
+## 2. Retired InvenTree attempt (history, 2026-11-21 to 2026-11-27)
+
+These entries describe the work on InvenTree before the topic change. Its commits remain in the Git
+history.
 
 | Date | Phase / owner | Tool | Purpose (prompt summary) | AI output | What the student verified or changed |
 |---|---|---|---|---|---|
