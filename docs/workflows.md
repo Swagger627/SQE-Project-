@@ -35,12 +35,22 @@ Unit states (`weblate/utils/state.py` L16-29):
 | Expected outcome | Approve: state 30, and from then on only reviewers can change the unit (BR-03). Send back: state 10, and the translator corrects it through W1 again. |
 | Shared record | Reads the text and state written by W1, then changes the state (and possibly the text) |
 
+## Where the workflows run (pinned source, function IDs from test-basis §5)
+
+| | API path | Browser path |
+|---|---|---|
+| Operation | `PATCH /api/units/{id}/` (write); `GET /api/units/{id}/`, `GET /api/translations/{project}/{component}/{language}/units/` (read) | Editor `/translate/sqe-translation-test/sqe-interface-strings/es/?q=…`; **Save and stay** / **Save and continue** (POST to the same URL) |
+| Entry | F01 `UnitViewSet.perform_update` → F02 `_perform_unit_update` (serializer F03, F04) | F05 `handle_translate` → form F07 `TranslationForm.__init__` / F08 `clean` → F06 `perform_translation` |
+| Shared core | F09 `Unit.translate` (F10, F12-F16, F21 enforced-check revert) → F22 `Unit.save_backend` | same |
+| Permissions | `unit.edit` → F18 `check_edit_approved` (approved protection) → F19; `unit.review` → F17 `check_unit_review` → F20 `enable_review`, F19 | same; F07 also hides or disables the review choices by role |
+| Screens | - | Component overview (translation status); editor with *Needs editing* checkbox (translator) or *Review state* radios (reviewer); messages area |
+
 ## Roles
 
 These are the per-project teams Weblate creates for a private project (`weblate/auth/data.py`):
 - the *Translate* team has the role "Translate" (`TRANSLATE_PERMS`);
 - the *Review* team has the role "Review strings", which is `TRANSLATE_PERMS` plus `unit.review`,
-  `unit.override` and `comment.resolve` (L263-266).
+  `unit.override` and `comment.resolve` (L262-266).
 
 So the Reviewer can also translate.
 

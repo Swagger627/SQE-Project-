@@ -1,0 +1,32 @@
+# Release (exit) criteria
+
+Three measurable release criteria. RC-01 and RC-02 are tied to the highest product risks. The actual results
+stay PENDING until the evidence exists. Release recommendation rule: **release** only if RC-01, RC-02 and
+RC-03 all pass, and every open defect of severity S1/S2 has a triage decision. Otherwise **hold**, listing the
+failed criteria.
+
+| ID | Criterion | Related risks | Quantitative target | Measurement method | Actual result | Evidence source | Status |
+|---|---|---|---|---|---|---|---|
+| RC-01 | Authorisation is correct | PR-01, PR-02, PR-13 | **100%** of planned access decisions match the matrix (test-design §7: API checks plus ≥ 4 Playwright checks), including DT-01 R1-R4 and DT-02 R1-R8; **0** unauthorised approvals or changes to approved units | Count the passing access, DT-01 and DT-02 tests in the API and Playwright JUnit reports ÷ planned count | PENDING | API and Playwright reports (Phases 04-05) | PENDING |
+| RC-02 | Translation rules and states are correct | PR-04, PR-03, PR-08 | **100%** of BR-01 boundary cases (N and H, 3 points each), DT-03, DT-04 and state transitions T01-T14 / D01-D09 pass; **100%** of refused requests leave text and state unchanged on read-back | Generated and hand-written API tests plus Playwright UC-02/UC-04/UC-06 exception flows; read-back assertions | PENDING | API test report, Playwright report | PENDING |
+| RC-03 | Saving a translation is fast enough | PR-10 | `PATCH /api/units/{id}/`: **p95 ≤ 500 ms** with 1 user and **p95 ≤ 1000 ms** with 5 users; **< 1%** unexpected failures; each setup run twice for ≥ 60 s at steady state | k6 output (p95 in ms, requests per second, failure %), same build, machine and starting data | PENDING | k6 raw output (Phase 05) | PENDING |
+
+**Why these limits.** RC-03 covers interactive editing on one laptop: half a second keeps a single editor
+responsive, and the 5-user limit allows for row locking (F10) while staying below what feels like a timeout.
+The limits are set **before** testing and will not be relaxed after measurement. A miss is reported as a
+failure.
+
+## Mandatory assessment gates (from the assignment; not redefined here)
+
+| Gate | Required by the assignment | Target | Status |
+|---|---|---|---|
+| G1 White-box coverage | 100% statement and branch coverage of the server-side business logic; uncovered code justified | 100% of the 22 in-scope functions (test-basis §5), with any remaining line justified individually | PENDING |
+| G2 MCC and MC/DC | Complete MCC on the critical module, then MC/DC pairs | F18 (DT-02 R1-R8; MC/DC set R1, R2, R4, R6) plus BR-02 | PENDING |
+| G3 API coverage | EP and 3-point BVA on every input with generated data; rule refusals, invalid transitions, repeated requests, read-back | Every input in test-design §5 | PENDING |
+| G4 Use cases | 2 per member, each with ≥ 2 alternative and ≥ 2 exception flows, all automated in Playwright | UC-01 to UC-06, every flow | PENDING |
+| G5 Mutation | Score reported; ≥ 2 custom operators; ≥ 15 surviving mutants analysed; killable ones killed | CMO-1, CMO-2; threshold justified from the first run | PENDING |
+| G6 SonarQube | Metrics reported and explained; hand CFG compared | F15 CFG vs SonarQube | PENDING |
+| G7 Security | ≥ 4 Playwright access decisions; ZAP passive; ≥ 2 controls reviewed; dependency audit | test-design §7; NFR-03 | PENDING |
+| G8 Usability and accessibility | 2 task tests (one with a refusal and correction), keyboard test, Lighthouse plus axe-core before and after one fix | UC-06, NFR-02 | PENDING |
+| G9 Performance and recovery | Limits set first; k6 1 and 5 users × 2 runs; one automated recovery test | RC-03, NFR-04 | PENDING |
+| G10 CI | GitHub Actions on every PR: SonarQube, all tests, mutation; blocking thresholds; no escape hatches; one documented fix PR; one blocked PR | Thresholds justified from evidence | PENDING |

@@ -15,8 +15,23 @@ SE3002 Software Quality Engineering, Final Project, Fall 2026. Group of three st
 | Shared record | The translation unit (its text and state). W1 writes it; W2 reads and changes it. |
 | Roles | Translator, Reviewer |
 
-Details: [docs/workflows.md](docs/workflows.md) (workflows, roles, permission matrix) and
-[docs/test-basis.md](docs/test-basis.md) (the four business rules, sources, observations).
+## Documents
+
+| Document | Content |
+|---|---|
+| [docs/workflows.md](docs/workflows.md) | W1/W2, API and browser paths, roles, observed permission matrix |
+| [docs/requirements.md](docs/requirements.md) | FR-01 to FR-12 (6 per workflow), NFR-01 to NFR-04 |
+| [docs/business-rules.md](docs/business-rules.md) | BR-01 to BR-04 with exact source |
+| [docs/test-basis.md](docs/test-basis.md) | Sources, assumptions, observations, function inventory and white-box scope, feasibility |
+| [docs/test-design.md](docs/test-design.md) | Decision tables, MCC/MC/DC, state transitions, BVA and API inventories, use cases, access matrix |
+| [docs/test-plan.md](docs/test-plan.md) | Formal test plan |
+| [docs/risk-register.md](docs/risk-register.md) | 13 product and 5 project risks, 5×5 matrix, risk-based strategy |
+| [docs/estimation.md](docs/estimation.md) | Three-point estimates, effort log, provisional schedule |
+| [docs/release-criteria.md](docs/release-criteria.md) | RC-01 to RC-03 and the mandatory assessment gates |
+| [docs/traceability.md](docs/traceability.md) | Requirements → rules → source → risks → tests → evidence |
+| [docs/progress-log.md](docs/progress-log.md) | GQM metrics, weekly reports, defect triage policy |
+| [docs/environment.md](docs/environment.md) | Setup, fixture, reset, operational events |
+| [docs/ai-use-log.md](docs/ai-use-log.md) | Required AI-use record |
 
 ## Setup and daily use (PowerShell, repository root)
 
@@ -42,7 +57,7 @@ committed. More detail: [docs/environment.md](docs/environment.md).
 |---|---|
 | `upstream/weblate/` | Pinned Weblate source (unmodified), `upstream/BASELINE.md`, `upstream/MANIFEST.txt` |
 | `deploy/weblate/` | Docker Compose file and settings template for the local stack |
-| `scripts/` | `weblate.ps1` (wrapper), `sqe_fixture.py` (seed/verify/reset), `verify_upstream.py` |
+| `scripts/` | `weblate.ps1` (wrapper), `sqe_fixture.py` (seed/verify/reset), `verify_upstream.py`, `source_inventory.py` (function inventory), `check_docs.py` (document consistency checks) |
 | `docs/` | Project documentation |
 | `evidence/` | Saved outputs of each phase |
 | `local/` | Git-ignored: secrets, accounts, scratch |

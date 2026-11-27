@@ -1,0 +1,84 @@
+# Risk register
+
+Likelihood (L) and impact (I) are scored 1-5; score = L × I.
+
+| Band | Score |
+|---|---|
+| Low | 1-4 |
+| Medium | 5-9 |
+| High | 10-16 |
+| Critical | 20-25 |
+
+The level decides the technique and the depth:
+- **D3 (deep)** for High: every applicable technique, full combinations, read-back after every request.
+- **D2** for Medium: the main technique plus negative cases.
+- **D1** for Low: smoke checks.
+
+Observations OBS-xx stay observations until triage confirms a defect ([progress-log.md §4](progress-log.md#4-defect-triage-policy)).
+
+## 1. Product risks
+
+| ID | Risk | FR | Cause | Consequence | L | I | Score | Level |
+|---|---|---|---|---|---|---|---|---|
+| PR-01 | A user without review rights approves a translation, or approval works while review is off | FR-08, FR-09 | BR-02 is checked in several places: API F02, UI F07/F08, permission F17, review setting F20 | Unchecked text is published as approved | 2 | 5 | 10 | High |
+| PR-02 | A translator changes an approved translation | FR-11 | The BR-03 compound condition in F18 (3 conditions, short circuit); the UI only disables buttons (OBS-06) | Reviewed text is silently replaced | 2 | 5 | 10 | High |
+| PR-03 | An invalid text/state combination is stored (e.g. text with state 0, manual state 11) | FR-04 | Checks are split between the serializer and the view (OBS-01, OBS-09) | Wrong statistics and states; broken review queues | 2 | 4 | 8 | Medium |
+| PR-04 | The length rule is applied wrongly: over-length text counted as translated, or valid text refused | FR-02, FR-03 | Two-level rule (check at N, hard limit at 10·(N+100)), enforced-check revert, `allow_stored` exception (OBS-03) | Truncated or overflowing UI text in products that use the translations | 3 | 4 | 12 | High |
+| PR-05 | The UI or API shows a different text or state from what is stored | FR-01, FR-07 | The API returns 200 while the stored state differs from the requested one (OBS-02); cached statistics | Reviewers act on wrong information | 3 | 3 | 9 | Medium |
+| PR-06 | Repeated identical saves create duplicate units or change entries, or flip the state | FR-05 | Retries and double submits from the UI or API | Noisy history; wrong review state | 2 | 3 | 6 | Medium |
+| PR-07 | A saved translation is lost: it exists in the database but not in the file, or the reverse | FR-01, FR-10 | Pending changes are written to the PO file later (Phase 01B finding); background commit | Lost work after a restart or file reload | 2 | 5 | 10 | High |
+| PR-08 | Conflicting edits: a stale editor overwrites a reviewer's decision | FR-12 | Two users work on the same unit; the state check (F10, F11) applies only to the UI form | An approved string is reverted unnoticed | 3 | 4 | 12 | High |
+| PR-09 | A review setting (project review, per-language workflow settings) changes the rule outcome unexpectedly | FR-09, FR-11 | `enable_review` (F20) combines two settings | Approval or protection silently disabled | 3 | 3 | 9 | Medium |
+| PR-10 | Saving a translation is too slow when several users work at once | FR-01 | Row locks (F10 `select_for_update`), checks run on save, one laptop | Editors time out; unusable review sessions | 2 | 3 | 6 | Medium |
+| PR-11 | A dependency failure during a save (database or cache unavailable) leaves a partial or duplicated change | FR-01, FR-05 | Multi-step save (F09, F22); Celery tasks | Inconsistent unit after recovery | 2 | 4 | 8 | Medium |
+| PR-12 | The editor's error messages and review controls are not accessible or not understandable | FR-02, FR-03, FR-08 | Complex editor page; colour-only cues; a third-party UI | Translators cannot see why text was refused | 3 | 3 | 9 | Medium |
+| PR-13 | A security control is weak: session cookie flags, CSRF, private-project leakage, vulnerable dependencies | FR-06 | Local HTTP deployment; a large dependency tree | Unauthorised access to private translations | 2 | 4 | 8 | Medium |
+
+## 2. Project risks
+
+| ID | Risk | Cause | Consequence | L | I | Score | Level |
+|---|---|---|---|---|---|---|---|
+| PJ-01 | The 100% white-box scope is too large to finish | 22 in-scope functions (about 229 V(G)); F02, F09, F19 and F22 contain branches for other features (2FA, contributor agreements, billing, propagation) | Coverage gate missed; unjustified gaps | 4 | 4 | 16 | High |
+| PJ-02 | Laptop resources run out when Weblate, SonarQube, tests and browsers run together | One shared laptop (15.2 GB RAM, Docker VM 7.9 GB) | Crashes and slow runs; lost time | 3 | 3 | 9 | Medium |
+| PJ-03 | CI resources are too limited for SonarQube plus mutation on every PR | Private repository with plan-limited GitHub-hosted minutes | Gate disabled or not run | 3 | 3 | 9 | Medium |
+| PJ-04 | The topic change is not accepted in time | The project was restarted after the registration window | Rework or penalty | 2 | 4 | 8 | Medium |
+| PJ-05 | Uneven workload or unavailable members on a shared laptop | Student 1's area is the largest (estimation); one machine | Late work; commit history not reflecting the real authors | 3 | 3 | 9 | Medium |
+
+## 3. 5 × 5 matrix
+
+| L \ I | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| **5** | | | | | |
+| **4** | | | | **PJ-01** | |
+| **3** | | | PR-05, PR-09, PR-12, PJ-02, PJ-03, PJ-05 | **PR-04, PR-08** | |
+| **2** | | | PR-06, PR-10 | PR-03, PR-11, PR-13, PJ-04 | **PR-01, PR-02, PR-07** |
+| **1** | | | | | |
+
+**Highest risks:** project risk PJ-01 (16); product risks PR-04 and PR-08 (12), then PR-01, PR-02 and PR-07 (10).
+
+## 4. Mitigation, technique, depth and owner
+
+| ID | Mitigation | Technique (where it fits) | Depth | Owner | Residual-risk evaluation (at completion) |
+|---|---|---|---|---|---|
+| PR-01 | Test every combination of A and B through the API and the UI; unit test F17, F20 and F02 L4900-4903 | Decision table DT-01, MC/DC, role-based API and Playwright tests, mutation CMO-2 | D3 | S2 (API), S1 (unit), S3 (Playwright) | Low if DT-01 and the access checks all pass |
+| PR-02 | Exercise all 8 combinations of DT-02, UI plus a forced POST | MCC and MC/DC on F18, state transitions D06, Playwright UC-05 (E1 forced POST), mutation CMO-2 | D3 | S1, S2, S3 | Low if DT-02 passes and every forced change is refused |
+| PR-03 | Test every state value and both text classes, one invalid value per test | EP, DT-03, state-transition disallowed cases, branch coverage of F02/F03 | D2 | S2, S1 | - |
+| PR-04 | Boundaries at N and H, enforced check on and off, stored-text exception | 3-point BVA, DT-04, branch coverage F12-F16, F21, mutation CMO-1, Playwright UC-06 | D3 | S2, S1, S3 | Low if all boundary cases and CMO-1 mutants are killed |
+| PR-05 | Read back the unit after every request; compare API and UI | API integration read-back, Playwright postconditions; OBS-02 triage | D2 | S2, S3 | - |
+| PR-06 | Send each state-changing request twice | Repeated-request API tests (FR-05) | D2 | S2 | - |
+| PR-07 | Verify the file and database after saves; check `needs_commit` handling | API integration with PO-file read-back (fixture `file_translations`), recovery test | D3 | S2, S3 | Medium until the recovery test passes |
+| PR-08 | Two concurrent editors (two browser contexts); unit tests of F10 and F11 | State-transition tests, Playwright exception flows UC-02 E2 and UC-04 E1, unit tests | D3 | S1, S3 | Low if stale saves are always refused |
+| PR-09 | Toggle the review settings in tests and restore them | DT-01 R3/R4, DT-02 R3/R4, MCC on F20 | D2 | S1, S2 | - |
+| PR-10 | Measure p95 against NFR-01 | k6, 1 and 5 users, 2 runs each, 60 s+ | D2 | S3 | - |
+| PR-11 | Make the database unavailable before the write commits (test double), restore, retry, check for no duplicates | Recovery test | D2 | S3 | - |
+| PR-12 | Audit the editor and review screens; fix one screen | Lighthouse, axe-core, keyboard test (UC-06 A2) | D2 | S3 | - |
+| PR-13 | Passive scan while the workflows run; review the configuration and source | OWASP ZAP passive, pip-audit, Playwright access matrix | D2 | S3 | - |
+| PJ-01 | Scope fixed by the function inventory; start white-box first; Student 2 helps with API-level functions; justify each uncovered line; a weekly coverage figure per function | Coverage measurement per function (test-basis §5) | - | S1 (S2 helps) | - |
+| PJ-02 | Run heavy tools one at a time; stop the stack when idle; record resources | - | - | All | - |
+| PJ-03 | Limit CI mutation to the in-scope modules; cache the test image; measure minutes | - | - | S1 | - |
+| PJ-04 | Ask the instructor about the topic change and record the answer | - | - | All | - |
+| PJ-05 | Effort log per member; each member commits their own work | Weekly monitoring | - | All | - |
+
+**Depth for High risks (D3).** Every combination in the relevant decision table; boundaries on both sides of
+every limit; read-back after success **and** refusal; UI and API both; mutation operators aimed at the rule;
+the risk is closed only by an exit criterion ([release-criteria.md](release-criteria.md)).

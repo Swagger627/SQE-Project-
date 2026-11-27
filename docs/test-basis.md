@@ -1,109 +1,128 @@
 # Test basis: Weblate 2026.11.2, Translation and Review
 
-Expected behaviour comes from the pinned source (`upstream/weblate`, commit `3562388`) and the English
-documentation in `upstream/weblate/docs/`. It was then checked against the running application (Phase 01B
-evidence). `S/` = `upstream/weblate/weblate/`.
+Expected behaviour comes from the pinned source (`upstream/weblate`, commit `3562388`) and the English documentation
+in `upstream/weblate/docs/`, and was checked against the running application in Phase 01B. `S/` =
+`upstream/weblate/weblate/`. The four rules are specified in [business-rules.md](business-rules.md); requirements
+in [requirements.md](requirements.md).
 
 ## 1. Sources used
 
 | Source | Used for |
 |---|---|
-| `S/api/views.py` `UnitViewSet.perform_update` (L4825-4838), which delegates to `_perform_unit_update` (L4839-4935) | Unit update through the API: plural check, read-only check, state/target rules (L4871-4894), edit permission (L4896-4898), approval permission (L4900-4903), translate and length errors (L4925-4930) |
-| `S/api/serializers.py` `UnitWriteSerializer` (L4262-4271) | Blank text allowed only with state 0; length validation of new text |
-| `S/auth/permissions.py` `check_unit_review` (L773-815), `check_edit_approved` (L818-875), `check_can_edit` (L632-772, approval message L725-728) | BR-02, BR-03 |
-| `S/trans/models/translation.py` `enable_review` (L2097-2108) | BR-02 condition A |
-| `S/trans/validators.py` (L25-90) and `S/trans/models/unit.py` `get_max_length` (L3590-3608) | BR-01 hard limit |
-| `S/checks/chars.py` `MaxLengthCheck` (L559-573); `S/trans/models/unit.py` enforced checks in `translate()` (L3399-3420) | BR-01 flag limit |
-| `S/auth/data.py` roles (L262-266) and per-project teams `ACL_GROUPS` (L337-) | Roles |
+| `S/api/views.py`, `S/api/serializers.py` | API path of W1/W2 (F01-F04) |
+| `S/trans/views/edit.py`, `S/trans/forms.py` | Browser path of W1/W2 (F05-F08) |
+| `S/trans/models/unit.py`, `S/trans/validators.py`, `S/checks/chars.py`, `S/trans/models/translation.py` | Saving, length rules, review setting (F09-F16, F20-F22, F25) |
+| `S/auth/permissions.py`, `S/auth/data.py` | Permission checks and roles (F17-F19, F23-F27; roles L262-266, per-project teams `ACL_GROUPS` L337-) |
 | `S/utils/state.py` (L16-29) | State codes |
-| Docs: `docs/workflows.rst` (reviews), `docs/admin/checks.rst` (enforcing checks, L102-), `docs/admin/projects.rst` (enforced checks, L1015-1027), `docs/formats.rst` (translation flags, L101-) and `docs/api.rst` (`PATCH /api/units/`, L3129-) | Intended behaviour |
+| Live OpenAPI schema `GET /api/schema/` (OpenAPI 3.1.1, 133 paths) | Endpoints and input types (see [test-design.md §5](test-design.md#5-api-input-inventory-planned)) |
+| Docs: `docs/workflows.rst` (reviews, L308-), `docs/admin/checks.rst` (enforcing checks, L102-), `docs/admin/projects.rst` (enforced checks, L1015-1027), `docs/formats.rst` (translation flags, L101-), `docs/api.rst` (`PATCH /api/units/`, L3129-) | Intended behaviour |
 
 ## 2. Business rules
 
-### BR-01 Translation length (boundary)
-
-A string with the flag `max-length:N` (here N = 20) has **two** limits:
-
-| Text length L | Rule | Outcome |
-|---|---|---|
-| L ≤ N | the `max-length` check passes | saved as requested (state 20) |
-| N < L ≤ 10·(N+100) | the `max-length` check fails; it is **enforced** on our component, so `translate()` stores the text as *Needs rewriting* (11) (`unit.py` L3399-3420) | saved, state 11 |
-| L > 10·(N+100) = 1200 | `validate_translation_text_length` raises "Translation text too long!" (`validators.py` L58-90; serializer L4268-4271) | **400**, nothing changes |
-
-Without the flag, N falls back to `max(100, 10 × source length)` (the docker image default) or 10,000.
-
-**Observed** (`07_api_probe_run3`):
-
-| Length | Result |
-|---|---|
-| 19 | 200, state 20 |
-| 20 | 200, state 20 |
-| 21 | 200, state 11 |
-| 1199 | 200, state 11 |
-| 1200 | 200, state 11 |
-| 1201 | 400 `{"attr": "target", "detail": "Translation text too long!"}`, unit unchanged |
-
-### BR-02 Approval decision (two Boolean conditions)
-
-Approving (requesting state 30) is allowed only when **A ∧ B** holds (`views.py` L4900-4903 →
-`check_unit_review`):
-- **A** = review is enabled for the translation (`Translation.enable_review`, L2097-2108): the project's
-  `translation_review` must be on. Per-language workflow settings, if they exist, can then turn review off
-  for that language, but never on when the project has it off;
-- **B** = the user holds `unit.review` for the translation (role "Review strings", through `check_can_edit`).
-
-A is evaluated first (`permissions.py` L795-802). If it is false, B is never checked.
-
-| A (review on) | B (review permission) | Expected | Observed |
-|---|---|---|---|
-| T | T | approve, 200, state 30 | 200, state 30 |
-| T | F | 400 "You do not have permission to approve translations." | 400, as expected, unchanged |
-| F | T | 400 "Translation reviews are turned off." | 400, as expected, unchanged |
-| F | F | 400 "Translation reviews are turned off." (A short-circuits) | 400, as expected, unchanged |
-
-### BR-03 Approved strings are protected (state change)
-
-On an approved unit (state 30) with review enabled, `unit.edit` is denied to anyone without review
-permission: "Only reviewers can change approved strings…" (`check_edit_approved`, L843-856). The API
-answers **403** (`views.py` L4896-4898). This applies to text and to state-only changes. A reviewer may
-edit the approved text, keep it approved, or move it back to translated or needs editing.
-
-**Observed:**
-- Translator, text change: 403.
-- Translator, state 30 → 10: 403. The unit stayed approved.
-- Reviewer, new text kept approved: 200, state 30.
-- Reviewer, 30 → 20: 200.
-
-### BR-04 Text and state must agree
-
-| Request | Rule (source) | Observed |
-|---|---|---|
-| empty text, state 0 | allowed (serializer allows blank only for state 0, L4262-4266) | 200 |
-| empty text, state 20 | blank text rejected by the serializer before the view's own "non empty state with empty target" check | 400 "This field may not be blank." |
-| text, state 0 | "Can not use empty state with non empty target" (`views.py` L4886-4889) | 400 |
-| text, state 10 or 20 | allowed | 200 |
-| text, state 11 or 12 | "This state cannot be set manually." (L4875-4876) | 400 |
-| text, state 100 | "Invalid state" (L4878-4884) | 400 |
-| text, state 5 (not a choice) | serializer `ChoiceField` | 400 `invalid_choice` |
-| state missing | "Please provide both state and target for a partial update" (L4871-4873) | 400 |
-| text, state 30 | BR-02 | see BR-02 |
+BR-01 length (boundary), BR-02 approval (A ∧ B), BR-03 approved protection (C1 ∧ C2 ∧ ¬C3), BR-04 text/state
+consistency: see [business-rules.md](business-rules.md) for descriptions, exact source and preliminary results.
 
 ## 3. Assumptions and justifications
 
 | ID | Assumption | Justification |
 |---|---|---|
-| A-01 | The REST API and the web editor apply the same rules | Both call `Unit.translate` and the same permission checks. **Confirmed in Phase 01B for W1, W2, BR-01 and BR-03:** each UI action matched the API read-back (`evidence/phase01b/ui/`). |
-| A-02 | A *Needs rewriting* (11) result for over-length text counts as "the rule rejected the translation as finished" | Weblate stores the text but does not count it as translated (`docs/admin/checks.rst`, enforcing checks). The hard limit is the only outright rejection. |
-| A-03 | "Send back for editing" in W2 is a reviewer setting state 10 | The API and the editor offer *Needs editing* as a state. A suggestion-based review flow exists but is out of scope. |
+| A-01 | The REST API and the web editor apply the same rules | Both reach `Unit.translate` (F09) and the same permission checks. Confirmed in Phase 01B for W1, W2, BR-01 and BR-03: every UI action matched the API read-back (`evidence/phase01b/ui/`). |
+| A-02 | A *Needs rewriting* (11) result for over-length text counts as "the rule did not accept the translation as finished" | Weblate stores the text but does not count it as translated (`docs/admin/checks.rst`, enforcing checks). The hard limit is the only outright refusal. |
+| A-03 | "Send back for editing" in W2 is a reviewer setting state 10 | The API and editor offer *Needs editing*. The suggestion-based review flow is out of scope. |
+| A-04 | A signed-in user who is in no project team is a valid third access role for negative tests (FR-06) | Weblate's private access control hides the project from non-members. The fixture will add `sqe_outsider` in Phase 03 (seed change, no business-logic change). |
+| A-05 | The fixture's flag value N = 20 represents the general rule | The formula H = 10·(N+100) and the check are parameterised by N. A second N value is covered by unit tests (F12, F13). |
 
-## 4. Observations for later phases (not yet classified as defects)
+## 4. Observations (not defects; to be triaged in later phases)
 
 | ID | Observation | Evidence |
 |---|---|---|
-| OBS-01 | Through the API, the view's "Can not use non empty state with empty target" branch (`views.py` L4891-4894) cannot be reached with `target: [""]`, because the serializer already rejects blank text. A candidate for the white-box phase (infeasible branch or defensive code). | `07` BR-04 rows |
-| OBS-02 | A reviewer who approves an over-length text gets **200**, but the unit is stored as state 11, not the requested 30. The API phase should check whether the response body reports the stored state. | `07_api_probe_run3` BR-03 block |
-| OBS-03 | The hard limit is 10·(N+100), far above the configured N. Only the enforced check limits text at N, and only by changing the state. | BR-01 |
+| OBS-01 | Through the API, the view's "Can not use non empty state with empty target" branch (F02 L4891-4894) cannot be reached with `target: [""]`, because the serializer already refuses blank text (F03). White-box decision: unit test it directly, or justify it as unreachable through the API. | `evidence/phase01b/07_api_probe_run3.txt` (BR-04) |
+| OBS-02 | A reviewer who approves an over-length text gets **200**, but the unit is stored as state 11, not the requested 30. Whether the response body reports the stored state is to be checked in the API phase. | `07_api_probe_run3` (BR-03 block) |
+| OBS-03 | The hard limit is 10·(N+100), far above N. Only the enforced check limits text at N, and only by changing the state. | BR-01 |
 | OBS-04 | Weblate creates a glossary component automatically for every project, so the SQE project has 2 components | `06_seed_run2` |
-| OBS-05 | The editor does not limit length on the client (no `maxlength`; the counter shows `21/20`). Both limits are enforced only by the server. In the UI they show as "The translation has been saved, however there are some newly failing checks: … Maximum length of translation" and "Translation text too long!" | `ui/05`-`07` |
+| OBS-05 | The editor does not limit length on the client (no `maxlength`; the counter shows `21/20`). Both limits are enforced by the server. | `ui/05`-`07` |
 | OBS-06 | For a translator on an approved string, the editor disables the save buttons but leaves the text box editable. The server refuses the change anyway (403). | `ui/11`, `07` |
 | OBS-07 | Reset keeps Weblate's change history, so a "Has been translated" check can appear on reset strings. It does not block saving. | `ui/02` |
+| OBS-08 | The OpenAPI schema does not list the `q` search parameter that `GET /api/translations/…/units/` accepts (`S/api/views.py`, `units` action). | `GET /api/schema/` (Phase 02) |
+| OBS-09 | The schema's `StringStateEnum` for unit writes includes 11, 12 and 100, but the view refuses all three for manual writes (BR-04). The specification is wider than the behaviour. | `GET /api/schema/`, BR-04 |
+
+## 5. Server-side function inventory and white-box scope
+
+Generated by `python scripts/source_inventory.py`. Line ranges and the V(G) estimate (decisions + 1, counted
+from the AST) come from the pinned source. V(G) is a **planning estimate**: Phase 03 compares a hand-drawn CFG
+and SonarQube. No coverage has been measured yet.
+
+| ID | File (`S/`) | Function | Lines | V(G) est. | Purpose | BR | W1/W2 | Scope |
+|---|---|---|---|---|---|---|---|---|
+| F01 | `api/views.py` | `UnitViewSet.perform_update` | 4825-4836 | 1 | Delegates to F02 inside a transaction | - | both (API) | Measured, outside gate: no decision |
+| F02 | `api/views.py` | `UnitViewSet._perform_unit_update` | 4839-4943 | 32 | API unit update: plural count, read-only, state/target rules, edit and approve permission, translate, flags/labels/explanation on source units | 02, 03, 04 | both (API) | **In scope** |
+| F03 | `api/serializers.py` | `UnitWriteSerializer.to_internal_value` | 4263-4267 | 3 | Allows blank text only for state 0 | 04 | W1 | **In scope** |
+| F04 | `api/serializers.py` | `UnitWriteSerializer.validate_target` | 4269-4272 | 2 | Hard length check of new text | 01 | W1 | **In scope** |
+| F05 | `trans/views/edit.py` | `handle_translate` | 1061-1088 | 8 | Browser POST: form, suggestion or edit, redirect | 03 | both (UI) | Measured, outside gate: request handling. Rule branches are tested through F07, F08, F18 and Playwright. |
+| F06 | `trans/views/edit.py` | `perform_translation` | 966-1058 | 14 | Calls F09; user messages, auto-subscribe, watch list | 01 | both (UI) | Measured, outside gate: presentation and profile side effects. The BR-01 message is asserted in Playwright. |
+| F07 | `trans/forms.py` | `TranslationForm.__init__` | 773-858 | 12 | Builds the review choices by role, disables them for non-reviewers | 02, 03 | both (UI) | **In scope** |
+| F08 | `trans/forms.py` | `TranslationForm.clean` | 860-923 | 15 | Conflict checks, review-state check, length check, maps role and choice to the saved state | 01, 02, 04 | both (UI) | **In scope** |
+| F09 | `trans/models/unit.py` | `Unit.translate` | 3288-3436 | 21 | Shared save: normalises text, validates length, stores, applies the enforced-check revert | 01, 04 | both | **In scope**. Format-specific branches (multivalue, glossary TBX terms, DOS line endings, template) are tested or individually justified in Phase 03. |
+| F10 | `trans/models/unit.py` | `Unit.prepare_translation_update` | 3236-3286 | 13 | Row lock; source and state conflict detection | 03, 04 | both | **In scope** |
+| F11 | `trans/models/unit.py` | `Unit.validate_review_state` | 3217-3234 | 2 | Refuses a save based on an outdated state | 03 | both (UI) | **In scope** |
+| F12 | `trans/models/unit.py` | `Unit.get_max_length` | 3590-3608 | 6 | N from the flag, the source length or the fallback | 01 | W1 | **In scope** |
+| F13 | `trans/validators.py` | `get_translation_text_max_length` | 58-66 | 2 | H = 10·(N+100) | 01 | W1 | **In scope** |
+| F14 | `trans/validators.py` | `validate_translation_text_length` | 69-90 | 4 | Hard limit for new text | 01 | W1 | **In scope** |
+| F15 | `trans/validators.py` | `validate_translation_text_change` | 98-125 | 7 | Hard limit for changed text, ignoring stored text | 01 | W1 | **In scope** |
+| F16 | `trans/validators.py` | `validate_multivalue_size` | 49-55 | 4 | Size cap for multivalue components | 01 | W1 | **In scope** |
+| F17 | `auth/permissions.py` | `check_unit_review` | 773-815 | 12 | `unit.review`: read-only, review enabled, role | 02 | W2 | **In scope** |
+| F18 | `auth/permissions.py` | `check_edit_approved` | 818-873 | 13 | `unit.edit`: read-only, **approved protection** (L845-854), then F19 | 03 | both | **In scope (critical module: MCC and MC/DC)** |
+| F19 | `auth/permissions.py` | `check_can_edit` | 632-770 | 38 | The edit/approve gate every save passes: object type, e-mail present, enforced 2FA (F24), component lock, contributor agreement, role check (F26), restricted component, **BR-02 denial text** (L725-728), source strings, direct editing (F23), suggestion voting, billing | 02, 03 | both | **In scope**. Branches for other object types (Component, Category, Project) are tested by direct unit calls. |
+| F20 | `trans/models/translation.py` | `Translation.enable_review` | 2097-2107 | 4 | Condition A of BR-02 | 02, 03 | W2 | **In scope** |
+| F21 | `checks/chars.py` | `MaxLengthCheck.check_target_params` | 569-573 | 1 | Quality check at N | 01 | W1 | **In scope** |
+| F22 | `trans/models/unit.py` | `Unit.save_backend` | 2564-2669 | 23 | Stores the unit: **no-change return** for an identical save (L2605-2613, FR-05), **text/state normalisation** (L2640-2643: translated-or-higher with empty text → 0; 0 with text → 20, BR-04), change history, propagation, template sync | 04 | both | **In scope**. Propagation, template and batch branches are tested or individually justified in Phase 03. |
+| F23 | `auth/permissions.py` | `check_direct_editing` | 263-296 | 6 | Direct editing restricted by the language's workflow settings (suggestion-only mode) | 03 | W1 | **In scope** |
+| F24 | `auth/permissions.py` | `check_enforced_2fa` | 246-248 | 3 | Project requires 2FA for editing | - | both | **In scope** (small; called by F19) |
+| F25 | `trans/models/unit.py` | `Unit.adjust_plurals` | 2359-2379 | 6 | Pads or trims the text list to the plural count; F02 refuses a mismatch ("Number of plurals does not match") | 04 | W1 | **In scope** |
+| F26 | `auth/permissions.py` | `check_permission` | 299-413 | 26 | Generic role engine: resolves any of Weblate's permissions from teams, roles, project selection and language limits | 02, 03 | both | **Excluded, measured**: shared by every permission in Weblate, not specific to W1/W2. Its outcomes for `unit.edit`, `unit.review` and `unit.override` are asserted through F17, F19 and F23 with real roles. |
+| F27 | `auth/permissions.py` | `get_glossary_permission_denial` | 251-260 | 5 | Builds glossary-specific denial texts | - | - | **Excluded, measured**: glossary feature (out of scope); reached from F19 only for glossary permissions |
+
+**Scope decision (revised in the Phase 02 audit).**
+- **In the 100% statement-and-branch gate:** the **22 in-scope functions**, about **229 V(G)** in total.
+- **Categories:**
+  1. *Workflow business logic*: F02, F03, F04, F07, F08, F09, F17, F18, F19, F22.
+  2. *Shared helpers needed by the paths*: F10-F16, F20, F21, F23, F24, F25.
+  3. *Generic framework and transport*: F01 (no decision), F05 (request dispatch), F26 (role engine), plus
+     Django REST Framework, Django forms and the check framework. These are excluded from the gate.
+  4. *Presentation and unrelated features*: F06 (messages and profile side effects; the BR-01 message is
+     asserted in Playwright), F27 (glossary). Suggestions, glossary, add-ons, VCS, machinery and billing
+     management are not inventoried.
+  Trivial properties used in the conditions (`Unit.approved` L1441-1442, `Unit.readonly` L1449-1450,
+  `Translation.is_readonly` L548-549) have no branches and are covered whenever their callers run.
+- **Audit correction:** the first draft excluded F19 as "generic" and F22 as "persistence plumbing". Both
+  hold W1/W2 rules:
+  - F19 is the edit/approve gate and produces BR-02's denial;
+  - F22 holds the FR-05 no-change rule and the BR-04 normalisation.
+  They are now in scope, together with the small helpers F23-F25.
+- **Not excluded for difficulty:** F02, F09, F19 and F22 contain branches for other features (source-unit
+  flags and labels, multivalue and glossary formats, locked components, contributor agreements, 2FA, billing,
+  propagation). They stay in scope; each branch is tested or justified line by line in Phase 03.
+- **Coverage of the excluded functions (F01, F05, F06, F26, F27) is still measured and reported.**
+
+## 6. Feasibility: white-box, MCC/MC/DC, mutation, SonarQube, CI
+
+These findings come from inspecting the pinned source and the running image. Nothing has been installed or run
+for this review.
+
+| Topic | Finding | Simplest setup (planned, Phase 03) |
+|---|---|---|
+| Test dependencies | `pyproject.toml` group `test`: pytest 9.2.0, pytest-django 4.14.0, coverage 7.17.3, pytest-cov 7.1.0, hypothesis, responses, pytest-xdist. Upstream pytest config: `DJANGO_SETTINGS_MODULE = weblate.settings_test`, `filterwarnings = error`. | Reuse Weblate's own test setup |
+| Runtime | `weblate/weblate:2026.11.2.0` already has every runtime dependency, `git` and `uv`. Its code is identical to the pinned source (936/936 files). | `docker/test/Dockerfile`: `FROM` the pinned image + `uv pip install` the pinned test group + Cosmic Ray. Run with `PYTHONPATH=/work/upstream/weblate`, so coverage maps to our committed files. |
+| Database | `settings_test.py` uses PostgreSQL through `CI_DB_HOST/PORT/USER/PASSWORD`. Celery runs eagerly; the cache is in memory, so no Redis is needed. | Use the existing `sqe-weblate` PostgreSQL. pytest-django creates a separate `test_*` database, so the fixture database is untouched. |
+| Keeping `upstream/` clean | `settings_test.py` writes test data to `BASE_DIR/data-test` (inside `upstream/weblate`), which would make `verify_upstream.py` fail | Set `CI_BASE_DIR=/tmp/sqe-test` (supported by `settings_test.py` L53-56) |
+| Test style | Weblate's helpers (`weblate/trans/tests/utils.py`, `ViewTestCase`) create projects from bundled test repositories | Reuse them in `tests/team/unit/` rather than writing new fixtures |
+| Resources (estimate) | The test image shares the 1.9 GB base layers, so it adds a few hundred MB. A test run plus PostgreSQL needs about 1.5-2 GB RAM. First build: minutes. | Measured in Phase 03 |
+| CFG and cyclomatic complexity | Candidate: **F15** `validate_translation_text_change` (BR-01, 28 lines, estimate 7); alternative F14 (estimate 4) | Hand CFG in Phase 03, compared with SonarQube |
+| MCC and MC/DC | **F18** compound `unit.approved and obj.enable_review and not check_unit_review(...)` (3 conditions, all 8 combinations feasible); BR-02 A ∧ B (F17/F20, 4 combinations); F02 BR-04 decisions (2 conditions each) | Tables in [test-design.md](test-design.md) |
+| Mutation | mutmut has no custom-operator support. Cosmic Ray supports operator plugins (a small local package). Cosmic Ray mutates whole modules, so the work list is limited to the in-scope line ranges with a small filter script. No upstream edits; `# pragma` filters are not usable. | Cosmic Ray. Custom operators: **CMO-1** (BR-01) changes the hard-limit formula and the length comparisons in `trans/validators.py`. **CMO-2** (BR-02/BR-03) removes `not`, or swaps `and`/`or`, in permission conditions of F17 and F18. |
+| SonarQube | Community server image plus the scanner CLI image. It needs about 2 GB RAM. Its Elasticsearch bootstrap checks would require a WSL kernel setting. | Run with `SONAR_ES_BOOTSTRAP_CHECKS_DISABLE=true` (no global Docker or WSL change). Analyse the in-scope modules and `tests/team`, and import the coverage XML. |
+| CI | The repository is private, so GitHub-hosted minutes are limited by the plan, and a full Cosmic Ray run is long | Every PR: unit tests, SonarQube (service container) and mutation of the in-scope modules only, with the threshold justified from local results; the full mutation run is local. Timing is measured in Phase 03 (risk PJ-03). |
+
+**Blockers:** none found. The scope is larger after the audit (22 functions, about 229 V(G)), so it is the main risk (PJ-01, raised to 16). The other main risks are laptop memory when
+SonarQube, Weblate and the tests run together (PJ-02), and CI minutes (PJ-03). See
+[risk-register.md](risk-register.md).

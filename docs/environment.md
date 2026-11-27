@@ -98,3 +98,21 @@ volumes), then `up` and `seed`. Only do this with the team's approval.
   `scripts/weblate.ps1` checks exit codes instead (first `up` attempt in `evidence/phase01b/03_docker_up.txt`).
 - **Isolated Python mode.** `python -I` ignores `PYTHONIOENCODING`, so use `-X utf8` when saving output with
   accented text.
+
+## 6. Operational events
+
+| Date | Event | Outcome |
+|---|---|---|
+| 2026-11-28 | **Synthetic password rotation.** The passwords of `sqe_translator` and `sqe_reviewer` had been used for interactive sign-in in Phase 01B, so they were rotated. Only their two `*_PASSWORD` lines were removed from `local/sqe-accounts.env`, then `seed` generated new values and set them on the server. | Checked through the real login form: the new passwords sign in and the old ones are refused. Admin and other accounts and the API tokens were unchanged. Fixture at baseline afterwards. No credential is stored in the repository; the result is kept in the git-ignored `local/rotation_check.txt`. |
+
+**To rotate again**, delete the two `SQE_*_PASSWORD` lines from `local/sqe-accounts.env` and run
+`./scripts/weblate.ps1 seed`. The seed sets the server password whenever it differs from the stored value
+(`scripts/sqe_fixture.py`, `USERS_CODE`).
+
+## 7. Planned test tooling (Phase 03 onward; not installed yet)
+
+| Need | Plan |
+|---|---|
+| Unit tests, coverage, mutation | `docker/test/Dockerfile` `FROM weblate/weblate:2026.11.2.0` plus the pinned `test` dependency group and Cosmic Ray. Uses the stack's PostgreSQL (a separate `test_*` database) and `CI_BASE_DIR` outside `upstream/`. See test-basis §6. |
+| SonarQube | Community server and scanner images, run only while needed (about 2 GB RAM), with `SONAR_ES_BOOTSTRAP_CHECKS_DISABLE=true` |
+| Playwright, Lighthouse, axe-core, k6, OWASP ZAP | Containers or Node tools under `tests/team/`, added in their phase |
