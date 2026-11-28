@@ -19,5 +19,5 @@ front. The images are not edited. Every terminal shot has a `.txt` file holding 
 
 `../sonar_evidence/` holds the two report re-analyses: run 1 also scanned the git-ignored
 `tests/team/browser/node_modules/` (24 extra issues in a third-party locale file; its overview screenshot was not
-used), and run 2 excludes `node_modules` and gives the same 2 open issues as the final analysis (`api_check.txt`).
+used), and run 2 excludes `node_modules` and gives the same 2 open issues as the final analysis (`run2_api_check.txt`).
 Its printed summary line `issues: 26` also counts the 24 issues that run 2 closed.
