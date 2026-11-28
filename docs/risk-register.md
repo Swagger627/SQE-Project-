@@ -117,6 +117,6 @@ the risk is closed only by an exit criterion ([release-criteria.md](release-crit
 | PR-02 | UC-05 main (save disabled), E1 (forced submission refused by the server), A1/A2 | - |
 | PR-04 | UC-01 E1, UC-04 E2, UC-06 E1 (over H refused); UC-02 E1, UC-03 E2, UC-06 main/A1 (N boundary in the browser) | - |
 | PR-05 | Every flow reads the string back through the API after the browser action: UI and stored state agree in 30/30 flows | - |
-| PR-08 | UC-02 E2, UC-04 E1: stale saves refused in the browser with "The translation of the string has changed meanwhile" | - |
+| PR-08 | UC-02 E2, UC-04 E1: stale saves refused in the browser with "The translation of the string has changed meanwhile" (text-conflict check); the review-state message of FR-12 is verified at unit level only, a state-only browser flow is open | - |
 | PR-12 | Accessibility audited (axe-core, Lighthouse) on 6 screens; editor fixed (link-name 6→0, 88→91); remaining findings listed (browser-testing.md §6.4) | Remaining findings are recommendations; no fix required by the plan |
 | PJ-02 | Browser runs on the laptop desktop need the laptop to be left alone (keystrokes once reached a test; that screenshot was discarded) | Announce desktop runs |

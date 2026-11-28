@@ -25,6 +25,9 @@ $fileRoot = 'file:///' + (($repo -replace '\\', '/') -replace ' ', '%20')   # th
 
 # Kind 'term': Command runs in the repository root; the window shows its output. Kind 'web': Url opens in Edge.
 $shots = @(
+    @{ Id = 'p01-01-stack-health'; Kind = 'term'; Title = 'P01 Weblate stack'; Command = '[Console]::OutputEncoding = [Text.Encoding]::UTF8; ./scripts/weblate.ps1 health; Get-Content upstream/BASELINE.md -TotalCount 12 -Encoding UTF8' }
+    @{ Id = 'p01-02-upstream-online'; Kind = 'term'; Title = 'P01 source integrity'; Command = 'python scripts/verify_upstream.py --online' }
+    @{ Id = 'p01-03-fixture-seed-reset'; Kind = 'term'; Title = 'P01 fixture'; Command = 'python scripts/sqe_fixture.py seed | Select-Object -First 1; python scripts/sqe_fixture.py reset | Select-Object -Last 40' }
     @{ Id = 'p03-01-api-suite-run'; Kind = 'term'; Title = 'P03 API test suite'; Command = './scripts/weblate.ps1 test-api' }
     @{ Id = 'p03-02-generator'; Kind = 'term'; Title = 'P03 test-data generator'; Command = '[Console]::OutputEncoding = [Text.Encoding]::UTF8; $env:PYTHONIOENCODING = ''utf-8''; python tests/team/api/generate_cases.py | Select-Object -First 9; git -c core.autocrlf=false diff --stat --exit-code tests/team/api/generated; "regenerated cases.json identical to the committed file: $($LASTEXITCODE -eq 0)"' }
     @{ Id = 'p03-03-constraint-demo'; Kind = 'term'; Title = 'P03 two-constraint demo'; Command = 'python tests/team/api/openapi/make_constraint_demo.py out/constraint-demo; $env:SQE_CASES_FILE=''out/constraint-demo/cases.demo.json''; ./scripts/weblate.ps1 test-api -PytestArgs "-k ''test_generated_case and (check- or hard- or enum-12)''"; $env:SQE_CASES_FILE=$null' }
@@ -62,7 +65,7 @@ Write-Host 'PS $repo> $($shot.Command -replace "'","''")' -ForegroundColor Yello
 & { $($shot.Command) } *>&1 | Tee-Object -FilePath '$log'
 Set-Content -Path '$done' -Value done
 "@
-        Start-Process wt.exe -ArgumentList @('-w', 'new', '--maximized', '--title', "`"$($shot.Title)`"", '--suppressApplicationTitle', 'powershell', '-NoExit', '-ExecutionPolicy', 'Bypass', '-File', "`"$script`"")
+        Start-Process wt.exe -ArgumentList @('-w', 'new', '--size', '238,54', '--pos', '0,0', '--title', "`"$($shot.Title)`"", '--suppressApplicationTitle', 'powershell', '-NoExit', '-ExecutionPolicy', 'Bypass', '-File', "`"$script`"")
         $t0 = Get-Date
         while (-not (Test-Path $done) -and ((Get-Date) - $t0).TotalMinutes -lt 15) { Start-Sleep -Seconds 2 }
         Start-Sleep -Seconds 2

@@ -37,6 +37,17 @@ Settings that differ from the official `environment` file:
 - the admin e-mail address;
 - random passwords.
 
+![Weblate stack health](../evidence/phase01b/screenshots/p01-01-stack-health.png)
+
+*Figure 2.1. `./scripts/weblate.ps1 health`: the three pinned services (images by digest), Weblate healthy and its
+API answering 200, followed by the pinned upstream baseline (`upstream/BASELINE.md`: tag `weblate-2026.11.2`,
+commit `3562388…`). Full-screen capture, 2026-11-28; output in the `.txt` file beside the image.*
+
+![Source integrity check](../evidence/phase01b/screenshots/p01-02-upstream-online.png)
+
+*Figure 2.2. `python scripts/verify_upstream.py --online`: all 2,693 files of `upstream/weblate/` match the manifest
+(0 missing, 0 extra, 0 modified), and the manifest matches GitHub's file list for commit `3562388`: PASS.*
+
 ## 3. Commands (PowerShell, from the repository root)
 
 | Step | Command | What it does |
@@ -90,6 +101,13 @@ history, and reset does not delete it. Records outside the SQE project are never
 A full database reset is **not** part of the routine. Should one ever be needed, use
 `docker compose -f deploy/weblate/docker-compose.yml down -v` (deletes only the four `sqe-weblate_*`
 volumes), then `up` and `seed`. Only do this with the team's approval.
+
+![Fixture seed and reset](../evidence/phase01b/screenshots/p01-03-fixture-seed-reset.png)
+
+*Figure 4.1. `sqe_fixture.py seed` on an existing fixture reports "nothing to change" (idempotent); `reset` then
+restores and verifies the baseline: every unit untranslated (state 0, `max-length:20`), no suggestions, the
+translator in "Translate", the reviewer in "Review", the outsider in no team, nothing pending, an empty PO file,
+"FIXTURE AT BASELINE".*
 
 ## 5. Known environment issues
 
@@ -146,7 +164,7 @@ All three students work on one laptop. Before a student's work starts, select th
 ```powershell
 ./scripts/switch-student.ps1 1   # Faseeh (Swagger627)
 ./scripts/switch-student.ps1 2   # Mughees Hiader (MugheesHiader476)
-./scripts/switch-student.ps1 3   # Mazhar (GitHub account not connected yet)
+./scripts/switch-student.ps1 3   # Mazhar (GitHub mazhar3077)
 ```
 
 The script switches the GitHub CLI account (`gh auth switch`) and confirms it with `gh api user`. It sets the

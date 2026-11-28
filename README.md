@@ -31,6 +31,10 @@ SE3002 Software Quality Engineering, Final Project, Fall 2026. Group of three st
 | [docs/traceability.md](docs/traceability.md) | Requirements → rules → source → risks → tests → evidence |
 | [docs/progress-log.md](docs/progress-log.md) | GQM metrics, weekly reports, defect triage policy |
 | [docs/environment.md](docs/environment.md) | Setup, fixture, reset, operational events |
+| [docs/white-box-testing.md](docs/white-box-testing.md) | Phase 04: coverage, CFG, MCC/MC/DC, SonarQube, mutation |
+| [docs/use-cases.md](docs/use-cases.md) | UC-01 to UC-06 specifications (2 per student) |
+| [docs/browser-testing.md](docs/browser-testing.md) | Phase 05: Playwright flows, usability, accessibility before/after |
+| [docs/report-readiness.md](docs/report-readiness.md) | Rubric item → result → document/figure → evidence → status |
 | [docs/ai-use-log.md](docs/ai-use-log.md) | Required AI-use record |
 
 ## Setup and daily use (PowerShell, repository root)
@@ -84,7 +88,7 @@ committed. More detail: [docs/environment.md](docs/environment.md).
 |---|---|
 | Static analysis, white-box testing, mutation, CI | Student 1 (Faseeh) |
 | API testing and test-data generation | Student 2 (Mughees Hiader) |
-| Use cases, usability, accessibility, security, performance | Student 3 (Mazhar) |
+| Use cases, usability, accessibility, security, performance, recovery | Student 3 (Mazhar) |
 | Test management | Shared |
 
 ## History

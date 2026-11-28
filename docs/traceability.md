@@ -33,7 +33,7 @@ unit tests are the executed white-box test classes in `tests/team/whitebox/` (Ph
 | FR-09 Approval refused unless A ∧ B | BR-02 | F17, F19, F20 | PR-01, PR-09 | `BR02MCCAndMCDC` (4 combinations, MC/DC pairs), `F17CheckUnitReview::test_review_turned_off`, `F20EnableReview`, `F20EnableReviewMCC` (6 combinations) | API-DT01-2…4, API-ST-D01/D04/D05/D08 | UC-03-E1 | - | `07` BR-02 | PARTIALLY TESTED |
 | FR-10 Send back, then correct | BR-04 | F02, F08, F09 | PR-05, PR-07 | `F08FormClean::test_reviewer_choices`, `::test_fuzzy_keeps_existing_fuzzy_state`, `F09Translate` | API-ST-T05, T06, T07, T10 | UC-02-M, UC-02-A1, UC-04-M, UC-04-A1, UC-04-A2 | - | `07` W2 alternative; `ui/10` | PARTIALLY TESTED |
 | FR-11 Approved units protected | BR-03 | F18 (L845-854), F02 L4896-4898, F07 | PR-02, PR-09 | `BR03MCC` R1-R8 (MCC), `BR03MCDC` pairs C1/C2/C3, `F18CheckEditApproved`, `F02ApiUnitUpdate::test_approved_unit_protected_from_translator` | API-DT02-1…8, API-ST-D06/D07, API-ST-T08/T09/T13/T14 | UC-05-M, UC-05-A1, UC-05-A2, UC-05-E1 | - | `07` BR-03; `ui/11` | PARTIALLY TESTED |
-| FR-12 Stale review state refused | BR-03, BR-04 | F08 (L894-899), F10, F11 | PR-08 | `F11ValidateReviewState`, `F10PrepareTranslationUpdate`, `F08FormClean::test_stale_review_state_*`, `::test_source_changed_meanwhile`, `::test_translation_changed_meanwhile_by_someone_else` | - (the API has no stale-state field) | UC-02-E2, UC-04-E1 | - | none (source only) | PARTIALLY TESTED |
+| FR-12 Stale review state refused | BR-03, BR-04 | F08 (L894-899), F10, F11 | PR-08 | `F11ValidateReviewState`, `F10PrepareTranslationUpdate`, `F08FormClean::test_stale_review_state_*`, `::test_source_changed_meanwhile`, `::test_translation_changed_meanwhile_by_someone_else` | - (the API has no stale-state field) | UC-02-E2, UC-04-E1 (stale save refused through the text-conflict check; FR-12's review-state message itself is verified at unit level only, see browser-testing.md §4 note) | - | `evidence/phase04/` (unit), `evidence/phase05/` UC-02-E2, UC-04-E1 | PARTIALLY TESTED |
 
 ## 2. Coverage summary (actual, 2026-11-28, after Phase 05)
 
@@ -41,7 +41,7 @@ unit tests are the executed white-box test classes in `tests/team/whitebox/` (Ph
 |---|---|
 | Requirements with at least one planned test at every applicable level | 12 / 12 |
 | Requirements whose API tests all passed (run 6; regression after Phase 04: 178 passed, 2 xfailed) | **12 / 12** (`evidence/phase03/08_api_coverage.md` §3; `evidence/phase04/10_phase03_regression_run3.txt`) |
-| Requirements whose unit (white-box) tests all passed (Phase 04 final run: 161 passed, 1 xfailed for DC-02) | **12 / 12** (`evidence/phase04/09_junit_final.xml`) |
+| Requirements whose unit (white-box) tests all passed (Phase 04 final run: 161 passed, 1 xfailed for DC-02) | **12 / 12** (`evidence/phase04/09_junit_final.xml`: 162 test cases, 161 passed and 1 xfailed; its header says `tests="205"` because pytest also counts subtests) |
 | Statement / branch coverage of the 22 in-scope functions | **100% (410/410) / 100% (268/268)** (`evidence/phase04/09_function_coverage_final.md`) |
 | Mutation score of the business-rule modules | 98.5% (271/275); 100% with the 4 equivalent mutants excluded (docs/white-box-testing.md §7) |
 | Use-case flows automated in Playwright and passing (Phase 05 final run: 38 passed incl. accessibility and usability) | **30 / 30** (6 main, 12 alternative, 12 exception; `evidence/phase05/03_junit_final_before_fix.xml`) |

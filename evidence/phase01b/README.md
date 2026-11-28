@@ -17,6 +17,9 @@ are kept.
 | `09_reset_check_run2.txt` | After adding the file-consistency step: pending changes committed to the PO file; verify now also checks the downloaded PO file |
 | `10_role_probe.txt` | The remaining role-matrix decisions (anonymous 401, reviewer translates, translator delete/settings 403) |
 | `probes/` | The probe scripts that produced `07`, `08`/`09` and `10` |
+| `screenshots/p01-01-stack-health.png` / `.txt` | Full-screen capture (2026-11-28, report evidence): stack health with image digests, API 200, pinned baseline (environment.md Figure 2.1) |
+| `screenshots/p01-02-upstream-online.png` / `.txt` | `verify_upstream.py --online`: 2,693/2,693 files, manifest matches GitHub, PASS (Figure 2.2) |
+| `screenshots/p01-03-fixture-seed-reset.png` / `.txt` | Seed "nothing to change", then reset and verify: FIXTURE AT BASELINE (Figure 4.1) |
 
 Note on `11_final_checks.txt`: the first version of its final scan used a label containing the tool names it
 searched for, so the scan matched its own label. Those two lines were removed and the scan was rerun with a

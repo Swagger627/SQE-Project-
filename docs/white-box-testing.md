@@ -547,7 +547,7 @@ pinned source was changed, and no upstream issue was opened.
 | SonarQube metrics, findings and screenshots | Done (section 6). Limitation: the gate has only new-code conditions, so its "Passed" on a first analysis is not evidence about the existing code. |
 | Mutation score, 2 custom operators, ≥ 15 survivors analysed, killable mutants killed | Done (section 7): 22 analysed, 18 killed, 4 equivalent; 98.5% of all mutants, 100% without the equivalent ones |
 | CI quality gate on GitHub Actions, a blocked PR, a documented fix through a PR | **PENDING** (not part of this phase) |
-| Browser, accessibility, security, performance and recovery levels | **PENDING** (Phases 05/06, Student 3) |
+| Browser, accessibility, security, performance and recovery levels | Not part of this phase. Browser and accessibility: done in Phase 05 (browser-testing.md); security, performance and recovery: **PENDING** (Phase 06) |
 
 ## 11. Conclusions and limitations
 
@@ -571,10 +571,12 @@ pinned source was changed, and no upstream issue was opened.
   strength was not measured by mutation.
 - Three kills rely on interfaces no current Weblate caller uses (S12, S18/S19, "latent"), and one on an unusual
   configuration (S09). They are reported as such rather than as everyday scenarios.
-- SonarQube was run once on the pinned code, so its new-code gate has nothing to judge. A gate on overall code is
-  part of the CI phase.
+- The final SonarQube analysis was the project's first, so its new-code gate had nothing to judge. (The report
+  re-analysis in section 6 evaluated the new-code condition: 0 new issues, because the code did not change.) A gate
+  on overall code is part of the CI phase.
 - DC-02 lies outside the W1/W2 user flows and still needs team triage. No upstream issue was opened, and the pinned
   source was not changed.
 
 **Traceability.** Every FR's unit-level tests are listed in [traceability.md](traceability.md). All 12 FRs stay
-PARTIALLY TESTED until the browser and non-functional levels run (GQM-01: 0/12 FULLY VERIFIED).
+PARTIALLY TESTED until the non-functional level (Phase 06) runs; the browser level passed in Phase 05 (GQM-01:
+0/12 FULLY VERIFIED).

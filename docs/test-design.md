@@ -3,15 +3,18 @@
 **Status after Phase 03 (API level):** §1 DT-01 to DT-04, §3 transitions, and the §4/§5 inventories executed and
 passed through the API (`tests/team/api/`; results `evidence/phase03/08_api_coverage.md`, run 6: 178 passed, 2
 xfailed for DC-01). Test-ID mapping: API-DT0x-n = `test_api_dt0x_*[Rn…]` (DT-03 by cell, e.g. `[10-text]`);
-API-ST-Txx/Dxx = `test_api_st_allowed[Txx]` / `test_api_st_disallowed[Dxx]`. Playwright items below remain PLANNED.
+API-ST-Txx/Dxx = `test_api_st_allowed[Txx]` / `test_api_st_disallowed[Dxx]`.
 
 **Status after Phase 04 (unit level, white-box):** §2 MCC and MC/DC executed against the real source and passed
 (BR-03: all 8 combinations and the pairs C1 R2↔R6, C2 R2↔R4, C3 R2↔R1; BR-02: 4 combinations and both pairs; F20: 6
 combinations), `tests/team/whitebox/test_mcdc.py`. The planned UT-* IDs map to the white-box test classes listed
 in traceability.md (for example UT-BR03-1…8 = `BR03MCC::test_mcc_R1…R8`). Results: docs/white-box-testing.md.
 
-Design artifacts for Phases 03-05. Nothing here is an executed test unless it says *preliminary*, which means
-a Phase 01B probe (`evidence/phase01b/`), not a formal test. States are written by code: 0 Empty, 10 Needs
+**Status after Phase 05 (browser level):** §6 use cases UC-01 to UC-06 executed in Playwright, all 30 flows passed
+(docs/use-cases.md, docs/browser-testing.md §4). §7 security items remain PLANNED for Phase 06.
+
+Design artifacts for Phases 03-05; executed results are in the documents named in the status notes above.
+*Preliminary* means a Phase 01B probe (`evidence/phase01b/`), not a formal test. States are written by code: 0 Empty, 10 Needs
 editing, 11 Needs rewriting, 12 Needs checking, 20 Translated, 30 Approved, 100 Read-only. Fxx = function IDs
 in [test-basis.md §5](test-basis.md#5-server-side-function-inventory-and-white-box-scope).
 
@@ -135,6 +138,40 @@ Events: *save(text, s)* is an API PATCH or an editor save; *approve* = save with
 | D08 | 20 | approve with review off | Reviewer | 20 (400) | disallowed by configuration (BR-02) | yes |
 | D09 | any | save(text, 100 or 5) | any | unchanged (400) | disallowed by Weblate | yes |
 
+**Executed (Phase 03):** all 14 allowed transitions and all 9 disallowed ones passed through the API, each with a
+read-back of text and state (`evidence/phase03/12_junit_run6.xml`: `test_api_st_allowed[T01…T14]` 14/14,
+`test_api_st_disallowed[D01…D09]` 9/9). The "Preliminary evidence" column records only what Phase 01B had seen.
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    S0: 0 Empty
+    S10: 10 Needs editing
+    S11: 11 Needs rewriting
+    S20: 20 Translated / Waiting for review
+    S30: 30 Approved
+    [*] --> S0
+    S0 --> S20: T01 save(text ≤ N, 20)
+    S0 --> S10: T02 save(text, 10)
+    S0 --> S11: T03 save(N < L ≤ H, 20)
+    S20 --> S11: T03 save(N < L ≤ H, 20)
+    S20 --> S30: T04 approve (Reviewer)
+    S20 --> S10: T05 send back
+    S10 --> S20: T06 save(text ≤ N, 20)
+    S30 --> S10: T07 send back (Reviewer)
+    S30 --> S20: T08 save(text, 20) (Reviewer)
+    S30 --> S30: T09 save(new text, 30) (Reviewer)
+    S11 --> S20: T10 save(text ≤ N, 20)
+    S20 --> S0: T11 save("", 0)
+    S0 --> S30: T12 approve(text) (Reviewer)
+    S20 --> S11: T13 approve(N < L ≤ H)
+    S30 --> S11: T13 approve(N < L ≤ H)
+    S30 --> S0: T14 save("", 0) (Reviewer)
+```
+
+*Figure 3.1. State-transition model of one unit under W1/W2 (allowed transitions T01-T14; the refused D01-D09
+leave the state unchanged and are listed in the table).*
+
 States 12 (Needs checking) and 100 (Read-only) are set only by Weblate itself (source changes, read-only
 flags), not by W1 or W2. They appear only as disallowed manual targets (D03, D09). Test IDs: API-ST-T01…T14 and
 API-ST-D01…D09. Every disallowed case asserts that text and state are unchanged on read-back.
@@ -199,7 +236,7 @@ state cannot be set manually").*
 ![DC-01 PUT on a translation unit](../evidence/phase03/screenshots/p03-04-dc01-put.png)
 
 *Figure 5.4. Defect candidate DC-01: a full `PUT` on a translation unit cannot succeed (the serializer requires
-`labels`, the view refuses them). The two strict-xfail tests document the defect; the two passing tests show the
+`labels`, the view refuses them). The two strict-xfail tests document the defect candidate; the two passing tests show the
 refused request changes nothing.*
 
 ![API coverage inventory](../evidence/phase03/screenshots/p03-05-api-coverage.png)
@@ -211,12 +248,12 @@ JUnit file): every FR-01..FR-12 has API tests and all passed; 180 tests, 178 pas
 
 | ID | Owner | Use case | Main flow | Alternative flows (≥ 2) | Exception flows (≥ 2) |
 |---|---|---|---|---|---|
-| UC-01 | Student 1 | Translate an untranslated string | Translator opens *Welcome*, enters text, saves; state 20 | A1 *Save and continue* to the next string; A2 tick *Needs editing* → state 10 | E1 text > 1200 → "Translation text too long!", unchanged; E2 empty text saved → string treated as untranslated *(to confirm)* |
+| UC-01 | Student 1 | Translate an untranslated string | Translator opens *Welcome*, enters text, saves; state 20 | A1 *Save and continue* to the next string; A2 tick *Needs editing* → state 10 | E1 text > 1200 → "Translation text too long!", unchanged; E2 empty text saved → string treated as untranslated (confirmed in Phase 05: stored "", state 0) |
 | UC-02 | Student 1 | Correct a translation that was sent back | Translator opens a state-10 unit, edits, saves → 20 | A1 keep *Needs editing* ticked → stays 10; A2 identical text re-saved → no change | E1 over N → state 11 message; E2 the unit was approved meanwhile → stale-state error (FR-12) |
 | UC-03 | Student 2 | Approve a translation | Reviewer opens a state-20 unit, selects *Approved*, saves → 30 | A1 edit the text while approving (≤ N); A2 approve via *Save and continue* | E1 review turned off → no *Approved* choice / refusal; E2 approving over-length text → stored as 11 (OBS-02) |
 | UC-04 | Student 2 | Send a translation back for editing | Reviewer selects *Needs editing* on a state-20 unit → 10 | A1 from state 30 → 10; A2 from 30 → *Waiting for review* (20) | E1 the unit changed meanwhile → stale-state error; E2 text > 1200 while sending back → refused, unchanged |
 | UC-05 | Student 3 | Try to change an approved string | Translator opens a state-30 unit → restriction message, save disabled | A1 reviewer edits the same unit → allowed; A2 review turned off → translator may edit | E1 forced POST from the translator → server refuses, unit unchanged; E2 anonymous user → no editor (sign-in) |
-| UC-06 | Student 3 | Save an over-length translation and correct it | Translator enters 21 characters → saved as *Needs rewriting* with the message; corrects to ≤ 20 → 20 | A1 exactly 20 characters → 20; A2 keyboard-only completion (accessibility test) | E1 1201 characters → refused with error, unchanged; E2 session expired → redirected to sign-in |
+| UC-06 | Student 3 | Save an over-length translation and correct it | Translator enters 21 characters → saved as *Needs rewriting* with the message; corrects to ≤ 20 → 20 | A1 exactly 20 characters → 20; A2 keyboard-only completion (accessibility test) | E1 1201 characters → refused with error, unchanged; E2 session expired → save not stored; Weblate shows a "Permission Denied" page with a *Sign in* link (Phase 05, OBS-15) |
 
 UC-06 is the assignment's usability task: a rejected value, an error that explains the fix, then success. UC-06
 A2 is the keyboard test.

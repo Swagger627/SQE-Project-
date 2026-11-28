@@ -1,0 +1,41 @@
+seed: nothing to change
+   ],
+   "flags": "max-length:20",
+   "has_suggestion": false
+  },
+  "Save changes": {
+   "state": 0,
+   "target": [
+    ""
+   ],
+   "flags": "max-length:20",
+   "has_suggestion": false
+  },
+  "Welcome": {
+   "state": 0,
+   "target": [
+    ""
+   ],
+   "flags": "max-length:20",
+   "has_suggestion": false
+  }
+ },
+ "team_membership": {
+  "sqe_translator": [
+   "Translate"
+  ],
+  "sqe_reviewer": [
+   "Review"
+  ],
+  "sqe_outsider": []
+ },
+ "repository_needs_commit": false,
+ "file_translations": {
+  "Welcome": "",
+  "Save changes": "",
+  "Cancel": "",
+  "Account settings": "",
+  "Invalid input": ""
+ }
+}
+FIXTURE AT BASELINE

@@ -14,7 +14,7 @@ in [requirements.md](requirements.md).
 | `S/trans/models/unit.py`, `S/trans/validators.py`, `S/checks/chars.py`, `S/trans/models/translation.py` | Saving, length rules, review setting (F09-F16, F20-F22, F25) |
 | `S/auth/permissions.py`, `S/auth/data.py` | Permission checks and roles (F17-F19, F23-F27; roles L262-266, per-project teams `ACL_GROUPS` L337-) |
 | `S/utils/state.py` (L16-29) | State codes |
-| Live OpenAPI schema `GET /api/schema/` (OpenAPI 3.1.1, 133 paths) | Endpoints and input types (see [test-design.md §5](test-design.md#5-api-input-inventory-planned)) |
+| Live OpenAPI schema `GET /api/schema/` (OpenAPI 3.1.1, 133 paths) | Endpoints and input types (see [test-design.md §5](test-design.md#5-api-input-inventory-executed-in-phase-03-the-generator-reads-teststeamapiopenapisqe-units-apijson)) |
 | Docs: `docs/workflows.rst` (reviews, L308-), `docs/admin/checks.rst` (enforcing checks, L102-), `docs/admin/projects.rst` (enforced checks, L1015-1027), `docs/formats.rst` (translation flags, L101-), `docs/api.rst` (`PATCH /api/units/`, L3129-) | Intended behaviour |
 
 ## 2. Business rules
@@ -77,7 +77,7 @@ all 22 in-scope functions reached 100% statement and branch coverage (white-box-
 | F06 | `trans/views/edit.py` | `perform_translation` | 966-1058 | 14 | Calls F09; user messages, auto-subscribe, watch list | 01 | both (UI) | Measured, outside gate: presentation and profile side effects. The BR-01 message is asserted in Playwright. |
 | F07 | `trans/forms.py` | `TranslationForm.__init__` | 773-858 | 12 | Builds the review choices by role, disables them for non-reviewers | 02, 03 | both (UI) | **In scope** |
 | F08 | `trans/forms.py` | `TranslationForm.clean` | 860-923 | 15 | Conflict checks, review-state check, length check, maps role and choice to the saved state | 01, 02, 04 | both (UI) | **In scope** |
-| F09 | `trans/models/unit.py` | `Unit.translate` | 3288-3436 | 21 | Shared save: normalises text, validates length, stores, applies the enforced-check revert | 01, 04 | both | **In scope**. Format-specific branches (multivalue, glossary TBX terms, DOS line endings, template) are tested or individually justified in Phase 03. |
+| F09 | `trans/models/unit.py` | `Unit.translate` | 3288-3436 | 21 | Shared save: normalises text, validates length, stores, applies the enforced-check revert | 01, 04 | both | **In scope**. Format-specific branches (multivalue, glossary TBX terms, DOS line endings, template) are tested or individually justified in Phase 04. |
 | F10 | `trans/models/unit.py` | `Unit.prepare_translation_update` | 3236-3286 | 13 | Row lock; source and state conflict detection | 03, 04 | both | **In scope** |
 | F11 | `trans/models/unit.py` | `Unit.validate_review_state` | 3217-3234 | 2 | Refuses a save based on an outdated state | 03 | both (UI) | **In scope** |
 | F12 | `trans/models/unit.py` | `Unit.get_max_length` | 3590-3608 | 6 | N from the flag, the source length or the fallback | 01 | W1 | **In scope** |
@@ -90,7 +90,7 @@ all 22 in-scope functions reached 100% statement and branch coverage (white-box-
 | F19 | `auth/permissions.py` | `check_can_edit` | 632-770 | 38 | The edit/approve gate every save passes: object type, e-mail present, enforced 2FA (F24), component lock, contributor agreement, role check (F26), restricted component, **BR-02 denial text** (L725-728), source strings, direct editing (F23), suggestion voting, billing | 02, 03 | both | **In scope**. Branches for other object types (Component, Category, Project) are tested by direct unit calls. |
 | F20 | `trans/models/translation.py` | `Translation.enable_review` | 2097-2107 | 4 | Condition A of BR-02 | 02, 03 | W2 | **In scope** |
 | F21 | `checks/chars.py` | `MaxLengthCheck.check_target_params` | 569-573 | 1 | Quality check at N | 01 | W1 | **In scope** |
-| F22 | `trans/models/unit.py` | `Unit.save_backend` | 2564-2669 | 23 | Stores the unit: **no-change return** for an identical save (L2605-2613, FR-05), **text/state normalisation** (L2640-2643: translated-or-higher with empty text → 0; 0 with text → 20, BR-04), change history, propagation, template sync | 04 | both | **In scope**. Propagation, template and batch branches are tested or individually justified in Phase 03. |
+| F22 | `trans/models/unit.py` | `Unit.save_backend` | 2564-2669 | 23 | Stores the unit: **no-change return** for an identical save (L2605-2613, FR-05), **text/state normalisation** (L2640-2643: translated-or-higher with empty text → 0; 0 with text → 20, BR-04), change history, propagation, template sync | 04 | both | **In scope**. Propagation, template and batch branches are tested or individually justified in Phase 04. |
 | F23 | `auth/permissions.py` | `check_direct_editing` | 263-296 | 6 | Direct editing restricted by the language's workflow settings (suggestion-only mode) | 03 | W1 | **In scope** |
 | F24 | `auth/permissions.py` | `check_enforced_2fa` | 246-248 | 3 | Project requires 2FA for editing | - | both | **In scope** (small; called by F19) |
 | F25 | `trans/models/unit.py` | `Unit.adjust_plurals` | 2359-2379 | 6 | Pads or trims the text list to the plural count; F02 refuses a mismatch ("Number of plurals does not match") | 04 | W1 | **In scope** |
@@ -116,7 +116,7 @@ all 22 in-scope functions reached 100% statement and branch coverage (white-box-
   They are now in scope, together with the small helpers F23-F25.
 - **Not excluded for difficulty:** F02, F09, F19 and F22 contain branches for other features (source-unit
   flags and labels, multivalue and glossary formats, locked components, contributor agreements, 2FA, billing,
-  propagation). They stay in scope; each branch is tested or justified line by line in Phase 03.
+  propagation). They stay in scope; each branch is tested or justified line by line in Phase 04.
 - **Coverage of the excluded functions (F01, F05, F06, F26, F27) is still measured and reported.**
 
 ## 6. Feasibility: white-box, MCC/MC/DC, mutation, SonarQube, CI

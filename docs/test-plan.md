@@ -36,7 +36,7 @@ assess quality, security, accessibility, performance and recovery as the SE3002 
 |---|---|---|---|
 | Unit (white-box) | The 22 in-scope functions, 100% statement and branch coverage; MCC/MC/DC on F18 and BR-02 | pytest, pytest-django, coverage.py (test image) | S1 |
 | Integration and API | REST endpoints with read-back of the shared unit; generated EP/BVA data | pytest + Requests, our OpenAPI spec and generator | S2 |
-| System (browser) | 6 use cases (2 per member) with every flow | Playwright (Chromium) | S1, S2, S3 (S3 sets up) |
+| System (browser) | 6 use cases (2 per member) with every flow | Playwright (Chromium in the container; Microsoft Edge for the desktop evidence runs) | S1, S2, S3 (S3 sets up) |
 | Non-functional | Accessibility, security, performance, recovery | Lighthouse, axe-core, OWASP ZAP, pip-audit, k6, pytest | S3 |
 | Static and quality gates | Metrics, mutation, CI gates | SonarQube, Cosmic Ray, GitHub Actions | S1 |
 
@@ -80,14 +80,14 @@ Planned ownership only; nothing here implies the work is done.
 
 ## G. Environment
 
-[environment.md](environment.md): the local Docker stack on 127.0.0.1:8080, plus the planned test image
+[environment.md](environment.md): the local Docker stack on 127.0.0.1:8080, plus the test image
 (`FROM` the pinned Weblate image) for unit, coverage and mutation runs, with `CI_BASE_DIR` outside `upstream/`.
 GitHub Actions uses the same images.
 
 ## H. Test data
 
 Synthetic only: the SQE fixture (5 strings, `max-length:20`, enforced check, review on). Accounts:
-`sqe_translator`, `sqe_reviewer` and the planned `sqe_outsider`. Credentials live in the git-ignored `local/`.
+`sqe_translator`, `sqe_reviewer` and `sqe_outsider`. Credentials live in the git-ignored `local/`.
 - **Between test runs:** `./scripts/weblate.ps1 reset`.
 - **Unit tests:** Weblate's own test fixtures in a separate test database.
 
@@ -185,3 +185,4 @@ See [progress-log.md §4](progress-log.md#4-defect-triage-policy). In short:
 |---|---|---|
 | 1.0 | 2026-11-28 | First plan for the Weblate topic |
 | 1.1 | 2026-11-28 | Phase 02 audit: white-box scope 17 → 22 functions (F19, F22, F23-F25 added); transitions T13, T14; rubric coverage table (Q) |
+| 1.2 | 2026-11-28 | Phases 03-05 executed: test image and `sqe_outsider` in use; white-box runs on a throwaway PostgreSQL (environment.md); desktop evidence runs in Microsoft Edge; rubric status tracked in report-readiness.md |

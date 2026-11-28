@@ -18,7 +18,10 @@ ID: *main*, *A1*, *A2*, *E1*, *E2*). Each test arranges its start state through 
 the browser, and checks the postcondition by reading the string back through the API. Results:
 [browser-testing.md](browser-testing.md).
 
-Owners: UC-01 and UC-02 Student 1, UC-03 and UC-04 Student 2, UC-05 and UC-06 Student 3.
+Owners (test plan §F): UC-01 and UC-02 Student 1, UC-03 and UC-04 Student 2, UC-05 and UC-06 Student 3. All six
+specifications and their Playwright flows were prepared in Phase 05, in the suite Student 3 set up, and committed by
+Student 3 (`a72a6d2`); Students 1 and 2 approved the work in chat on 2026-11-28, and each owner must be able to
+explain and rerun their two use cases in the viva.
 
 ---
 
@@ -102,7 +105,7 @@ Owners: UC-01 and UC-02 Student 1, UC-03 and UC-04 Student 2, UC-05 and UC-06 St
 | | |
 |---|---|
 | Actor | Translator |
-| Requirements / rules | FR-02, FR-03, NFR-02 (usability); BR-01 |
+| Requirements / rules | FR-02, FR-03, FR-06 (E2), NFR-02 (usability); BR-01 |
 | Preconditions | Signed in; *Welcome* untranslated |
 | Trigger | The translator opens *Welcome* |
 | Main flow | 1. The translator types 21 characters; the counter shows 21/20. 2. The translator saves. 3. Weblate stores it as *Needs rewriting* (11) and shows the check "Maximum length of translation". 4. The translator shortens the text to 20 characters and saves again. |

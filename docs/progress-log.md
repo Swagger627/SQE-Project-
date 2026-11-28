@@ -7,7 +7,7 @@
 | ID | Question | Metric and exact formula | Data source |
 |---|---|---|---|
 | GQM-01 | How much of the required behaviour is verified? | Requirements coverage = FRs **FULLY VERIFIED** ÷ 12 × 100% | `traceability.md` status column; test reports |
-| GQM-02 | How defect-prone is the tested scope? | Defect density = confirmed defects in scope ÷ KLOC of the in-scope functions. The KLOC denominator is fixed in Phase 03 from the inventory line ranges (`scripts/source_inventory.py`). | GitHub Issues with the label `confirmed`; test-basis §5 |
+| GQM-02 | How defect-prone is the tested scope? | Defect density = confirmed defects in scope ÷ KLOC of the in-scope functions. The KLOC denominator was fixed in Phase 04 from the inventory line ranges (`scripts/source_inventory.py`). | GitHub Issues with the label `confirmed`; test-basis §5 |
 | GQM-03 | Are fixes holding? | Reopen rate = defects reopened at least once ÷ defects closed × 100% (undefined while none are closed) | GitHub Issues history |
 
 **Requirement statuses:**
@@ -58,7 +58,7 @@ Phase 01B probes do not change a status.
     0 bugs, 1 vulnerability and 1 smell, both false positives; mutation score 98.5% (271/275), 100% without the 4
     equivalent mutants; 22 survivors analysed, 18 killed by added tests (`evidence/phase04/`,
     docs/white-box-testing.md). Reviewed by Student 1; final audit corrected the S14 classification; committed
-    locally (not pushed).
+    and pushed (`5631700`).
   - Phase 05 (use cases, Playwright, usability, accessibility; owner Student 3): full use-case specifications;
     Playwright 1.65.1 suite with real full-screen laptop screenshots; **30/30 use-case flows passing** (38 tests with
     accessibility and usability), each with read-back postconditions; 2 usability tasks and a keyboard test;
@@ -73,7 +73,7 @@ Phase 01B probes do not change a status.
 - **Hours:** NOT RECORDED for Phases 01-05. The effort log in `estimation.md` has no logged sessions yet.
 - **Defects:** 2 reproduced defect candidates: **DC-01** (PUT cannot update a translation unit) and **DC-02**
   (read-only strings lose their earlier state, found by white-box tests). Their GitHub Issues await team triage. Observations OBS-01, OBS-03 to OBS-16 await triage; OBS-02 is closed (not a weakness).
-- **GQM-01:** 0 / 12 FULLY VERIFIED (0%); 12 / 12 PARTIALLY TESTED (API level passed). **GQM-02:** denominator fixed in Phase 04:
+- **GQM-01:** 0 / 12 FULLY VERIFIED (0%); 12 / 12 PARTIALLY TESTED (unit, API and browser levels passed; non-functional level pending). **GQM-02:** denominator fixed in Phase 04:
   the 22 in-scope functions span 985 lines (0.985 KLOC, `scripts/source_inventory.py`). Numerator: 0 confirmed defects
   (DC-01 and DC-02 await triage), so 0 per KLOC today; 2.03 per KLOC if both are confirmed (DC-01 lies in F02's
   source-property check, DC-02 in F09/F22).
@@ -82,8 +82,8 @@ Phase 01B probes do not change a status.
 - **Blockers:** the topic-change registration is still to be confirmed with the instructor (PJ-04).
 - **Control actions:** start the white-box test image first (PJ-01); Student 2 supports the API-level unit tests;
   record hours per session (PJ-05).
-- **Next:** Student 3 reviews Phase 05; triage DC-01 and DC-02; Phase 06 (Student 3: security, performance,
-  recovery); CI quality gate.
+- **Next:** triage DC-01 and DC-02; Phase 06 (Student 3: security, performance, recovery; a state-only FR-12
+  browser flow); CI quality gate (Phase 07); record hours (the effort log is still empty).
 
 ## 4. Defect triage policy
 
@@ -100,7 +100,7 @@ Phase 01B probes do not change a status.
 
 Upstream code is not changed in place (`upstream/weblate` stays pinned and verifiable).
 
-**Open decision for Phase 05:** the assignment's "documented fix through a pull request (fails before, passes
+**Open decision for the CI phase (07):** the assignment's "documented fix through a pull request (fails before, passes
 after)" may fix a confirmed Weblate defect. If so, the fix is kept as a reviewed patch file applied to a test copy
 or test image, so the pinned baseline still verifies. Otherwise the fix is to our own code or configuration.
 The team decides once a defect is confirmed.

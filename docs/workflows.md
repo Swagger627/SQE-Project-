@@ -76,3 +76,51 @@ So the Reviewer can also translate.
 | W2 approve | Reviewer | **Review state** radio buttons: Needs editing / Waiting for review / Approved | *Approved* selected | state 30 |
 | W2 send back | Reviewer | Review state → *Needs editing* | *Needs editing* selected | state 10 |
 | Change an approved unit | Translator | Review state fixed at *Approved*; save buttons disabled | "Only reviewers can change approved strings. Please add a suggestion if you think the string should be changed." | unchanged (the API also refuses with 403) |
+
+**Figures (Phase 01B UI check).** Genuine captures from the browser pane (800 px wide, as taken in Phase 01B;
+`evidence/phase01b/ui/README.md`). Full-screen 1920×1080 captures of the same screens, taken by the automated
+Phase 05 tests, are in browser-testing.md (Figures 5.1-5.6) and are not repeated here.
+
+![Translator](../evidence/phase01b/ui/01_translator_component_overview.jpg)
+
+*Figure 1.1. Translator: SQE Interface Strings, Spanish, 5 strings, 0% translated.*
+
+![W1 start](../evidence/phase01b/ui/02_W1_before_untranslated.jpg)
+
+*Figure 1.2. W1 start: "Welcome" untranslated, counter `0/20`.*
+
+![W1](../evidence/phase01b/ui/03_W1_entering_translation.jpg)
+
+*Figure 1.3. W1: "Bienvenido" typed (`10/20`), not yet saved.*
+
+![W1 saved](../evidence/phase01b/ui/04_W1_after_save.jpg)
+
+*Figure 1.4. W1 saved: no failing checks; API read-back state 20.*
+
+![BR-01](../evidence/phase01b/ui/05_BR01_21_chars_before_save.jpg)
+
+*Figure 1.5. BR-01: 21 characters, counter `21/20`; the browser does not block typing.*
+
+![BR-01](../evidence/phase01b/ui/06_BR01_21_chars_saved_needs_rewriting.jpg)
+
+*Figure 1.6. BR-01: saved with the enforced "Maximum length" check; "Needs rewriting"; API state 11.*
+
+![BR-01](../evidence/phase01b/ui/07_BR01_1201_chars_rejected.jpg)
+
+*Figure 1.7. BR-01: 1,201 characters refused with "Translation text too long!"; API: unit unchanged.*
+
+![W2](../evidence/phase01b/ui/08_W2_reviewer_sees_translated_unit.jpg)
+
+*Figure 1.8. W2: the reviewer sees the translated unit and the three-way "Review state" control.*
+
+![W2](../evidence/phase01b/ui/09_W2_approved.jpg)
+
+*Figure 1.9. W2: "Approved" saved; API state 30.*
+
+![W2 alternative](../evidence/phase01b/ui/10_W2_sent_back_needs_editing.jpg)
+
+*Figure 1.10. W2 alternative: sent back as "Needs editing"; API state 10.*
+
+![BR-03](../evidence/phase01b/ui/11_BR03_translator_cannot_change_approved.jpg)
+
+*Figure 1.11. BR-03: on an approved string the translator sees the restriction message and disabled save buttons.*

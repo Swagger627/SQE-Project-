@@ -86,6 +86,15 @@ which were made only to retake the screenshots (§8). Screenshots (from run 5):
 **Flow coverage: 30 / 30 flows automated and passing** (6 main, 12 alternative, 12 exception), each with a
 read-back postcondition. All four business rules and FR-01 to FR-12 appear above.
 
+**FR-12 in the browser (audit note).** In UC-02-E2 and UC-04-E1 the other user's change also changes the text,
+so Weblate's text-conflict check (F08, `forms.py` L890: "The translation of the string has changed meanwhile")
+refuses the stale save before the review-state check runs. These flows therefore prove in the browser that a stale
+save is refused and nothing is overwritten, but not FR-12's own message "The review state of this string has
+changed …" (F11). That message is verified at unit level only (`F11ValidateReviewState`,
+`F08FormClean::test_stale_review_state_*`). A state-only concurrent change in the browser is still open (Phase 06),
+so FR-12 stays PARTIALLY TESTED.
+
+
 ### Representative screenshots (real laptop captures, 1920×1080)
 
 ![UC-01 E1: text over H refused](../evidence/phase05/screenshots/uc01/e1-text-longer-than-h-1201-is-refused-string-unchanged/01-refused-with-error.png)
