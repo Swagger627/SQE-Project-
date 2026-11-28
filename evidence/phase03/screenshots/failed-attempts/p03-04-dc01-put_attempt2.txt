@@ -1,0 +1,123 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work/tests/team/api
+configfile: pytest.ini
+plugins: anyio-4.16.0, xdist-3.8.0, hypothesis-6.170.15, cov-7.1.0
+collected 180 items / 176 deselected / 4 selected
+
+tests/team/api/test_defect_candidates.py EExx                            [100%]
+
+==================================== ERRORS ====================================
+_ ERROR at setup of test_api_dc01_put_refusal_changes_nothing[without-labels] __
+
+admin_api = <sqe_fixture.Api object at 0x7e30cf022e40>
+
+    @pytest.fixture(scope='session')
+    def session_baseline(admin_api):
+        """Full restore and baseline check before and after the whole session (also writes pending changes to the PO file)."""
+>       fx.restore_api(admin_api, [])
+
+tests/team/api/conftest.py:143: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/sqe_fixture.py:305: in restore_api
+    reset_units(a, log)
+scripts/sqe_fixture.py:294: in reset_units
+    a.call('POST', component_path() + 'repository/', body={'operation': 'commit'}, expect=200)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <sqe_fixture.Api object at 0x7e30cf022e40>, method = 'POST'
+path = '/api/components/sqe-translation-test/sqe-interface-strings/repository/'
+body = {'operation': 'commit'}, files = None, expect = 200
+
+    def call(self, method, path, body=None, files=None, expect=None):
+        url = path if path.startswith('http') else BASE + path
+        headers = {'Authorization': f'Token {self.token}', 'Accept': 'application/json'}
+        data = None
+        if files is not None:
+            boundary = uuid.uuid4().hex
+            parts = []
+            for k, v in (body or {}).items():
+                parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
+            for k, (name, content) in files.items():
+                parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"; filename="{name}"\r\n'
+                             'Content-Type: application/octet-stream\r\n\r\n'.encode() + content + b'\r\n')
+            data = b''.join(parts) + f'--{boundary}--\r\n'.encode()
+            headers['Content-Type'] = f'multipart/form-data; boundary={boundary}'
+        elif body is not None:
+            data = json.dumps(body).encode()
+            headers['Content-Type'] = 'application/json'
+        req = urllib.request.Request(url, data=data, method=method, headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                status, raw = r.status, r.read()
+        except urllib.error.HTTPError as e:
+            status, raw = e.code, e.read()
+        try:
+            payload = json.loads(raw) if raw else None
+        except ValueError:
+            payload = raw.decode(errors='replace')[:500]
+        if expect is not None and status != expect:
+>           raise RuntimeError(f'{method} {path} -> {status} (expected {expect}): {str(payload)[:500]}')
+E           RuntimeError: POST /api/components/sqe-translation-test/sqe-interface-strings/repository/ -> 423 (expected 200): {'detail': 'Another repository operation is already in progress.'}
+
+scripts/sqe_fixture.py:117: RuntimeError
+_ ERROR at setup of test_api_dc01_put_refusal_changes_nothing[with-empty-labels] _
+
+admin_api = <sqe_fixture.Api object at 0x7e30cf022e40>
+
+    @pytest.fixture(scope='session')
+    def session_baseline(admin_api):
+        """Full restore and baseline check before and after the whole session (also writes pending changes to the PO file)."""
+>       fx.restore_api(admin_api, [])
+
+tests/team/api/conftest.py:143: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/sqe_fixture.py:305: in restore_api
+    reset_units(a, log)
+scripts/sqe_fixture.py:294: in reset_units
+    a.call('POST', component_path() + 'repository/', body={'operation': 'commit'}, expect=200)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <sqe_fixture.Api object at 0x7e30cf022e40>, method = 'POST'
+path = '/api/components/sqe-translation-test/sqe-interface-strings/repository/'
+body = {'operation': 'commit'}, files = None, expect = 200
+
+    def call(self, method, path, body=None, files=None, expect=None):
+        url = path if path.startswith('http') else BASE + path
+        headers = {'Authorization': f'Token {self.token}', 'Accept': 'application/json'}
+        data = None
+        if files is not None:
+            boundary = uuid.uuid4().hex
+            parts = []
+            for k, v in (body or {}).items():
+                parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
+            for k, (name, content) in files.items():
+                parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"; filename="{name}"\r\n'
+                             'Content-Type: application/octet-stream\r\n\r\n'.encode() + content + b'\r\n')
+            data = b''.join(parts) + f'--{boundary}--\r\n'.encode()
+            headers['Content-Type'] = f'multipart/form-data; boundary={boundary}'
+        elif body is not None:
+            data = json.dumps(body).encode()
+            headers['Content-Type'] = 'application/json'
+        req = urllib.request.Request(url, data=data, method=method, headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                status, raw = r.status, r.read()
+        except urllib.error.HTTPError as e:
+            status, raw = e.code, e.read()
+        try:
+            payload = json.loads(raw) if raw else None
+        except ValueError:
+            payload = raw.decode(errors='replace')[:500]
+        if expect is not None and status != expect:
+>           raise RuntimeError(f'{method} {path} -> {status} (expected {expect}): {str(payload)[:500]}')
+E           RuntimeError: POST /api/components/sqe-translation-test/sqe-interface-strings/repository/ -> 423 (expected 200): {'detail': 'Another repository operation is already in progress.'}
+
+scripts/sqe_fixture.py:117: RuntimeError
+----------------- generated xml file: /work/out/api/junit.xml ------------------
+=========================== short test summary info ============================
+XFAIL at setup of tests/team/api/test_defect_candidates.py::test_api_dc01_put_full_update_of_translation_unit[without-labels] - DC-01: PUT full update cannot succeed on a translation unit (labels required by the serializer, refused by the view)
+XFAIL at setup of tests/team/api/test_defect_candidates.py::test_api_dc01_put_full_update_of_translation_unit[with-empty-labels] - DC-01: PUT full update cannot succeed on a translation unit (labels required by the serializer, refused by the view)
+ERROR tests/team/api/test_defect_candidates.py::test_api_dc01_put_refusal_changes_nothing[without-labels]
+ERROR tests/team/api/test_defect_candidates.py::test_api_dc01_put_refusal_changes_nothing[with-empty-labels]
+================= 176 deselected, 2 xfailed, 2 errors in 3.48s =================

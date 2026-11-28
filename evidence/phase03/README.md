@@ -27,6 +27,21 @@ had been committed or pushed. See `docs/environment.md` §6.
 | `14_constraint_demo_review.txt` | Constraint demo re-run from a fresh regeneration (case file identical to `constraint-demo/cases.demo.json`): the same 5 failed and 2 passed as `07` |
 | `generated_input_inventory.md` | The generator's input inventory (classes and BVA points per input) |
 
+## Screenshots for the report (2026-11-28)
+
+Real full-screen captures (1920×1080, `scripts/evidence-shots.ps1`): each command ran live in its own Windows
+Terminal window and was captured when it finished; the images are not edited, and each has a `.txt` file holding
+the same run's full output. Captions: `docs/test-design.md` §5.1.
+
+| File | Content |
+|---|---|
+| `screenshots/p03-01-api-suite-run.png` / `.txt` | **Run 8** (full suite, live): 178 passed, 2 xfailed (DC-01), 0 failed, 0 errors; fixture at baseline afterwards |
+| `screenshots/p03-02-generator.png` / `.txt` | Generator re-run: 77 cases; regenerated `cases.json` identical to the committed file |
+| `screenshots/p03-03-constraint-demo.png` / `.txt` | Constraint demo re-run: the 7 affected cases, 5 failed and 2 passed as predicted |
+| `screenshots/p03-04-dc01-put.png` / `.txt` | DC-01 tests: 2 passed, 2 xfailed |
+| `screenshots/p03-05-api-coverage.png` / `.txt` | End of `08_api_coverage.md`: requirements with API evidence and run totals |
+| `screenshots/failed-attempts/` | Two earlier capture attempts of shots 01-04, kept unchanged. **Attempt 1:** 178 passed, 2 xfailed, then 1 error in the session teardown: the restore's repository commit exceeded the fixture's 120 s HTTP timeout (it ran beside a SonarQube analysis); shots 03 and 04 then failed at setup with HTTP 423 "Another repository operation is already in progress" while Weblate was still committing. **Attempt 2** (without SonarQube): the same pattern. Cause: Weblate writes one commit per pending change (about 1.3 s each), and a full run leaves a few hundred. Fix: the fixture's commit request now waits up to 1200 s (`scripts/sqe_fixture.py`); no test changed. Attempt 1's generator shot also showed mis-decoded ✓/✗ characters and was retaken with UTF-8 output; that one image was overwritten and is not kept. |
+
 ## How to reproduce
 
 ```powershell

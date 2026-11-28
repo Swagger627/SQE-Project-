@@ -1,0 +1,9 @@
+77 cases (BVA 21, EP 56) over 21 inputs of 4 operations -> D:\SQE project\tests\team\api\generated\cases.json
+git : warning: in the working copy of 'tests/team/api/generated/cases.json', LF will be replaced by CRLF the next time Git touches it
+At C:\Users\fasee\AppData\Local\Temp\p03-02-generator.ps1:4 char:155
++ ... t -First 9; git diff --stat --exit-code tests/team/api/generated; "re ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: in the... Git touches it:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+regenerated cases.json identical to the committed file: True

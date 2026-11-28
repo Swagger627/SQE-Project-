@@ -165,6 +165,48 @@ API-ST-D01…D09. Every disallowed case asserts that text and state are unchange
 The generator needs `x-` extensions for limits that the schema does not express (N, H, allowed manual states).
 Two constraints will be changed for the regeneration demo (for example N = 20 → 30, and allowing state 12).
 
+### 5.1 Execution screenshots (Phase 03 evidence, reproduced for the report on 2026-11-28)
+
+Each command below ran live in its own Windows Terminal window on the test laptop, against the pinned Weblate
+2026.11.2 fixture, and was captured full screen (1920×1080, not edited). The full text output of the same run is
+next to each image (`.txt`). Two earlier capture attempts failed for environment reasons and are kept in
+`evidence/phase03/screenshots/failed-attempts/`: the session-end restore commits every pending change separately
+(about 1.3 s each), and with a few hundred changes after a full run the fixture's 120 s HTTP timeout ran out
+(attempt 1 also ran beside a SonarQube analysis). The next runs then met Weblate's "Another repository operation
+is already in progress" (HTTP 423). All 178 tests had passed in both attempts. The fixture's repository-commit
+request now waits up to 1200 s (`scripts/sqe_fixture.py`); no test or assertion was changed.
+
+![API test suite run](../evidence/phase03/screenshots/p03-01-api-suite-run.png)
+
+*Figure 5.1. `./scripts/weblate.ps1 test-api`: the whole API suite (hand-written, decision-table, transition,
+role and 77 generated cases): **178 passed, 2 xfailed (DC-01, strict), 0 failed, 0 errors**, the same result as
+runs 5-7; fixture back at baseline afterwards.*
+
+![Test-data generator](../evidence/phase03/screenshots/p03-02-generator.png)
+
+*Figure 5.2. `python tests/team/api/generate_cases.py`: the generator rebuilds 77 cases (21 BVA, 56 EP) over 21
+inputs of 4 operations from `openapi/sqe-units-api.json`; Git confirms the regenerated `cases.json` is identical
+to the committed file.*
+
+![Two-constraint regeneration demo](../evidence/phase03/screenshots/p03-03-constraint-demo.png)
+
+*Figure 5.3. Two-constraint demonstration: the spec is changed (C1: N = 20 → 30, so the derived hard limit H = 10 × (N + 100) moves from 1200 to 1300;
+C2: state 12 allowed), the cases are
+regenerated, and the 7 affected cases run against the **unchanged** application: **5 failed and 2 passed, exactly
+as predicted** (the new expectations do not match Weblate, which still uses N = 20, H = 1200 and refuses state 12: "This
+state cannot be set manually").*
+
+![DC-01 PUT on a translation unit](../evidence/phase03/screenshots/p03-04-dc01-put.png)
+
+*Figure 5.4. Defect candidate DC-01: a full `PUT` on a translation unit cannot succeed (the serializer requires
+`labels`, the view refuses them). The two strict-xfail tests document the defect; the two passing tests show the
+refused request changes nothing.*
+
+![API coverage inventory](../evidence/phase03/screenshots/p03-05-api-coverage.png)
+
+*Figure 5.5. End of the API coverage inventory (`evidence/phase03/08_api_coverage.md`, generated from the run-6
+JUnit file): every FR-01..FR-12 has API tests and all passed; 180 tests, 178 passed, 2 expected failures.*
+
 ## 6. Use cases (2 per member; Playwright automates every flow)
 
 | ID | Owner | Use case | Main flow | Alternative flows (≥ 2) | Exception flows (≥ 2) |

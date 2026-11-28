@@ -86,7 +86,7 @@ class Api:
     def __init__(self, token):
         self.token = token
 
-    def call(self, method, path, body=None, files=None, expect=None):
+    def call(self, method, path, body=None, files=None, expect=None, timeout=120):
         url = path if path.startswith('http') else BASE + path
         headers = {'Authorization': f'Token {self.token}', 'Accept': 'application/json'}
         data = None
@@ -105,7 +105,7 @@ class Api:
             headers['Content-Type'] = 'application/json'
         req = urllib.request.Request(url, data=data, method=method, headers=headers)
         try:
-            with urllib.request.urlopen(req, timeout=120) as r:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
                 status, raw = r.status, r.read()
         except urllib.error.HTTPError as e:
             status, raw = e.code, e.read()
@@ -291,7 +291,9 @@ def reset_units(a, log):
     # Weblate keeps edits as pending changes and writes them to the PO file later; commit them now so the
     # file in the component's repository matches the database (supported repository operation).
     if a.get(component_path() + 'repository/', expect=200)[1].get('needs_commit'):
-        a.call('POST', component_path() + 'repository/', body={'operation': 'commit'}, expect=200)
+        # Weblate writes one commit per pending change (about 1.3 s each on the test laptop); after a full API
+        # suite run there are a few hundred, so the commit request needs far longer than the default 120 s
+        a.call('POST', component_path() + 'repository/', body={'operation': 'commit'}, expect=200, timeout=1200)
         log.append('component: pending changes committed to the PO file')
 
 

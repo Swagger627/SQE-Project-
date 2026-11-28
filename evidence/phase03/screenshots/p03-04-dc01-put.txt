@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work/tests/team/api
+configfile: pytest.ini
+plugins: anyio-4.16.0, xdist-3.8.0, hypothesis-6.170.15, cov-7.1.0
+collected 180 items / 176 deselected / 4 selected
+
+tests/team/api/test_defect_candidates.py ..xx                            [100%]
+
+==================================== PASSES ====================================
+----------------- generated xml file: /work/out/api/junit.xml ------------------
+=========================== short test summary info ============================
+PASSED tests/team/api/test_defect_candidates.py::test_api_dc01_put_refusal_changes_nothing[without-labels]
+PASSED tests/team/api/test_defect_candidates.py::test_api_dc01_put_refusal_changes_nothing[with-empty-labels]
+XFAIL tests/team/api/test_defect_candidates.py::test_api_dc01_put_full_update_of_translation_unit[without-labels] - DC-01: PUT full update cannot succeed on a translation unit (labels required by the serializer, refused by the view)
+XFAIL tests/team/api/test_defect_candidates.py::test_api_dc01_put_full_update_of_translation_unit[with-empty-labels] - DC-01: PUT full update cannot succeed on a translation unit (labels required by the serializer, refused by the view)
+================= 2 passed, 176 deselected, 2 xfailed in 2.66s =================

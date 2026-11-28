@@ -1,0 +1,2 @@
+77 cases (BVA 21, EP 56) over 21 inputs of 4 operations -> D:\SQE project\tests\team\api\generated\cases.json
+regenerated cases.json identical to the committed file: True
