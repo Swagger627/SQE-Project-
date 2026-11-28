@@ -64,6 +64,14 @@ Phase 01B probes do not change a status.
     accessibility and usability), each with read-back postconditions; 2 usability tasks and a keyboard test;
     axe-core and Lighthouse before/after one fix of the editor (link-name 6→0, Lighthouse accessibility 88→91);
     OBS-14 to OBS-16 (docs/browser-testing.md).
+  - Phase 06 (security, performance, recovery; owner Student 3): **30/30 role-access decisions** match the matrix
+    (API 20, browser 10; RC-01 MET); 7 security controls reviewed in source and configuration and checked over HTTP
+    (SC-01…07); OWASP ZAP 2.17.0 baseline (0 FAIL) and a passive proxy scan over the signed-in workflows (47/47
+    tests through ZAP, 1,747 requests), no High alert; pip-audit of 219 packages, 1 finding (msgpack, not
+    reachable) with a documented decision; **k6: p95 73.4 / 76.4 ms (1 user) and 138.5 / 112.9 ms (5 users), 0%
+    failures (RC-03 MET)**; recovery tests for a database and a cache outage during a save passed (NFR-04); FR-12
+    verified in the browser with a state-only change from a second window. OBS-17 to OBS-21 recorded
+    (docs/security-testing.md, docs/performance-recovery.md, `evidence/phase06/`).
   - Report evidence (2026-11-28): real full-screen screenshots of Phases 03 and 04, taken from live re-runs (API suite
     178 passed + 2 xfailed; white-box 161 passed + 1 xfailed, 100% / 100%; MC/DC 14 passed; generator and
     constraint demo reproduced; SonarQube re-analysis 2 open issues) and embedded as captioned figures
@@ -72,18 +80,23 @@ Phase 01B probes do not change a status.
     `node_modules`.
 - **Hours:** NOT RECORDED for Phases 01-05. The effort log in `estimation.md` has no logged sessions yet.
 - **Defects:** 2 reproduced defect candidates: **DC-01** (PUT cannot update a translation unit) and **DC-02**
-  (read-only strings lose their earlier state, found by white-box tests). Their GitHub Issues await team triage. Observations OBS-01, OBS-03 to OBS-16 await triage; OBS-02 is closed (not a weakness).
-- **GQM-01:** 0 / 12 FULLY VERIFIED (0%); 12 / 12 PARTIALLY TESTED (unit, API and browser levels passed; non-functional level pending). **GQM-02:** denominator fixed in Phase 04:
+  (read-only strings lose their earlier state, found by white-box tests). Their GitHub Issues await team triage. Observations OBS-01, OBS-03 to OBS-21 await triage; OBS-02 is closed (not a weakness).
+- **GQM-01:** **12 / 12 FULLY VERIFIED (100%)** after Phase 06 (was 0 / 12 until all levels had run). **GQM-02:** denominator fixed in Phase 04:
   the 22 in-scope functions span 985 lines (0.985 KLOC, `scripts/source_inventory.py`). Numerator: 0 confirmed defects
   (DC-01 and DC-02 await triage), so 0 per KLOC today; 2.03 per KLOC if both are confirmed (DC-01 lies in F02's
   source-property check, DC-02 in F09/F22).
   **GQM-03:** undefined (nothing closed).
-- **Risks changed:** first assessment (risk-register.md).
+- **Risks changed:** first assessment (risk-register.md); after Phase 06 proposed residual scores PR-08 12 → 4,
+  PR-10 6 → 3, PR-11 8 → 4, PR-13 8 → 4 (risk-register.md §8).
 - **Blockers:** the topic-change registration is still to be confirmed with the instructor (PJ-04).
 - **Control actions:** start the white-box test image first (PJ-01); Student 2 supports the API-level unit tests;
   record hours per session (PJ-05).
-- **Next:** triage DC-01 and DC-02; Phase 06 (Student 3: security, performance, recovery; a state-only FR-12
-  browser flow); CI quality gate (Phase 07); record hours (the effort log is still empty).
+- **Environment note (Phase 06):** after the WSL shutdown Docker Desktop crashed on start with "The file cannot be
+  accessed by the system" on stale AF_UNIX socket files; moving `%LOCALAPPDATA%\Docker\run` and
+  `%LOCALAPPDATA%\docker-secrets-engine` aside (renamed, not deleted) fixed it.
+- **Next:** CI quality gate, one blocked PR and one documented fix PR (Phase 07); triage DC-01, DC-02 and
+  OBS-01…21, RCA and Pareto, completion report with the release/hold decision, final PDF (Phase 08); record hours
+  (the effort log is still empty).
 
 ## 4. Defect triage policy
 

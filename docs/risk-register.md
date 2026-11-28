@@ -120,3 +120,17 @@ the risk is closed only by an exit criterion ([release-criteria.md](release-crit
 | PR-08 | UC-02 E2, UC-04 E1: stale saves refused in the browser with "The translation of the string has changed meanwhile" (text-conflict check); the review-state message of FR-12 is verified at unit level only, a state-only browser flow is open | - |
 | PR-12 | Accessibility audited (axe-core, Lighthouse) on 6 screens; editor fixed (link-name 6→0, 88→91); remaining findings listed (browser-testing.md §6.4) | Remaining findings are recommendations; no fix required by the plan |
 | PJ-02 | Browser runs on the laptop desktop need the laptop to be left alone (keystrokes once reached a test; that screenshot was discarded) | Announce desktop runs |
+
+## 8. Status after Phase 06 (security, performance, recovery; all planned test levels have now run)
+
+Residual scores are proposed here for the risks Phase 06 addressed (likelihood × impact, same scales as §1); the
+final risk update of all risks is part of the completion report (Phase 08).
+
+| ID | Phase 06 evidence (`evidence/phase06/`) | Residual (proposed) | Still open |
+|---|---|---|---|
+| PR-08 | PW-FR12-01: state-only change by the reviewer in a second browser window; the translator's stale save refused with FR-12's own message, reviewer's state kept, no change entry; PW-FR12-02 reload and save works | 1 × 4 = **4** (was 12) | - |
+| PR-10 | k6: p95 73.4 / 76.4 ms (1 user), 138.5 / 112.9 ms (5 users), 0% failures; RC-03 met with a margin of ≥ 6.5× | 1 × 3 = **3** (was 6) | Not measured beyond 5 users or on server hardware |
+| PR-11 | NF-REC-01/02: database and cache stopped during a save; old value kept, retry succeeds, exactly one change, PO file agrees | 1 × 4 = **4** (was 8) | OBS-21: a cache outage makes a save hang instead of failing fast |
+| PR-13 | 30/30 access decisions; SC-01…07 passed; ZAP baseline and passive proxy scan, no High alert; pip-audit 1 finding (msgpack, not reachable) with a documented decision | 1 × 4 = **4** (was 8) | OBS-17…20 (hardening items; HTTPS settings only reviewable on this HTTP-only stack) |
+| PR-01, PR-02 | PW-SEC-01 (forced approval stored as 20), PW-SEC-02 (forced change of an approved string refused), PW-SEC-03 | unchanged until Phase 08 | - |
+| PJ-02 | k6, ZAP (3.75 GB image) and the desktop browser runs were run one at a time on an otherwise idle stack; the stopped-WSL restart left stale Docker sockets that had to be moved aside before Docker Desktop started (environment note in progress-log.md) | - | - |

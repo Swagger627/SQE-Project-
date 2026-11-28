@@ -34,6 +34,8 @@ SE3002 Software Quality Engineering, Final Project, Fall 2026. Group of three st
 | [docs/white-box-testing.md](docs/white-box-testing.md) | Phase 04: coverage, CFG, MCC/MC/DC, SonarQube, mutation |
 | [docs/use-cases.md](docs/use-cases.md) | UC-01 to UC-06 specifications (2 per student) |
 | [docs/browser-testing.md](docs/browser-testing.md) | Phase 05: Playwright flows, usability, accessibility before/after |
+| [docs/security-testing.md](docs/security-testing.md) | Phase 06: role-access matrix, security controls, OWASP ZAP passive scans, dependency audit |
+| [docs/performance-recovery.md](docs/performance-recovery.md) | Phase 06: k6 save latency against RC-03, recovery after a database or cache outage |
 | [docs/report-readiness.md](docs/report-readiness.md) | Rubric item → result → document/figure → evidence → status |
 | [docs/ai-use-log.md](docs/ai-use-log.md) | Required AI-use record |
 
@@ -77,7 +79,7 @@ committed. More detail: [docs/environment.md](docs/environment.md).
 | `tests/team/sonar/` | SonarQube run script and result export |
 | `tests/team/browser/` | Playwright use-case flows (UC-01 to UC-06), usability tasks, axe-core audits, Lighthouse runner |
 | `deploy/weblate/a11y-fix/` | The documented accessibility fix (template override, diffs) used for the before/after measurement |
-| `scripts/` | `weblate.ps1` (wrapper), `whitebox.ps1` (white-box tests, mutation, SonarQube), `browser.ps1` (Playwright, Lighthouse), `capture-screen.ps1` (full-screen evidence screenshots), `switch-student.ps1` (selects the student's GitHub account and Git author), `sqe_fixture.py` (seed/verify/reset), `verify_upstream.py`, `source_inventory.py` (function inventory), `check_docs.py` (document consistency checks) |
+| `scripts/` | `weblate.ps1` (wrapper), `whitebox.ps1` (white-box tests, mutation, SonarQube), `browser.ps1` (Playwright, Lighthouse), `security.ps1` (control checks, ZAP, pip-audit), `performance.ps1` (k6, recovery), `evidence-shots.ps1` (report screenshots), `capture-screen.ps1` (full-screen evidence screenshots), `switch-student.ps1` (selects the student's GitHub account and Git author), `sqe_fixture.py` (seed/verify/reset), `verify_upstream.py`, `source_inventory.py` (function inventory), `check_docs.py` (document consistency checks) |
 | `docs/` | Project documentation |
 | `evidence/` | Saved outputs of each phase |
 | `local/` | Git-ignored: secrets, accounts, scratch |

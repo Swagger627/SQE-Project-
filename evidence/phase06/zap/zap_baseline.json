@@ -1,0 +1,1109 @@
+{
+	"@programName": "ZAP",
+	"@version": "2.17.0",
+	"@generated": "Sat, 28 Nov 2026 17:03:28",
+	"created": "2026-11-28T17:03:28.276235523Z",
+	"insights":[
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://weblate:8080",
+			"key": "insight.code.2xx",
+			"description": "Percentage of responses with status code 2xx",
+			"statistic": "57"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://weblate:8080",
+			"key": "insight.code.4xx",
+			"description": "Percentage of responses with status code 4xx",
+			"statistic": "42"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://weblate:8080",
+			"key": "insight.endpoint.ctype.application/javascript",
+			"description": "Percentage of endpoints with content type application/javascript",
+			"statistic": "11"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://weblate:8080",
+			"key": "insight.endpoint.ctype.application/json",
+			"description": "Percentage of endpoints with content type application/json",
+			"statistic": "1"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://weblate:8080",
+			"key": "insight.endpoint.ctype.application/rss+xml",
+			"description": "Percentage of endpoints with content type application/rss+xml",
+			"statistic": "4"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://weblate:8080",
+			"key": "insight.endpoint.ctype.application/xml",
+			"description": "Percentage of endpoints with content type application/xml",
+			"statistic": "5"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://weblate:8080",
+			"key": "insight.endpoint.ctype.image/png",
+			"description": "Percentage of endpoints with content type image/png",
+			"statistic": "2"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://weblate:8080",
+			"key": "insight.endpoint.ctype.image/svg+xml",
+			"description": "Percentage of endpoints with content type image/svg+xml",
+			"statistic": "2"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://weblate:8080",
+			"key": "insight.endpoint.ctype.text/css",
+			"description": "Percentage of endpoints with content type text/css",
+			"statistic": "5"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://weblate:8080",
+			"key": "insight.endpoint.ctype.text/html",
+			"description": "Percentage of endpoints with content type text/html",
+			"statistic": "65"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://weblate:8080",
+			"key": "insight.endpoint.ctype.text/javascript",
+			"description": "Percentage of endpoints with content type text/javascript",
+			"statistic": "1"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://weblate:8080",
+			"key": "insight.endpoint.ctype.text/plain",
+			"description": "Percentage of endpoints with content type text/plain",
+			"statistic": "1"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://weblate:8080",
+			"key": "insight.endpoint.method.GET",
+			"description": "Percentage of endpoints with method GET",
+			"statistic": "68"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://weblate:8080",
+			"key": "insight.endpoint.method.POST",
+			"description": "Percentage of endpoints with method POST",
+			"statistic": "31"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://weblate:8080",
+			"key": "insight.endpoint.total",
+			"description": "Count of total endpoints",
+			"statistic": "140"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://weblate:8080",
+			"key": "insight.response.slow",
+			"description": "Percentage of slow responses",
+			"statistic": "74"
+		}
+	],
+	"site":[ 
+		{
+			"@name": "http://weblate:8080",
+			"@host": "weblate",
+			"@port": "8080",
+			"@ssl": "false",
+			"alerts": [ 
+				{
+					"pluginid": "10055",
+					"alertRef": "10055-6",
+					"alert": "CSP: style-src unsafe-inline",
+					"name": "CSP: style-src unsafe-inline",
+					"riskcode": "2",
+					"confidence": "3",
+					"riskdesc": "Medium (High)",
+					"desc": "<p>Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks. Including (but not limited to) Cross Site Scripting (XSS), and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page \u2014 covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.</p>",
+					"instances":[ 
+						{
+							"id": "12",
+							"uri": "http://weblate:8080/",
+							"nodeName": "http:\/\/weblate:8080\/",
+							"method": "GET",
+							"param": "content-security-policy",
+							"attack": "",
+							"evidence": "default-src 'none'; style-src 'unsafe-inline' 'self'; img-src data: 'self'; script-src 'wasm-unsafe-eval' 'self'; connect-src 'self'; object-src 'none'; font-src 'self'; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; manifest-src 'self'; worker-src blob: 'self'",
+							"otherinfo": "style-src includes unsafe-inline."
+						},
+						{
+							"id": "11",
+							"uri": "http://weblate:8080/engage/",
+							"nodeName": "http:\/\/weblate:8080\/engage\/",
+							"method": "GET",
+							"param": "content-security-policy",
+							"attack": "",
+							"evidence": "default-src 'none'; style-src 'unsafe-inline' 'self'; img-src data: 'self'; script-src 'wasm-unsafe-eval' 'self'; connect-src 'self'; object-src 'none'; font-src 'self'; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; manifest-src 'self'; worker-src blob: 'self'",
+							"otherinfo": "style-src includes unsafe-inline."
+						},
+						{
+							"id": "15",
+							"uri": "http://weblate:8080/languages/",
+							"nodeName": "http:\/\/weblate:8080\/languages\/",
+							"method": "GET",
+							"param": "content-security-policy",
+							"attack": "",
+							"evidence": "default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; object-src 'none'; font-src 'self'; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; manifest-src 'self'; worker-src blob: 'self'",
+							"otherinfo": "style-src includes unsafe-inline."
+						},
+						{
+							"id": "35",
+							"uri": "http://weblate:8080/sitemap-*.xml$",
+							"nodeName": "http:\/\/weblate:8080\/sitemap-*.xml$",
+							"method": "GET",
+							"param": "content-security-policy",
+							"attack": "",
+							"evidence": "default-src 'none'; style-src 'unsafe-inline' 'self'; img-src data: 'self'; script-src 'wasm-unsafe-eval' 'self'; connect-src 'self'; object-src 'none'; font-src 'self'; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; manifest-src 'self'; worker-src blob: 'self'",
+							"otherinfo": "style-src includes unsafe-inline."
+						},
+						{
+							"id": "13",
+							"uri": "http://weblate:8080/sitemap.xml$",
+							"nodeName": "http:\/\/weblate:8080\/sitemap.xml$",
+							"method": "GET",
+							"param": "content-security-policy",
+							"attack": "",
+							"evidence": "default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; object-src 'none'; font-src 'self'; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; manifest-src 'self'; worker-src blob: 'self'",
+							"otherinfo": "style-src includes unsafe-inline."
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is properly configured to set the Content-Security-Policy header.</p>",
+					"otherinfo": "<p>style-src includes unsafe-inline.</p>",
+					"reference": "<p>https://www.w3.org/TR/CSP/</p><p>https://caniuse.com/#search=content+security+policy</p><p>https://content-security-policy.com/</p><p>https://github.com/HtmlUnit/htmlunit-csp</p><p>https://web.dev/articles/csp#resource-options</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "1"
+				},
+				{
+					"pluginid": "90004",
+					"alertRef": "90004-2",
+					"alert": "Cross-Origin-Embedder-Policy Header Missing or Invalid",
+					"name": "Cross-Origin-Embedder-Policy Header Missing or Invalid",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>Cross-Origin-Embedder-Policy header is a response header that prevents a document from loading any cross-origin resources that don't explicitly grant the document permission (using CORP or CORS).</p>",
+					"instances":[ 
+						{
+							"id": "32",
+							"uri": "http://weblate:8080/sitemap-pages.xml",
+							"nodeName": "http:\/\/weblate:8080\/sitemap-pages.xml",
+							"method": "GET",
+							"param": "Cross-Origin-Embedder-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "38",
+							"uri": "http://weblate:8080/sitemap.xml",
+							"nodeName": "http:\/\/weblate:8080\/sitemap.xml",
+							"method": "GET",
+							"param": "Cross-Origin-Embedder-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "2",
+					"systemic": false,
+					"solution": "<p>Ensure that the application/web server sets the Cross-Origin-Embedder-Policy header appropriately, and that it sets the Cross-Origin-Embedder-Policy header to 'require-corp' for documents.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Embedder-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-embedder-policy).</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy</p>",
+					"cweid": "693",
+					"wascid": "14",
+					"sourceid": "59"
+				},
+				{
+					"pluginid": "90004",
+					"alertRef": "90004-1",
+					"alert": "Cross-Origin-Resource-Policy Header Missing or Invalid",
+					"name": "Cross-Origin-Resource-Policy Header Missing or Invalid",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>Cross-Origin-Resource-Policy header is an opt-in header designed to counter side-channels attacks like Spectre. Resource should be specifically set as shareable amongst different origins.</p>",
+					"instances":[ 
+						{
+							"id": "31",
+							"uri": "http://weblate:8080/sitemap-pages.xml",
+							"nodeName": "http:\/\/weblate:8080\/sitemap-pages.xml",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "36",
+							"uri": "http://weblate:8080/sitemap.xml",
+							"nodeName": "http:\/\/weblate:8080\/sitemap.xml",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "29",
+							"uri": "http://weblate:8080/static/styles/date-range-picker.76907e30b6c5.css",
+							"nodeName": "http:\/\/weblate:8080\/static\/styles\/date-range-picker.76907e30b6c5.css",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "42",
+							"uri": "http://weblate:8080/static/styles/variables.d103f05a1c75.css",
+							"nodeName": "http:\/\/weblate:8080\/static\/styles\/variables.d103f05a1c75.css",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "28",
+							"uri": "http://weblate:8080/static/styles/vendor/tom-select.b74dd1ad472a.css",
+							"nodeName": "http:\/\/weblate:8080\/static\/styles\/vendor\/tom-select.b74dd1ad472a.css",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that the application/web server sets the Cross-Origin-Resource-Policy header appropriately, and that it sets the Cross-Origin-Resource-Policy header to 'same-origin' for all web pages.</p><p>'same-site' is considered as less secured and should be avoided.</p><p>If resources must be shared, set the header to 'cross-origin'.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Resource-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-resource-policy).</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy</p>",
+					"cweid": "693",
+					"wascid": "14",
+					"sourceid": "59"
+				},
+				{
+					"pluginid": "10063",
+					"alertRef": "10063-1",
+					"alert": "Permissions Policy Header Not Set",
+					"name": "Permissions Policy Header Not Set",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>Permissions Policy Header is an added layer of security that helps to restrict from unauthorized access or usage of browser/client features by web resources. This policy ensures the user privacy by limiting or specifying the features of the browsers can be used by the web resources. Permissions Policy provides a set of standard HTTP headers that allow website owners to limit which features of browsers can be used by the page such as camera, microphone, location, full screen etc.</p>",
+					"instances":[ 
+						{
+							"id": "87",
+							"uri": "http://weblate:8080/static/js/keyboard-shortcuts.5331039a37f7.js",
+							"nodeName": "http:\/\/weblate:8080\/static\/js\/keyboard-shortcuts.5331039a37f7.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "85",
+							"uri": "http://weblate:8080/static/js/vendor/bootstrap5.df72128ae672.js",
+							"nodeName": "http:\/\/weblate:8080\/static\/js\/vendor\/bootstrap5.df72128ae672.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "80",
+							"uri": "http://weblate:8080/static/js/vendor/main.e08aad9a51c6.js",
+							"nodeName": "http:\/\/weblate:8080\/static\/js\/vendor\/main.e08aad9a51c6.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "82",
+							"uri": "http://weblate:8080/static/js/vendor/tom-select.fd57064c0dec.js",
+							"nodeName": "http:\/\/weblate:8080\/static\/js\/vendor\/tom-select.fd57064c0dec.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "81",
+							"uri": "http://weblate:8080/static/prism-weblatesearch.e6a6bb38a1b9.js",
+							"nodeName": "http:\/\/weblate:8080\/static\/prism-weblatesearch.e6a6bb38a1b9.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is configured to set the Permissions-Policy header.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy</p><p>https://developer.chrome.com/blog/feature-policy/</p><p>https://scotthelme.co.uk/a-new-security-header-feature-policy/</p><p>https://w3c.github.io/webappsec-feature-policy/</p><p>https://www.smashingmagazine.com/2018/12/feature-policy/</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "124"
+				},
+				{
+					"pluginid": "10096",
+					"alertRef": "10096",
+					"alert": "Timestamp Disclosure - Unix",
+					"name": "Timestamp Disclosure - Unix",
+					"riskcode": "1",
+					"confidence": "1",
+					"riskdesc": "Low (Low)",
+					"desc": "<p>A timestamp was disclosed by the application/web server. - Unix</p>",
+					"instances":[ 
+						{
+							"id": "110",
+							"uri": "http://weblate:8080/accounts/reset/",
+							"nodeName": "http:\/\/weblate:8080\/accounts\/reset\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "1795888997",
+							"otherinfo": "1795888997, which evaluates to: 2026-11-28 18:03:17."
+						},
+						{
+							"id": "107",
+							"uri": "http://weblate:8080/contact/?topic=server",
+							"nodeName": "http:\/\/weblate:8080\/contact\/ (topic)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "1795888996",
+							"otherinfo": "1795888996, which evaluates to: 2026-11-28 18:03:16."
+						}
+					],
+					"count": "2",
+					"systemic": false,
+					"solution": "<p>Manually confirm that the timestamp data is not sensitive, and that the data cannot be aggregated to disclose exploitable patterns.</p>",
+					"otherinfo": "<p>1795888997, which evaluates to: 2026-11-28 18:03:17.</p>",
+					"reference": "<p>https://cwe.mitre.org/data/definitions/200.html</p>",
+					"cweid": "497",
+					"wascid": "13",
+					"sourceid": "176"
+				},
+				{
+					"pluginid": "10021",
+					"alertRef": "10021",
+					"alert": "X-Content-Type-Options Header Missing",
+					"name": "X-Content-Type-Options Header Missing",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>The Anti-MIME-Sniffing header X-Content-Type-Options was not set to 'nosniff'. This allows older versions of Internet Explorer and Chrome to perform MIME-sniffing on the response body, potentially causing the response body to be interpreted and displayed as a content type other than the declared content type. Current (early 2014) and legacy versions of Firefox will use the declared content type (if one is set), rather than performing MIME-sniffing.</p>",
+					"instances":[ 
+						{
+							"id": "1",
+							"uri": "http://weblate:8080/static/styles/date-range-picker.76907e30b6c5.css",
+							"nodeName": "http:\/\/weblate:8080\/static\/styles\/date-range-picker.76907e30b6c5.css",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "6",
+							"uri": "http://weblate:8080/static/styles/variables.d103f05a1c75.css",
+							"nodeName": "http:\/\/weblate:8080\/static\/styles\/variables.d103f05a1c75.css",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "3",
+							"uri": "http://weblate:8080/static/styles/vendor/tom-select.b74dd1ad472a.css",
+							"nodeName": "http:\/\/weblate:8080\/static\/styles\/vendor\/tom-select.b74dd1ad472a.css",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						}
+					],
+					"count": "3",
+					"systemic": true,
+					"solution": "<p>Ensure that the application/web server sets the Content-Type header appropriately, and that it sets the X-Content-Type-Options header to 'nosniff' for all web pages.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that does not perform MIME-sniffing at all, or that can be directed by the web application/web server to not perform MIME-sniffing.</p>",
+					"otherinfo": "<p>This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.</p><p>At \"High\" threshold this scan rule will not alert on client or server error responses.</p>",
+					"reference": "<p>https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/compatibility/gg622941(v=vs.85)</p><p>https://owasp.org/www-community/Security_Headers</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "47"
+				},
+				{
+					"pluginid": "10111",
+					"alertRef": "10111",
+					"alert": "Authentication Request Identified",
+					"name": "Authentication Request Identified",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>The given request has been identified as an authentication request. The 'Other Info' field contains a set of key=value lines which identify any relevant fields. If the request is in a context which has an Authentication Method set to \"Auto-Detect\" then this rule will change the authentication to match the request identified.</p>",
+					"instances":[ 
+						{
+							"id": "116",
+							"uri": "http://weblate:8080/accounts/login/",
+							"nodeName": "http:\/\/weblate:8080\/accounts\/login\/ ()(csrfmiddlewaretoken,next,password,username)",
+							"method": "POST",
+							"param": "username",
+							"attack": "",
+							"evidence": "password",
+							"otherinfo": "userParam=username\nuserValue=ZAP\npasswordParam=password\nreferer=http://weblate:8080/accounts/login/?next=/engage/\ncsrfToken=csrfmiddlewaretoken"
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>",
+					"otherinfo": "<p>userParam=username</p><p>userValue=ZAP</p><p>passwordParam=password</p><p>referer=http://weblate:8080/accounts/login/?next=/engage/</p><p>csrfToken=csrfmiddlewaretoken</p>",
+					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/auth-req-id/</p>",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "322"
+				},
+				{
+					"pluginid": "10024",
+					"alertRef": "10024",
+					"alert": "Information Disclosure - Sensitive Information in URL",
+					"name": "Information Disclosure - Sensitive Information in URL",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The request appeared to contain sensitive information leaked in the URL. This can violate PCI and most organizational compliance policies. You can configure the list of strings for this check to add or remove values specific to your environment.</p>",
+					"instances":[ 
+						{
+							"id": "128",
+							"uri": "http://weblate:8080/changes/?action=60&end_date=2025-11-30&exclude_user=ZAP&period=ZAP&start_date=2025-11-01&user=ZAP",
+							"nodeName": "http:\/\/weblate:8080\/changes\/ (action,end_date,exclude_user,period,start_date,user)",
+							"method": "GET",
+							"param": "exclude_user",
+							"attack": "",
+							"evidence": "exclude_user",
+							"otherinfo": "The URL contains potentially sensitive information. The following string was found via the pattern: user\nexclude_user"
+						},
+						{
+							"id": "129",
+							"uri": "http://weblate:8080/changes/?action=60&end_date=2025-11-30&exclude_user=ZAP&period=ZAP&start_date=2025-11-01&user=ZAP",
+							"nodeName": "http:\/\/weblate:8080\/changes\/ (action,end_date,exclude_user,period,start_date,user)",
+							"method": "GET",
+							"param": "user",
+							"attack": "",
+							"evidence": "user",
+							"otherinfo": "The URL contains potentially sensitive information. The following string was found via the pattern: user\nuser"
+						}
+					],
+					"count": "2",
+					"systemic": false,
+					"solution": "<p>Do not pass sensitive information in URIs.</p>",
+					"otherinfo": "<p>The URL contains potentially sensitive information. The following string was found via the pattern: user</p><p>exclude_user</p>",
+					"reference": "",
+					"cweid": "598",
+					"wascid": "13",
+					"sourceid": "569"
+				},
+				{
+					"pluginid": "10027",
+					"alertRef": "10027",
+					"alert": "Information Disclosure - Suspicious Comments",
+					"name": "Information Disclosure - Suspicious Comments",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The response appears to contain suspicious comments which may help an attacker.</p>",
+					"instances":[ 
+						{
+							"id": "18",
+							"uri": "http://weblate:8080/",
+							"nodeName": "http:\/\/weblate:8080\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "the bootstrap modal where the image will appe",
+							"otherinfo": "The following pattern was used: \\bWHERE\\b and was detected in likely comment: \"<!-- Creates the bootstrap modal where the image will appear -->\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "60",
+							"uri": "http://weblate:8080/$",
+							"nodeName": "http:\/\/weblate:8080\/$",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "the bootstrap modal where the image will appe",
+							"otherinfo": "The following pattern was used: \\bWHERE\\b and was detected in likely comment: \"<!-- Creates the bootstrap modal where the image will appear -->\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "74",
+							"uri": "http://weblate:8080/contact/",
+							"nodeName": "http:\/\/weblate:8080\/contact\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "the bootstrap modal where the image will appe",
+							"otherinfo": "The following pattern was used: \\bWHERE\\b and was detected in likely comment: \"<!-- Creates the bootstrap modal where the image will appear -->\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "21",
+							"uri": "http://weblate:8080/engage/",
+							"nodeName": "http:\/\/weblate:8080\/engage\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "the bootstrap modal where the image will appe",
+							"otherinfo": "The following pattern was used: \\bWHERE\\b and was detected in likely comment: \"<!-- Creates the bootstrap modal where the image will appear -->\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "76",
+							"uri": "http://weblate:8080/exports/",
+							"nodeName": "http:\/\/weblate:8080\/exports\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "the bootstrap modal where the image will appe",
+							"otherinfo": "The following pattern was used: \\bWHERE\\b and was detected in likely comment: \"<!-- Creates the bootstrap modal where the image will appear -->\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "23",
+							"uri": "http://weblate:8080/languages/",
+							"nodeName": "http:\/\/weblate:8080\/languages\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "the bootstrap modal where the image will appe",
+							"otherinfo": "The following pattern was used: \\bWHERE\\b and was detected in likely comment: \"<!-- Creates the bootstrap modal where the image will appear -->\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "65",
+							"uri": "http://weblate:8080/projects/",
+							"nodeName": "http:\/\/weblate:8080\/projects\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "the bootstrap modal where the image will appe",
+							"otherinfo": "The following pattern was used: \\bWHERE\\b and was detected in likely comment: \"<!-- Creates the bootstrap modal where the image will appear -->\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "46",
+							"uri": "http://weblate:8080/sitemap-*.xml$",
+							"nodeName": "http:\/\/weblate:8080\/sitemap-*.xml$",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "the bootstrap modal where the image will appe",
+							"otherinfo": "The following pattern was used: \\bWHERE\\b and was detected in likely comment: \"<!-- Creates the bootstrap modal where the image will appear -->\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "16",
+							"uri": "http://weblate:8080/sitemap.xml$",
+							"nodeName": "http:\/\/weblate:8080\/sitemap.xml$",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "the bootstrap modal where the image will appe",
+							"otherinfo": "The following pattern was used: \\bWHERE\\b and was detected in likely comment: \"<!-- Creates the bootstrap modal where the image will appear -->\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "106",
+							"uri": "http://weblate:8080/static/editor/tools/search.85bd7b7b2eca.js",
+							"nodeName": "http:\/\/weblate:8080\/static\/editor\/tools\/search.85bd7b7b2eca.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": " there is no search query",
+							"otherinfo": "The following pattern was used: \\bQUERY\\b and was detected 4 times, the first in likely comment: \"// or if there is no search query\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "108",
+							"uri": "http://weblate:8080/static/editor/tools/search.85bd7b7b2eca.js",
+							"nodeName": "http:\/\/weblate:8080\/static\/editor\/tools\/search.85bd7b7b2eca.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "/ request since the user is still typing",
+							"otherinfo": "The following pattern was used: \\bUSER\\b and was detected 3 times, the first in likely comment: \"// request since the user is still typing\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "105",
+							"uri": "http://weblate:8080/static/editor/tools/search.85bd7b7b2eca.js",
+							"nodeName": "http:\/\/weblate:8080\/static\/editor\/tools\/search.85bd7b7b2eca.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "ntifier: GPL-3.0-or-later",
+							"otherinfo": "The following pattern was used: \\bLATER\\b and was detected in likely comment: \"// SPDX-License-Identifier: GPL-3.0-or-later\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "115",
+							"uri": "http://weblate:8080/static/js/date-range-picker.c052a534f3dc.js",
+							"nodeName": "http:\/\/weblate:8080\/static\/js\/date-range-picker.c052a534f3dc.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": " Read initial dates from data attributes (se",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"/* Read initial dates from data attributes (set by ChangesView) */\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "114",
+							"uri": "http://weblate:8080/static/js/date-range-picker.c052a534f3dc.js",
+							"nodeName": "http:\/\/weblate:8080\/static\/js\/date-range-picker.c052a534f3dc.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "/** Select a preset range. */",
+							"otherinfo": "The following pattern was used: \\bSELECT\\b and was detected in likely comment: \"/** Select a preset range. */\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "113",
+							"uri": "http://weblate:8080/static/js/date-range-picker.c052a534f3dc.js",
+							"nodeName": "http:\/\/weblate:8080\/static\/js\/date-range-picker.c052a534f3dc.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "ntifier: GPL-3.0-or-later",
+							"otherinfo": "The following pattern was used: \\bLATER\\b and was detected in likely comment: \"// SPDX-License-Identifier: GPL-3.0-or-later\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "84",
+							"uri": "http://weblate:8080/static/js/keyboard-shortcuts.5331039a37f7.js",
+							"nodeName": "http:\/\/weblate:8080\/static\/js\/keyboard-shortcuts.5331039a37f7.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "ntifier: GPL-3.0-or-later",
+							"otherinfo": "The following pattern was used: \\bLATER\\b and was detected in likely comment: \"// SPDX-License-Identifier: GPL-3.0-or-later\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "131",
+							"uri": "http://weblate:8080/static/loader-bootstrap.ecca15eb2818.js",
+							"nodeName": "http:\/\/weblate:8080\/static\/loader-bootstrap.ecca15eb2818.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "/* Username @-mention autocompl",
+							"otherinfo": "The following pattern was used: \\bUSERNAME\\b and was detected in likely comment: \"/* Username @-mention autocompletion in markdown textareas */\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "134",
+							"uri": "http://weblate:8080/static/loader-bootstrap.ecca15eb2818.js",
+							"nodeName": "http:\/\/weblate:8080\/static\/loader-bootstrap.ecca15eb2818.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "e some weird things from location hash",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 7 times, the first in likely comment: \"// Remove some weird things from location hash\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "130",
+							"uri": "http://weblate:8080/static/loader-bootstrap.ecca15eb2818.js",
+							"nodeName": "http:\/\/weblate:8080\/static\/loader-bootstrap.ecca15eb2818.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "ntifier: GPL-3.0-or-later",
+							"otherinfo": "The following pattern was used: \\bLATER\\b and was detected in likely comment: \"// SPDX-License-Identifier: GPL-3.0-or-later\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "133",
+							"uri": "http://weblate:8080/static/loader-bootstrap.ecca15eb2818.js",
+							"nodeName": "http:\/\/weblate:8080\/static\/loader-bootstrap.ecca15eb2818.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "to the URL when the user clicks on a tab */",
+							"otherinfo": "The following pattern was used: \\bUSER\\b and was detected 2 times, the first in likely comment: \"/* Add a hash to the URL when the user clicks on a tab */\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "132",
+							"uri": "http://weblate:8080/static/loader-bootstrap.ecca15eb2818.js",
+							"nodeName": "http:\/\/weblate:8080\/static\/loader-bootstrap.ecca15eb2818.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "to translate source select */",
+							"otherinfo": "The following pattern was used: \\bSELECT\\b and was detected 4 times, the first in likely comment: \"/* Auto translate source select */\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "78",
+							"uri": "http://weblate:8080/widget/",
+							"nodeName": "http:\/\/weblate:8080\/widget\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "the bootstrap modal where the image will appe",
+							"otherinfo": "The following pattern was used: \\bWHERE\\b and was detected in likely comment: \"<!-- Creates the bootstrap modal where the image will appear -->\", see evidence field for the suspicious comment/snippet."
+						}
+					],
+					"count": "22",
+					"systemic": false,
+					"solution": "<p>Remove all comments that return information that may help an attacker and fix any underlying problems they refer to.</p>",
+					"otherinfo": "<p>The following pattern was used: \\bWHERE\\b and was detected in likely comment: \"<!-- Creates the bootstrap modal where the image will appear -->\", see evidence field for the suspicious comment/snippet.</p>",
+					"reference": "",
+					"cweid": "615",
+					"wascid": "13",
+					"sourceid": "50"
+				},
+				{
+					"pluginid": "10109",
+					"alertRef": "10109",
+					"alert": "Modern Web Application",
+					"name": "Modern Web Application",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The application appears to be a modern web application. If you need to explore it automatically then the Client Spider may well be more effective than the standard one.</p>",
+					"instances":[ 
+						{
+							"id": "19",
+							"uri": "http://weblate:8080/",
+							"nodeName": "http:\/\/weblate:8080\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<a class=\"nav-link dropdown-toggle\"\n                   href=\"#\"\n                   role=\"button\"\n                   data-bs-toggle=\"dropdown\"\n                   id=\"projects-menu\">Projects</a>",
+							"otherinfo": "Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application."
+						},
+						{
+							"id": "25",
+							"uri": "http://weblate:8080/engage/",
+							"nodeName": "http:\/\/weblate:8080\/engage\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<a class=\"nav-link dropdown-toggle\"\n                   href=\"#\"\n                   role=\"button\"\n                   data-bs-toggle=\"dropdown\"\n                   id=\"projects-menu\">Projects</a>",
+							"otherinfo": "Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application."
+						},
+						{
+							"id": "24",
+							"uri": "http://weblate:8080/languages/",
+							"nodeName": "http:\/\/weblate:8080\/languages\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<a class=\"nav-link dropdown-toggle\"\n                   href=\"#\"\n                   role=\"button\"\n                   data-bs-toggle=\"dropdown\"\n                   id=\"projects-menu\">Projects</a>",
+							"otherinfo": "Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application."
+						},
+						{
+							"id": "47",
+							"uri": "http://weblate:8080/sitemap-*.xml$",
+							"nodeName": "http:\/\/weblate:8080\/sitemap-*.xml$",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<a class=\"nav-link dropdown-toggle\"\n                   href=\"#\"\n                   role=\"button\"\n                   data-bs-toggle=\"dropdown\"\n                   id=\"projects-menu\">Projects</a>",
+							"otherinfo": "Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application."
+						},
+						{
+							"id": "17",
+							"uri": "http://weblate:8080/sitemap.xml$",
+							"nodeName": "http:\/\/weblate:8080\/sitemap.xml$",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<a class=\"nav-link dropdown-toggle\"\n                   href=\"#\"\n                   role=\"button\"\n                   data-bs-toggle=\"dropdown\"\n                   id=\"projects-menu\">Projects</a>",
+							"otherinfo": "Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application."
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>This is an informational alert and so no changes are required.</p>",
+					"otherinfo": "<p>Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application.</p>",
+					"reference": "",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "50"
+				},
+				{
+					"pluginid": "10112",
+					"alertRef": "10112",
+					"alert": "Session Management Response Identified",
+					"name": "Session Management Response Identified",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The given response has been identified as containing a session management token. The 'Other Info' field contains a set of header tokens that can be used in the Header Based Session Management Method. If the request is in a context which has a Session Management Method set to \"Auto-Detect\" then this rule will change the session management to use the tokens identified.</p>",
+					"instances":[ 
+						{
+							"id": "8",
+							"uri": "http://weblate:8080/",
+							"nodeName": "http:\/\/weblate:8080\/",
+							"method": "GET",
+							"param": "sessionid",
+							"attack": "",
+							"evidence": "sessionid",
+							"otherinfo": "cookie:sessionid"
+						},
+						{
+							"id": "56",
+							"uri": "http://weblate:8080/$",
+							"nodeName": "http:\/\/weblate:8080\/$",
+							"method": "GET",
+							"param": "sessionid",
+							"attack": "",
+							"evidence": "sessionid",
+							"otherinfo": "cookie:sessionid"
+						},
+						{
+							"id": "66",
+							"uri": "http://weblate:8080/contact/",
+							"nodeName": "http:\/\/weblate:8080\/contact\/",
+							"method": "GET",
+							"param": "sessionid",
+							"attack": "",
+							"evidence": "sessionid",
+							"otherinfo": "cookie:sessionid"
+						},
+						{
+							"id": "104",
+							"uri": "http://weblate:8080/contact/?topic=server",
+							"nodeName": "http:\/\/weblate:8080\/contact\/ (topic)",
+							"method": "GET",
+							"param": "sessionid",
+							"attack": "",
+							"evidence": "sessionid",
+							"otherinfo": "cookie:sessionid"
+						},
+						{
+							"id": "5",
+							"uri": "http://weblate:8080/engage/",
+							"nodeName": "http:\/\/weblate:8080\/engage\/",
+							"method": "GET",
+							"param": "sessionid",
+							"attack": "",
+							"evidence": "sessionid",
+							"otherinfo": "cookie:sessionid"
+						},
+						{
+							"id": "69",
+							"uri": "http://weblate:8080/exports/",
+							"nodeName": "http:\/\/weblate:8080\/exports\/",
+							"method": "GET",
+							"param": "sessionid",
+							"attack": "",
+							"evidence": "sessionid",
+							"otherinfo": "cookie:sessionid"
+						},
+						{
+							"id": "10",
+							"uri": "http://weblate:8080/languages/",
+							"nodeName": "http:\/\/weblate:8080\/languages\/",
+							"method": "GET",
+							"param": "sessionid",
+							"attack": "",
+							"evidence": "sessionid",
+							"otherinfo": "cookie:sessionid"
+						},
+						{
+							"id": "59",
+							"uri": "http://weblate:8080/projects/",
+							"nodeName": "http:\/\/weblate:8080\/projects\/",
+							"method": "GET",
+							"param": "sessionid",
+							"attack": "",
+							"evidence": "sessionid",
+							"otherinfo": "cookie:sessionid"
+						},
+						{
+							"id": "33",
+							"uri": "http://weblate:8080/sitemap-*.xml$",
+							"nodeName": "http:\/\/weblate:8080\/sitemap-*.xml$",
+							"method": "GET",
+							"param": "sessionid",
+							"attack": "",
+							"evidence": "sessionid",
+							"otherinfo": "cookie:sessionid"
+						},
+						{
+							"id": "4",
+							"uri": "http://weblate:8080/sitemap.xml$",
+							"nodeName": "http:\/\/weblate:8080\/sitemap.xml$",
+							"method": "GET",
+							"param": "sessionid",
+							"attack": "",
+							"evidence": "sessionid",
+							"otherinfo": "cookie:sessionid"
+						},
+						{
+							"id": "71",
+							"uri": "http://weblate:8080/widget/",
+							"nodeName": "http:\/\/weblate:8080\/widget\/",
+							"method": "GET",
+							"param": "sessionid",
+							"attack": "",
+							"evidence": "sessionid",
+							"otherinfo": "cookie:sessionid"
+						}
+					],
+					"count": "11",
+					"systemic": false,
+					"solution": "<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>",
+					"otherinfo": "<p>cookie:sessionid</p>",
+					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/</p>",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "50"
+				},
+				{
+					"pluginid": "10049",
+					"alertRef": "10049-3",
+					"alert": "Storable and Cacheable Content",
+					"name": "Storable and Cacheable Content",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The response contents are storable by caching components such as proxy servers, and may be retrieved directly from the cache, rather than from the origin server by the caching servers, in response to similar requests from other users. If the response data is sensitive, personal or user-specific, this may result in sensitive information being leaked. In some cases, this may even result in a user gaining complete control of the session of another user, depending on the configuration of the caching components in use in their environment. This is primarily an issue where \"shared\" caching servers such as \"proxy\" caches are configured on the local network. This configuration is typically found in corporate or educational environments, for instance.</p>",
+					"instances":[ 
+						{
+							"id": "30",
+							"uri": "http://weblate:8080/sitemap-pages.xml",
+							"nodeName": "http:\/\/weblate:8080\/sitemap-pages.xml",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "max-age=3600",
+							"otherinfo": ""
+						},
+						{
+							"id": "34",
+							"uri": "http://weblate:8080/sitemap.xml",
+							"nodeName": "http:\/\/weblate:8080\/sitemap.xml",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "max-age=3600",
+							"otherinfo": ""
+						},
+						{
+							"id": "27",
+							"uri": "http://weblate:8080/static/styles/date-range-picker.76907e30b6c5.css",
+							"nodeName": "http:\/\/weblate:8080\/static\/styles\/date-range-picker.76907e30b6c5.css",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "max-age=2592000",
+							"otherinfo": ""
+						},
+						{
+							"id": "37",
+							"uri": "http://weblate:8080/static/styles/variables.d103f05a1c75.css",
+							"nodeName": "http:\/\/weblate:8080\/static\/styles\/variables.d103f05a1c75.css",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "max-age=2592000",
+							"otherinfo": ""
+						},
+						{
+							"id": "26",
+							"uri": "http://weblate:8080/static/styles/vendor/tom-select.b74dd1ad472a.css",
+							"nodeName": "http:\/\/weblate:8080\/static\/styles\/vendor\/tom-select.b74dd1ad472a.css",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "max-age=2592000",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Validate that the response does not contain sensitive, personal or user-specific information. If it does, consider the use of the following HTTP response headers, to limit, or prevent the content being stored and retrieved from the cache by another user:</p><p>Cache-Control: no-cache, no-store, must-revalidate, private</p><p>Pragma: no-cache</p><p>Expires: 0</p><p>This configuration directs both HTTP 1.0 and HTTP 1.1 compliant caching servers to not store the response, and to not retrieve the response (without validation) from the cache, in response to a similar request.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
+					"cweid": "524",
+					"wascid": "13",
+					"sourceid": "59"
+				},
+				{
+					"pluginid": "10031",
+					"alertRef": "10031",
+					"alert": "User Controllable HTML Element Attribute (Potential XSS)",
+					"name": "User Controllable HTML Element Attribute (Potential XSS)",
+					"riskcode": "0",
+					"confidence": "1",
+					"riskdesc": "Informational (Low)",
+					"desc": "<p>This check looks at user-supplied input in query string parameters and POST data to identify where certain HTML attribute values might be controlled. This provides hot-spot detection for XSS (cross-site scripting) that will require further review by a security analyst to determine exploitability.</p>",
+					"instances":[ 
+						{
+							"id": "88",
+							"uri": "http://weblate:8080/accounts/login/?next=/engage/",
+							"nodeName": "http:\/\/weblate:8080\/accounts\/login\/ (next)",
+							"method": "GET",
+							"param": "next",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://weblate:8080/accounts/login/?next=/engage/\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nnext=/engage/\n\nThe user-controlled value was:\n/engage/"
+						},
+						{
+							"id": "97",
+							"uri": "http://weblate:8080/search/-/-/en/?q=state:%3E=translated",
+							"nodeName": "http:\/\/weblate:8080\/search\/-\/-\/en\/ (q)",
+							"method": "GET",
+							"param": "q",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://weblate:8080/search/-/-/en/?q=state:%3E=translated\n\nappears to include user input in:\na(n) [a] tag [data-field] attribute\n\nThe user input found was:\nq=state:>=translated\n\nThe user-controlled value was:\nstate:>=translated"
+						}
+					],
+					"count": "2",
+					"systemic": false,
+					"solution": "<p>Validate all input and sanitize output it before writing to any HTML attributes.</p>",
+					"otherinfo": "<p>User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:</p><p></p><p>http://weblate:8080/accounts/login/?next=/engage/</p><p></p><p>appears to include user input in:</p><p>a(n) [input] tag [value] attribute</p><p></p><p>The user input found was:</p><p>next=/engage/</p><p></p><p>The user-controlled value was:</p><p>/engage/</p>",
+					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html</p>",
+					"cweid": "20",
+					"wascid": "20",
+					"sourceid": "131"
+				}
+			]
+		}
+	],
+	"sequences":[
+	]
+
+}

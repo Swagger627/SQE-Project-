@@ -41,6 +41,12 @@ $shots = @(
     @{ Id = 'p04-06-sonar-overview'; Kind = 'web'; Title = 'Summary'; Url = 'http://127.0.0.1:9000/summary/overall?id=sqe-weblate' }
     @{ Id = 'p04-07-sonar-issues'; Kind = 'web'; Title = 'Issues'; Url = 'http://127.0.0.1:9000/project/issues?id=sqe-weblate&issueStatuses=OPEN%2CCONFIRMED' }
     @{ Id = 'p04-08-sonar-gate'; Kind = 'web'; Title = 'Sonar way'; Url = 'http://127.0.0.1:9000/quality_gates/show/Sonar%20way' }
+    @{ Id = 'p06-01-security-controls'; Kind = 'term'; Title = 'P06 security controls'; Command = './scripts/security.ps1 controls' }
+    @{ Id = 'p06-02-zap-baseline'; Kind = 'web'; Title = 'ZAP Scanning Report'; Url = "$fileRoot/evidence/phase06/zap/zap_baseline.html" }
+    @{ Id = 'p06-03-zap-flows'; Kind = 'web'; Title = 'ZAP Scanning Report'; Url = "$fileRoot/evidence/phase06/zap/zap_flows.html" }
+    @{ Id = 'p06-04-pip-audit'; Kind = 'term'; Title = 'P06 dependency audit'; Command = './scripts/security.ps1 audit' }
+    @{ Id = 'p06-05-k6-results'; Kind = 'term'; Title = 'P06 k6 results'; Command = '[Console]::OutputEncoding = [Text.Encoding]::UTF8; ''Saved console output of the official run 5u-run2 (out of four), then the table of all four runs:''; Get-Content evidence/phase06/perf/5u-run2_console.txt -Encoding UTF8 | Select-Object -Skip 16 | Where-Object { $_ -match ''\S'' }; Get-Content evidence/phase06/perf/k6_results.json -Raw | ConvertFrom-Json | Format-Table -AutoSize' }
+    @{ Id = 'p06-06-recovery'; Kind = 'term'; Title = 'P06 recovery test'; Command = './scripts/performance.ps1 recovery' }
     @{ Id = 'p04-09-sonar-f15-complexity'; Kind = 'web'; Title = 'Issues'; Url = 'http://127.0.0.1:9000/project/issues?id=sqe-weblate-complexity&files=upstream%2Fweblate%2Fweblate%2Ftrans%2Fvalidators.py&issueStatuses=OPEN%2CCONFIRMED&open=90ef0ee3-fd5e-48de-95a6-87f53358a03e' }
 )
 

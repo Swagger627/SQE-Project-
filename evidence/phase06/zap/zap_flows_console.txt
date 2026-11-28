@@ -1,0 +1,13 @@
+﻿ZAP 2.17.0 ready
+  ✓  45 suite/specs/uc06.spec.js:61:3 › UC-06 Save an over-length translation and correct it › E2: the session expired -> the save is not stored and the user must sign in again (1.9s)
+
+  ✓  46 suite/specs/usability.spec.js:28:3 › Usability tasks › UT-01 translate an untranslated string (UC-01 main) (3.2s)
+
+  ✓  47 suite/specs/usability.spec.js:44:3 › Usability tasks › UT-02 over-length text: understand the problem and correct it (UC-06 main) (4.7s)
+
+  47 passed (2.2m)
+FIXTURE AT BASELINE
+ZAP recorded 1747 requests to http://weblate:8080
+cache: cleared 1 key(s) matching weblate:1:throttle_anon_*
+cache: cleared 1 key(s) matching *ratelimit-ip-login-*
+FIXTURE AT BASELINE

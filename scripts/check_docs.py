@@ -101,12 +101,20 @@ for c in rows(all_docs['test-basis.md'], r'F\d\d'):
     if source.get(c[0]) != c[3]:
         problems.append(f'test-basis.md {c[0]}: lines {c[3]} but source says {source.get(c[0])}')
 
-# 5. no requirement may be FULLY VERIFIED while a mandatory test level has not run (update when Phases 04-05 report)
-if re.search(r'\| (PASSED|FULLY VERIFIED) \|$', trace, re.M):
-    problems.append('traceability.md claims FULLY VERIFIED/PASSED before all mandatory test levels have run')
+# 5. no requirement may be FULLY VERIFIED while a mandatory test level has not run: all four test-level columns of the
+# matrix header (unit, API, browser, non-functional) must say "executed and passed", and the FR's own row may not
+# mention a PLANNED or PENDING test (since Phase 06 all levels have run)
+header = next((l for l in trace.splitlines() if l.startswith('| FR | BR |')), '')
+all_levels_run = header.count('executed and passed') == 4
+if re.search(r'\| PASSED \|$', trace, re.M):
+    problems.append('traceability.md uses the status PASSED (allowed: NOT TESTED, PARTIALLY TESTED, FULLY VERIFIED)')
 for line in trace.splitlines():
-    if line.startswith('| FR-') and not re.search(r'\| (NOT TESTED|PARTIALLY TESTED) \|$', line):
+    if not line.startswith('| FR-'):
+        continue
+    if not re.search(r'\| (NOT TESTED|PARTIALLY TESTED|FULLY VERIFIED) \|$', line):
         problems.append(f'traceability.md: unexpected status in {line[:20]}')
+    elif line.endswith('| FULLY VERIFIED |') and (not all_levels_run or re.search(r'PLANNED|PENDING', line)):
+        problems.append(f'traceability.md: {line[:20]} FULLY VERIFIED before all its mandatory test levels have run')
 
 # 6. local Markdown links
 for name, text in all_docs.items():

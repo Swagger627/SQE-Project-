@@ -26,6 +26,9 @@ export default defineConfig({
   use: {
     baseURL: process.env.SQE_WEBLATE_URL || 'http://weblate:8080',
     ...browserUse,                                      // the page fills the 1920x1080 browser window
+    // Phase 06 (./scripts/security.ps1 zap-flows): the browser traffic goes through the OWASP ZAP proxy, which
+    // only records it and scans it passively
+    ...(process.env.SQE_PROXY ? { proxy: { server: process.env.SQE_PROXY } } : {}),
     screenshot: 'off',
     trace: 'off',
     video: 'off',

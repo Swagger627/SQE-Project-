@@ -52,7 +52,8 @@ New-Item -ItemType Directory -Force (Join-Path $repo 'out/browser') | Out-Null
 $common = @('run', '--rm', '--network', 'sqe-weblate_default', '--shm-size', '1g',
     '-v', "${repo}/tests/team/browser:/opt/sqe/suite:ro", '--tmpfs', '/opt/sqe/suite/node_modules', '-v', "${repo}/out:/work/out",
     '-v', "${repo}/local/sqe-accounts.env:/secrets/sqe-accounts.env:ro", '-v', "${repo}:/work/repo:ro",
-    '-e', 'SQE_WEBLATE_URL=http://weblate:8080', '-e', "SQE_A11Y_LABEL=$env:SQE_A11Y_LABEL", '-w', '/opt/sqe', $image)
+    '-e', 'SQE_WEBLATE_URL=http://weblate:8080', '-e', "SQE_A11Y_LABEL=$env:SQE_A11Y_LABEL", '-e', "SQE_PROXY=$env:SQE_PROXY",
+    '-w', '/opt/sqe', $image)
 switch ($Command) {
     # xvfb-run: a 1920x1080 virtual screen for the headed browser and the full-screen evidence screenshots
     'test' { docker @($common + @('sh', '-c', "xvfb-run -a -s '-screen 0 1920x1080x24' npx playwright test -c suite/playwright.config.js $Args")) }

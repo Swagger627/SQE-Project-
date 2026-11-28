@@ -14,7 +14,8 @@ Phase 01B results are **preliminary** (manual probes). **Phase 04:** every rule'
 - BR-04: DT-03, W1-04, the generated `state` and `target` classes.
 
 The evidence is in `evidence/phase03/`. The unit-level (white-box, Phase 04) and browser (Phase 05) tests have also
-passed; the non-functional tests (Phase 06) are still PLANNED (see [traceability.md](traceability.md)).
+passed; the non-functional tests (Phase 06: security, performance, recovery) have passed too (see
+[traceability.md](traceability.md), security-testing.md, performance-recovery.md).
 
 ## BR-01 Translation length (boundary)
 

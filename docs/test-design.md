@@ -11,7 +11,8 @@ combinations), `tests/team/whitebox/test_mcdc.py`. The planned UT-* IDs map to t
 in traceability.md (for example UT-BR03-1…8 = `BR03MCC::test_mcc_R1…R8`). Results: docs/white-box-testing.md.
 
 **Status after Phase 05 (browser level):** §6 use cases UC-01 to UC-06 executed in Playwright, all 30 flows passed
-(docs/use-cases.md, docs/browser-testing.md §4). §7 security items remain PLANNED for Phase 06.
+(docs/use-cases.md, docs/browser-testing.md §4). §7 security items executed in Phase 06: 30/30 access decisions matched the matrix
+(docs/security-testing.md §2), including the two rows that were preliminary here (settings, delete).
 
 Design artifacts for Phases 03-05; executed results are in the documents named in the status notes above.
 *Preliminary* means a Phase 01B probe (`evidence/phase01b/`), not a formal test. States are written by code: 0 Empty, 10 Needs

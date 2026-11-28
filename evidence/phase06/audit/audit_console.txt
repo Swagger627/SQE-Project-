@@ -1,0 +1,24 @@
+﻿installed distributions: 219
+docker : WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the 
+system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment 
+instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want 
+to suppress this warning.
+At D:\SQE project\scripts\security.ps1:95 char:9
++         docker run --rm -v "${dir}:/audit" $python sh -c $cmd
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: Runnin...s this warning.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+pip-audit 2.10.0
+WARNING:pip_audit._cli:--no-deps is supported, but users are encouraged to fully hash their pinned dependencies
+WARNING:pip_audit._cli:Consider using a tool like `pip-compile`: 
+https://pip-tools.readthedocs.io/en/latest/#using-hashes
+Found 1 known vulnerability in 1 package
+WARNING:pip_audit._cli:--no-deps is supported, but users are encouraged to fully hash their pinned dependencies
+WARNING:pip_audit._cli:Consider using a tool like `pip-compile`: 
+https://pip-tools.readthedocs.io/en/latest/#using-hashes
+Found 1 known vulnerability in 1 package
+pip-audit
+cache: cleared 1 key(s) matching weblate:1:throttle_anon_*
+cache: cleared 1 key(s) matching *ratelimit-ip-login-*
+FIXTURE AT BASELINE

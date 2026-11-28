@@ -547,7 +547,7 @@ pinned source was changed, and no upstream issue was opened.
 | SonarQube metrics, findings and screenshots | Done (section 6). Limitation: the gate has only new-code conditions, so its "Passed" on a first analysis is not evidence about the existing code. |
 | Mutation score, 2 custom operators, ≥ 15 survivors analysed, killable mutants killed | Done (section 7): 22 analysed, 18 killed, 4 equivalent; 98.5% of all mutants, 100% without the equivalent ones |
 | CI quality gate on GitHub Actions, a blocked PR, a documented fix through a PR | **PENDING** (not part of this phase) |
-| Browser, accessibility, security, performance and recovery levels | Not part of this phase. Browser and accessibility: done in Phase 05 (browser-testing.md); security, performance and recovery: **PENDING** (Phase 06) |
+| Browser, accessibility, security, performance and recovery levels | Not part of this phase. Browser and accessibility: done in Phase 05 (browser-testing.md); security, performance and recovery: done in Phase 06 (security-testing.md, performance-recovery.md) |
 
 ## 11. Conclusions and limitations
 
@@ -578,5 +578,5 @@ pinned source was changed, and no upstream issue was opened.
   source was not changed.
 
 **Traceability.** Every FR's unit-level tests are listed in [traceability.md](traceability.md). All 12 FRs stay
-PARTIALLY TESTED until the non-functional level (Phase 06) runs; the browser level passed in Phase 05 (GQM-01:
-0/12 FULLY VERIFIED).
+PARTIALLY TESTED at the end of this phase; after the browser level (Phase 05) and the non-functional level
+(Phase 06) passed, all 12 are FULLY VERIFIED (traceability.md).

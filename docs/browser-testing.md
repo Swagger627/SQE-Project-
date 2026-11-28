@@ -37,8 +37,8 @@ Each test (`tests/team/browser/specs/ucNN.spec.js`):
 
 In the two
 concurrent-change flows (UC-02 E2, UC-04 E1) the *other* user's change is made through the API while the test's
-browser has the editor open. The server-side check under test (FR-12) is the same as for a change from a second
-browser, and the timing is exact.
+browser has the editor open. The server-side check is the same as for a change from a second browser, and the
+timing is exact. (Phase 06 adds PW-FR12-01, where the reviewer acts in a second browser window; §4.)
 
 State codes: 0 Empty, 10 Needs editing, 11 Needs rewriting, 20 Translated / Waiting for review, 30 Approved.
 N = 20, H = 1200.
@@ -91,8 +91,22 @@ so Weblate's text-conflict check (F08, `forms.py` L890: "The translation of the 
 refuses the stale save before the review-state check runs. These flows therefore prove in the browser that a stale
 save is refused and nothing is overwritten, but not FR-12's own message "The review state of this string has
 changed …" (F11). That message is verified at unit level only (`F11ValidateReviewState`,
-`F08FormClean::test_stale_review_state_*`). A state-only concurrent change in the browser is still open (Phase 06),
-so FR-12 stays PARTIALLY TESTED.
+`F08FormClean::test_stale_review_state_*`).
+
+**Closed in Phase 06: FR-12 with a state-only change, two browser windows** (`specs/fr12.spec.js`, desktop run in
+Edge, 47 / 47 passed, `evidence/phase06/browser/`). The other user now acts in a second signed-in browser window
+and changes only the review state, so the text check passes and FR-12's own check decides.
+
+| Test ID | FR | BR | Precondition | Input / action | Expected | Actual (observed) | Status | Evidence |
+|---|---|---|---|---|---|---|---|---|
+| PW-FR12-01 | FR-12 | BR-03, BR-04 | "Bienvenido", 20; translator's editor open (`initial_state` 20), text changed to "Bienvenido a SQE" | the reviewer, in a second window, selects **Needs editing** (text unchanged) and saves; then the translator saves | refused with FR-12's message; reviewer's state kept; no change entry | "The review state of this string has changed from Waiting for review to Needs editing while you were editing it. Reload the editor and review your changes before saving." (not the text-conflict message); stored "Bienvenido", 10; change count unchanged | PASS | `fr12/pw-fr12-01…/01-03` |
+| PW-FR12-02 | FR-12 | BR-03 | translator's editor open; state changed to 10 meanwhile | reload the editor (as the message says), correct, untick Needs editing, save | saved | editor shows `initial_state` 10 and Needs editing ticked; stored "Bienvenido a SQE", 20 | PASS | `fr12/pw-fr12-02…/01` |
+
+![PW-FR12-01: stale save refused](../evidence/phase06/browser/screenshots/fr12/pw-fr12-01-reviewer-sends-the-string-back-while-the-translat/03-stale-save-refused-with-the-fr-12-message.png)
+
+*Figure 5.7. PW-FR12-01 (Phase 06): the reviewer sent the string back in another window while the translator was
+editing; the translator's save is refused with FR-12's review-state message, and the typed text stays in the box
+so it can be reviewed.*
 
 
 ### Representative screenshots (real laptop captures, 1920×1080)
@@ -253,8 +267,9 @@ on the server. New observations: OBS-14, OBS-15, OBS-16 (§5.3) and the remainin
 ## 9. Traceability
 
 All 12 FRs now have passing **browser** tests in addition to unit and API tests (table in §4; matrix in
-[traceability.md](traceability.md)). They stay PARTIALLY TESTED until the non-functional tests of Phase 06
-(security, performance, recovery) run.
+[traceability.md](traceability.md)). The non-functional tests of Phase 06 (security, performance, recovery,
+docs/security-testing.md and docs/performance-recovery.md) and the state-only FR-12 flow (§4) have since passed;
+the requirement statuses are updated in traceability.md.
 
 ## 10. FINAL REPORT READINESS
 

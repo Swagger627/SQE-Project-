@@ -1,0 +1,54 @@
+﻿[
+    {
+        "run":  "1u-run1",
+        "users":  1,
+        "steady_requests":  57,
+        "per_second":  0.95,
+        "median_ms":  65.5,
+        "p90_ms":  72.0,
+        "p95_ms":  73.4,
+        "max_ms":  74.3,
+        "failures_pct":  0,
+        "limit_p95_ms":  500,
+        "verdict":  "PASS"
+    },
+    {
+        "run":  "1u-run2",
+        "users":  1,
+        "steady_requests":  57,
+        "per_second":  0.95,
+        "median_ms":  66.5,
+        "p90_ms":  72.8,
+        "p95_ms":  76.4,
+        "max_ms":  80.6,
+        "failures_pct":  0,
+        "limit_p95_ms":  500,
+        "verdict":  "PASS"
+    },
+    {
+        "run":  "5u-run1",
+        "users":  5,
+        "steady_requests":  279,
+        "per_second":  4.65,
+        "median_ms":  75.3,
+        "p90_ms":  102.1,
+        "p95_ms":  138.5,
+        "max_ms":  407.3,
+        "failures_pct":  0,
+        "limit_p95_ms":  1000,
+        "verdict":  "PASS"
+    },
+    {
+        "run":  "5u-run2",
+        "users":  5,
+        "steady_requests":  281,
+        "per_second":  4.68,
+        "median_ms":  68.3,
+        "p90_ms":  96.8,
+        "p95_ms":  112.9,
+        "max_ms":  181.7,
+        "failures_pct":  0,
+        "limit_p95_ms":  1000,
+        "verdict":  "PASS"
+    }
+]
