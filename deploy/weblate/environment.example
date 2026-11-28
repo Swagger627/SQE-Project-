@@ -25,3 +25,7 @@ WEBLATE_EMAIL_HOST=127.0.0.1
 WEBLATE_EMAIL_HOST_USER=
 WEBLATE_EMAIL_HOST_PASSWORD=
 CLIENT_MAX_BODY_SIZE=1000M
+# SQE test environment: the admin account only does fixture setup and read-back for the API tests (hundreds of
+# requests per run). Raise ITS limit; every tested role keeps Weblate's defaults (user 5000/hour, anonymous 100/day).
+# Supported setting since Weblate 2026.10 (docs/admin/install/docker.rst).
+WEBLATE_API_RATELIMIT_USER_OVERRIDES={"admin":"100000/hour"}

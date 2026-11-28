@@ -1,0 +1,78 @@
+# restore: nothing
+
+## PATCH input shapes (translator on untranslated "Welcome")
+translator PATCH /api/units/6/                                                          {"target": ["Bienvenido"], "state": 20, "explanation": "x"}  -> 403 {"type": "client_error", "errors": [{"code": "permission_denied", "detail": "Source strings properties can be set only on source strings", "attr": null}]}  explanation on translation unit
+           read-back: state=0 target=['']
+translator PATCH /api/units/6/                                                          {"target": ["Bienvenido"], "state": 20, "labels": []}        -> 403 {"type": "client_error", "errors": [{"code": "permission_denied", "detail": "Source strings properties can be set only on source strings", "attr": null}]}  labels on translation unit
+           read-back: state=0 target=['']
+translator PATCH /api/units/6/                                                          {"target": ["Bienvenido"], "state": 20, "extra_flags": "max- -> 403 {"type": "client_error", "errors": [{"code": "permission_denied", "detail": "You do not have permission to edit string flags.", "attr": null}]}  extra_flags by translator
+           read-back: state=0 target=['']
+translator PATCH /api/units/6/                                                          {"target": ["Uno", "Dos"], "state": 20}                      -> 400 {"type": "validation_error", "errors": [{"code": "invalid", "detail": "Number of plurals does not match", "attr": "target"}]}  two plural items
+           read-back: state=0 target=['']
+translator PATCH /api/units/6/                                                          {"target": [], "state": 20}                                  -> 400 {"type": "validation_error", "errors": [{"code": "invalid", "detail": "Number of plurals does not match", "attr": "target"}]}  empty list
+           read-back: state=0 target=['']
+translator PATCH /api/units/6/                                                          {"target": "Bienvenido", "state": 20}                        -> 400 {"type": "validation_error", "errors": [{"code": "not_a_list", "detail": "Expected a list of items but got type \"str\".", "attr": "target"}]}  string instead of list
+           read-back: state=0 target=['']
+translator PATCH /api/units/6/                                                          {"target": [123], "state": 20}                               -> 200   non-string item
+           read-back: state=20 target=['123']
+translator PATCH /api/units/6/                                                          {"target": null, "state": 20}                                -> 400 {"type": "validation_error", "errors": [{"code": "null", "detail": "This field may not be null.", "attr": "target"}]}  target null
+           read-back: state=0 target=['']
+translator PATCH /api/units/6/                                                          {"target": ["Bienvenido"], "state": null}                    -> 400 {"type": "validation_error", "errors": [{"code": "null", "detail": "This field may not be null.", "attr": "state"}]}  state null
+           read-back: state=0 target=['']
+translator PATCH /api/units/6/                                                          {"target": ["Bienvenido"], "state": "20"}                    -> 200   state as string "20"
+           read-back: state=20 target=['Bienvenido']
+translator PATCH /api/units/6/                                                          {"target": ["Bienvenido"], "state": "abc"}                   -> 400 {"type": "validation_error", "errors": [{"code": "invalid_choice", "detail": "\"abc\" is not a valid choice.", "attr": "state"}]}  state wrong type
+           read-back: state=0 target=['']
+translator PATCH /api/units/6/                                                          {}                                                           -> 200   empty body
+           read-back: state=0 target=['']
+
+## PUT and ids
+translator PUT   /api/units/6/                                                          {"target": ["Bienvenido"], "state": 20}                      -> 400 {"type": "validation_error", "errors": [{"code": "required", "detail": "This field is required.", "attr": "labels"}]}  PUT without labels
+           read-back: state=0 target=['']
+translator PATCH /api/units/999999999/                                                  {"target": ["Bienvenido"], "state": 20}                      -> 404 {"type": "client_error", "errors": [{"code": "not_found", "detail": "Not found.", "attr": null}]}  
+translator GET   /api/units/999999999/                                                                                                               -> 404 {"type": "client_error", "errors": [{"code": "not_found", "detail": "Not found.", "attr": null}]}  
+translator PATCH /api/units/abc/                                                        {"target": ["Bienvenido"], "state": 20}                      -> 404 {"type": "client_error", "errors": [{"code": "not_found", "detail": "Not found.", "attr": null}]}  
+translator GET   /api/units/abc/                                                                                                                     -> 404 {"type": "client_error", "errors": [{"code": "not_found", "detail": "Not found.", "attr": null}]}  
+translator PATCH /api/units/0/                                                          {"target": ["Bienvenido"], "state": 20}                      -> 404 {"type": "client_error", "errors": [{"code": "not_found", "detail": "Not found.", "attr": null}]}  
+translator GET   /api/units/0/                                                                                                                       -> 404 {"type": "client_error", "errors": [{"code": "not_found", "detail": "Not found.", "attr": null}]}  
+
+## list endpoint: pagination and q
+reviewer   GET   /api/translations/sqe-translation-test/sqe-interface-strings/es/units/                     -> 200 count=5 results=5 next=no
+reviewer   GET   /api/translations/sqe-translation-test/sqe-interface-strings/es/units/?page_size=1         -> 200 count=5 results=1 next=yes
+reviewer   GET   /api/translations/sqe-translation-test/sqe-interface-strings/es/units/?page_size=0         -> 200 count=5 results=5 next=no
+reviewer   GET   /api/translations/sqe-translation-test/sqe-interface-strings/es/units/?page_size=-1        -> 200 count=5 results=5 next=no
+reviewer   GET   /api/translations/sqe-translation-test/sqe-interface-strings/es/units/?page_size=abc       -> 200 count=5 results=5 next=no
+reviewer   GET   /api/translations/sqe-translation-test/sqe-interface-strings/es/units/?page_size=1000      -> 200 count=5 results=5 next=no
+reviewer   GET   /api/translations/sqe-translation-test/sqe-interface-strings/es/units/?page_size=1001      -> 200 count=5 results=5 next=no
+reviewer   GET   /api/translations/sqe-translation-test/sqe-interface-strings/es/units/?page=0              -> 404 {"type": "client_error", "errors": [{"code": "not_found", "detail": "Invalid page.", "attr": null}]}
+reviewer   GET   /api/translations/sqe-translation-test/sqe-interface-strings/es/units/?page=1              -> 200 count=5 results=5 next=no
+reviewer   GET   /api/translations/sqe-translation-test/sqe-interface-strings/es/units/?page=2              -> 404 {"type": "client_error", "errors": [{"code": "not_found", "detail": "Invalid page.", "attr": null}]}
+reviewer   GET   /api/translations/sqe-translation-test/sqe-interface-strings/es/units/?page=abc            -> 404 {"type": "client_error", "errors": [{"code": "not_found", "detail": "Invalid page.", "attr": null}]}
+reviewer   GET   /api/translations/sqe-translation-test/sqe-interface-strings/es/units/?q=state:empty       -> 200 count=5 results=5 next=no
+reviewer   GET   /api/translations/sqe-translation-test/sqe-interface-strings/es/units/?q=state:%3D%3D      -> 400 {"type": "validation_error", "errors": [{"code": "invalid", "detail": "Could not parse query string: Unsupported state: 
+reviewer   GET   /api/translations/sqe-translation-test/sqe-interface-strings/es/units/?q=%22unterminated   -> 200 count=0 results=0 next=no
+reviewer   GET   /api/translations/sqe-translation-test/sqe-interface-strings/xx/units/                                                              -> 404 {"type": "client_error", "errors": [{"code": "not_found", "detail": "Not found.", "attr": null}]}  
+reviewer   GET   /api/translations/nope/sqe-interface-strings/es/                                                                                    -> 404 {"type": "client_error", "errors": [{"code": "not_found", "detail": "Not found.", "attr": null}]}  
+reviewer   GET   /api/translations/sqe-translation-test/sqe-interface-strings/es/                                                                    -> 200   
+
+## transitions and responses
+reviewer   PATCH /api/units/6/                                                          {"target": ["Bienvenido"], "state": 30}                      -> 200 {"target": ["Bienvenido"], "state": 30, "explanation": "", "extra_flags": "", "labels": []}  body: T12 reviewer 0 -> 30 directly
+           response state=30; read-back: state=30 target=['Bienvenido']
+reviewer   PATCH /api/units/6/                                                          {"target": [""], "state": 0}                                 -> 200   T14 reviewer 30 -> 0
+           read-back: state=0 target=['']
+reviewer   PATCH /api/units/6/                                                          {"target": ["GGGGGGGGGGGGGGGGGGGGGG"], "state": 30}          -> 200 {"target": ["GGGGGGGGGGGGGGGGGGGGGG"], "state": 11, "explanation": "", "extra_flags": "", "labels": []}  body: OBS-02 reviewer approves 22 chars
+           response state=11; read-back: state=11 target=['GGGGGGGGGGGGGGGGGGGGGG']
+
+## repeated requests and change entries
+translator PATCH /api/units/6/                                                          {"target": ["Bienvenido"], "state": 20}                      -> 200   
+translator PATCH /api/units/6/                                                          {"target": ["Bienvenido"], "state": 20}                      -> 200   repeat
+reviewer   PATCH /api/units/6/                                                          {"target": ["Bienvenido"], "state": 30}                      -> 200   approve
+reviewer   PATCH /api/units/6/                                                          {"target": ["Bienvenido"], "state": 30}                      -> 200   repeat approve
+translation change count: start 160 -> save 161 -> repeat 161 -> approve 162 -> repeat approve 162; units 5
+
+## enforced check turned off (DT-04 R3)
+translator PATCH /api/units/7/                                                          {"target": ["GGGGGGGGGGGGGGGGGGGGG"], "state": 20}           -> 200   21 chars, enforced off
+           read-back: state=20 has_failing_check=True
+
+# restore: ["component: enforced_checks set to ['max-length']", "unit 'Save changes': state 20 -> 0 (untranslated)", 'component: pending changes committed to the PO file']
+# baseline problems: none

@@ -1,0 +1,2385 @@
+{
+ "cases": [
+  {
+   "actor": "translator",
+   "expect": {
+    "state": 20,
+    "status": 200,
+    "target": [
+     "Bienvenido"
+    ]
+   },
+   "id": "unit_patch:request.all:EP:baseline",
+   "input": "all",
+   "location": "request",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "baseline",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "state": 20,
+     "target": [
+      "Bienvenido"
+     ]
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-01, FR-04",
+   "rule": "",
+   "source": "",
+   "technique": "EP",
+   "value": "BASELINE"
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "state": 20,
+    "status": 200,
+    "target": [
+     "Bienvenido"
+    ]
+   },
+   "id": "unit_patch:path.id:EP:valid-reference",
+   "input": "id",
+   "location": "path",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "valid-reference",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "state": 20,
+     "target": [
+      "Bienvenido"
+     ]
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-01, FR-04",
+   "rule": "",
+   "source": "DRF lookup: unknown or non-integer id -> 404 (probe)",
+   "technique": "EP",
+   "value": "$unit:Welcome"
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "status": 404
+   },
+   "id": "unit_patch:path.id:EP:invalid-nonexistent",
+   "input": "id",
+   "location": "path",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "invalid-nonexistent",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "state": 20,
+     "target": [
+      "Bienvenido"
+     ]
+    },
+    "path": {
+     "id": 999999999
+    },
+    "query": {}
+   },
+   "requirement": "FR-01, FR-04",
+   "rule": "",
+   "source": "DRF lookup: unknown or non-integer id -> 404 (probe)",
+   "technique": "EP",
+   "value": 999999999
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "status": 404
+   },
+   "id": "unit_patch:path.id:EP:invalid-wrong-type",
+   "input": "id",
+   "location": "path",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "invalid-wrong-type",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "state": 20,
+     "target": [
+      "Bienvenido"
+     ]
+    },
+    "path": {
+     "id": "abc"
+    },
+    "query": {}
+   },
+   "requirement": "FR-01, FR-04",
+   "rule": "",
+   "source": "DRF lookup: unknown or non-integer id -> 404 (probe)",
+   "technique": "EP",
+   "value": "abc"
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "error": "target: Number of plurals does not match",
+    "status": 400,
+    "unchanged": true
+   },
+   "id": "unit_patch:body.target:EP:omitted",
+   "input": "target",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "omitted",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "state": 20
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-01, FR-02, FR-03",
+   "rule": "BR-01, BR-04",
+   "source": "S/api/serializers.py L4263-4272; plural count: S/trans/models/unit.py L2359-2379 via S/api/views.py L4864-4867",
+   "technique": "EP",
+   "value": "OMITTED"
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "error": "target: This field may not be null.",
+    "status": 400,
+    "unchanged": true
+   },
+   "id": "unit_patch:body.target:EP:null",
+   "input": "target",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "null",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "state": 20,
+     "target": null
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-01, FR-02, FR-03",
+   "rule": "BR-01, BR-04",
+   "source": "S/api/serializers.py L4263-4272; plural count: S/trans/models/unit.py L2359-2379 via S/api/views.py L4864-4867",
+   "technique": "EP",
+   "value": null
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "error": "target: Expected a list of items",
+    "status": 400,
+    "unchanged": true
+   },
+   "id": "unit_patch:body.target:EP:wrong-type",
+   "input": "target",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "wrong-type",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "state": 20,
+     "target": "Bienvenido"
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-01, FR-02, FR-03",
+   "rule": "BR-01, BR-04",
+   "source": "S/api/serializers.py L4263-4272; plural count: S/trans/models/unit.py L2359-2379 via S/api/views.py L4864-4867",
+   "technique": "EP",
+   "value": "Bienvenido"
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "error": "target: Number of plurals does not match",
+    "status": 400,
+    "unchanged": true
+   },
+   "id": "unit_patch:body.target:BVA:item-count=0",
+   "input": "target",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "item-count=0",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "state": 20,
+     "target": []
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-01, FR-02, FR-03",
+   "rule": "BR-01, BR-04",
+   "source": "S/api/serializers.py L4263-4272; plural count: S/trans/models/unit.py L2359-2379 via S/api/views.py L4864-4867",
+   "technique": "BVA",
+   "value": []
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "state": 20,
+    "status": 200,
+    "target": [
+     "G0"
+    ]
+   },
+   "id": "unit_patch:body.target:BVA:item-count=1",
+   "input": "target",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "item-count=1",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "state": 20,
+     "target": [
+      "G0"
+     ]
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-01, FR-02, FR-03",
+   "rule": "BR-01, BR-04",
+   "source": "S/api/serializers.py L4263-4272; plural count: S/trans/models/unit.py L2359-2379 via S/api/views.py L4864-4867",
+   "technique": "BVA",
+   "value": [
+    "G0"
+   ]
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "error": "target: Number of plurals does not match",
+    "status": 400,
+    "unchanged": true
+   },
+   "id": "unit_patch:body.target:BVA:item-count=2",
+   "input": "target",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "item-count=2",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "state": 20,
+     "target": [
+      "G0",
+      "G1"
+     ]
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-01, FR-02, FR-03",
+   "rule": "BR-01, BR-04",
+   "source": "S/api/serializers.py L4263-4272; plural count: S/trans/models/unit.py L2359-2379 via S/api/views.py L4864-4867",
+   "technique": "BVA",
+   "value": [
+    "G0",
+    "G1"
+   ]
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "error": "target.0: This field may not be blank.",
+    "status": 400,
+    "unchanged": true
+   },
+   "id": "unit_patch:body.target[0]:BVA:length-minLength-below=0",
+   "input": "target[0]",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "length-minLength-below=0",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "state": 20,
+     "target": [
+      ""
+     ]
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-01, FR-02, FR-03",
+   "rule": "BR-01, BR-04",
+   "source": "S/api/serializers.py L4263-4272; plural count: S/trans/models/unit.py L2359-2379 via S/api/views.py L4864-4867",
+   "technique": "BVA",
+   "value": [
+    ""
+   ]
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "state": 20,
+    "status": 200,
+    "target": [
+     "G"
+    ]
+   },
+   "id": "unit_patch:body.target[0]:BVA:length-minLength-at=1",
+   "input": "target[0]",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "length-minLength-at=1",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "state": 20,
+     "target": [
+      "G"
+     ]
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-01, FR-02, FR-03",
+   "rule": "BR-01, BR-04",
+   "source": "S/api/serializers.py L4263-4272; plural count: S/trans/models/unit.py L2359-2379 via S/api/views.py L4864-4867",
+   "technique": "BVA",
+   "value": [
+    "G"
+   ]
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "state": 20,
+    "status": 200,
+    "target": [
+     "GG"
+    ]
+   },
+   "id": "unit_patch:body.target[0]:BVA:length-minLength-above=2",
+   "input": "target[0]",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "length-minLength-above=2",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "state": 20,
+     "target": [
+      "GG"
+     ]
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-01, FR-02, FR-03",
+   "rule": "BR-01, BR-04",
+   "source": "S/api/serializers.py L4263-4272; plural count: S/trans/models/unit.py L2359-2379 via S/api/views.py L4864-4867",
+   "technique": "BVA",
+   "value": [
+    "GG"
+   ]
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "state": 20,
+    "status": 200,
+    "target": [
+     "GGGGGGGGGGGGGGGGGGG"
+    ]
+   },
+   "id": "unit_patch:body.target[0]:BVA:length-check-below=19",
+   "input": "target[0]",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "length-check-below=19",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "state": 20,
+     "target": [
+      "GGGGGGGGGGGGGGGGGGG"
+     ]
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-01, FR-02, FR-03",
+   "rule": "BR-01, BR-04",
+   "source": "S/api/serializers.py L4263-4272; plural count: S/trans/models/unit.py L2359-2379 via S/api/views.py L4864-4867",
+   "technique": "BVA",
+   "value": [
+    "GGGGGGGGGGGGGGGGGGG"
+   ]
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "state": 20,
+    "status": 200,
+    "target": [
+     "GGGGGGGGGGGGGGGGGGGG"
+    ]
+   },
+   "id": "unit_patch:body.target[0]:BVA:length-check-at=20",
+   "input": "target[0]",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "length-check-at=20",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "state": 20,
+     "target": [
+      "GGGGGGGGGGGGGGGGGGGG"
+     ]
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-01, FR-02, FR-03",
+   "rule": "BR-01, BR-04",
+   "source": "S/api/serializers.py L4263-4272; plural count: S/trans/models/unit.py L2359-2379 via S/api/views.py L4864-4867",
+   "technique": "BVA",
+   "value": [
+    "GGGGGGGGGGGGGGGGGGGG"
+   ]
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "state": 11,
+    "status": 200,
+    "target": [
+     "GGGGGGGGGGGGGGGGGGGGG"
+    ]
+   },
+   "id": "unit_patch:body.target[0]:BVA:length-check-above=21",
+   "input": "target[0]",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "length-check-above=21",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "state": 20,
+     "target": [
+      "GGGGGGGGGGGGGGGGGGGGG"
+     ]
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-01, FR-02, FR-03",
+   "rule": "BR-01, BR-04",
+   "source": "S/api/serializers.py L4263-4272; plural count: S/trans/models/unit.py L2359-2379 via S/api/views.py L4864-4867",
+   "technique": "BVA",
+   "value": [
+    "GGGGGGGGGGGGGGGGGGGGG"
+   ]
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "state": 11,
+    "status": 200,
+    "target": [
+     {
+      "$repeat": "G",
+      "count": 1199
+     }
+    ]
+   },
+   "id": "unit_patch:body.target[0]:BVA:length-hard-below=1199",
+   "input": "target[0]",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "length-hard-below=1199",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "state": 20,
+     "target": [
+      {
+       "$repeat": "G",
+       "count": 1199
+      }
+     ]
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-01, FR-02, FR-03",
+   "rule": "BR-01, BR-04",
+   "source": "S/api/serializers.py L4263-4272; plural count: S/trans/models/unit.py L2359-2379 via S/api/views.py L4864-4867",
+   "technique": "BVA",
+   "value": [
+    "<1199 x 'G'>"
+   ]
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "state": 11,
+    "status": 200,
+    "target": [
+     {
+      "$repeat": "G",
+      "count": 1200
+     }
+    ]
+   },
+   "id": "unit_patch:body.target[0]:BVA:length-hard-at=1200",
+   "input": "target[0]",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "length-hard-at=1200",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "state": 20,
+     "target": [
+      {
+       "$repeat": "G",
+       "count": 1200
+      }
+     ]
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-01, FR-02, FR-03",
+   "rule": "BR-01, BR-04",
+   "source": "S/api/serializers.py L4263-4272; plural count: S/trans/models/unit.py L2359-2379 via S/api/views.py L4864-4867",
+   "technique": "BVA",
+   "value": [
+    "<1200 x 'G'>"
+   ]
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "error": "target: Translation text too long!",
+    "status": 400,
+    "unchanged": true
+   },
+   "id": "unit_patch:body.target[0]:BVA:length-hard-above=1201",
+   "input": "target[0]",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "length-hard-above=1201",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "state": 20,
+     "target": [
+      {
+       "$repeat": "G",
+       "count": 1201
+      }
+     ]
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-01, FR-02, FR-03",
+   "rule": "BR-01, BR-04",
+   "source": "S/api/serializers.py L4263-4272; plural count: S/trans/models/unit.py L2359-2379 via S/api/views.py L4864-4867",
+   "technique": "BVA",
+   "value": [
+    "<1201 x 'G'>"
+   ]
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "state": 20,
+    "status": 200,
+    "target": [
+     "Bienvenido"
+    ]
+   },
+   "id": "unit_patch:body.target[0]:EP:valid-representative",
+   "input": "target[0]",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "valid-representative",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "state": 20,
+     "target": [
+      "Bienvenido"
+     ]
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-01, FR-02, FR-03",
+   "rule": "BR-01, BR-04",
+   "source": "S/api/serializers.py L4263-4272; plural count: S/trans/models/unit.py L2359-2379 via S/api/views.py L4864-4867",
+   "technique": "EP",
+   "value": [
+    "Bienvenido"
+   ]
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "state": 20,
+    "status": 200,
+    "target": [
+     "123"
+    ]
+   },
+   "id": "unit_patch:body.target[0]:EP:lenient-integer-item",
+   "input": "target[0]",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "lenient-integer-item",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "state": 20,
+     "target": [
+      123
+     ]
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-01, FR-02, FR-03",
+   "rule": "BR-01, BR-04",
+   "source": "S/api/serializers.py L4263-4272; plural count: S/trans/models/unit.py L2359-2379 via S/api/views.py L4864-4867",
+   "technique": "EP",
+   "value": [
+    123
+   ]
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "error": "state: Can not use empty state with non empty target",
+    "status": 400,
+    "unchanged": true
+   },
+   "id": "unit_patch:body.state:EP:enum-0",
+   "input": "state",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "enum-0",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "state": 0,
+     "target": [
+      "Bienvenido"
+     ]
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-04, FR-08, FR-09",
+   "rule": "BR-02, BR-04",
+   "source": "S/api/views.py L4871-4903; actor translator lacks unit.review (BR-02)",
+   "technique": "EP",
+   "value": 0
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "state": 10,
+    "status": 200,
+    "target": [
+     "Bienvenido"
+    ]
+   },
+   "id": "unit_patch:body.state:EP:enum-10",
+   "input": "state",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "enum-10",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "state": 10,
+     "target": [
+      "Bienvenido"
+     ]
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-04, FR-08, FR-09",
+   "rule": "BR-02, BR-04",
+   "source": "S/api/views.py L4871-4903; actor translator lacks unit.review (BR-02)",
+   "technique": "EP",
+   "value": 10
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "error": "state: This state cannot be set manually.",
+    "status": 400,
+    "unchanged": true
+   },
+   "id": "unit_patch:body.state:EP:enum-11",
+   "input": "state",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "enum-11",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "state": 11,
+     "target": [
+      "Bienvenido"
+     ]
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-04, FR-08, FR-09",
+   "rule": "BR-02, BR-04",
+   "source": "S/api/views.py L4871-4903; actor translator lacks unit.review (BR-02)",
+   "technique": "EP",
+   "value": 11
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "error": "state: This state cannot be set manually.",
+    "status": 400,
+    "unchanged": true
+   },
+   "id": "unit_patch:body.state:EP:enum-12",
+   "input": "state",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "enum-12",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "state": 12,
+     "target": [
+      "Bienvenido"
+     ]
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-04, FR-08, FR-09",
+   "rule": "BR-02, BR-04",
+   "source": "S/api/views.py L4871-4903; actor translator lacks unit.review (BR-02)",
+   "technique": "EP",
+   "value": 12
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "state": 20,
+    "status": 200,
+    "target": [
+     "Bienvenido"
+    ]
+   },
+   "id": "unit_patch:body.state:EP:enum-20",
+   "input": "state",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "enum-20",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "state": 20,
+     "target": [
+      "Bienvenido"
+     ]
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-04, FR-08, FR-09",
+   "rule": "BR-02, BR-04",
+   "source": "S/api/views.py L4871-4903; actor translator lacks unit.review (BR-02)",
+   "technique": "EP",
+   "value": 20
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "error": "state: You do not have permission to approve translations.",
+    "status": 400,
+    "unchanged": true
+   },
+   "id": "unit_patch:body.state:EP:enum-30",
+   "input": "state",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "enum-30",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "state": 30,
+     "target": [
+      "Bienvenido"
+     ]
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-04, FR-08, FR-09",
+   "rule": "BR-02, BR-04",
+   "source": "S/api/views.py L4871-4903; actor translator lacks unit.review (BR-02)",
+   "technique": "EP",
+   "value": 30
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "error": "state: Invalid state",
+    "status": 400,
+    "unchanged": true
+   },
+   "id": "unit_patch:body.state:EP:enum-100",
+   "input": "state",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "enum-100",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "state": 100,
+     "target": [
+      "Bienvenido"
+     ]
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-04, FR-08, FR-09",
+   "rule": "BR-02, BR-04",
+   "source": "S/api/views.py L4871-4903; actor translator lacks unit.review (BR-02)",
+   "technique": "EP",
+   "value": 100
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "error": "Please provide both state and target for a partial update",
+    "status": 400,
+    "unchanged": true
+   },
+   "id": "unit_patch:body.state:EP:omitted",
+   "input": "state",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "omitted",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "target": [
+      "Bienvenido"
+     ]
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-04, FR-08, FR-09",
+   "rule": "BR-02, BR-04",
+   "source": "S/api/views.py L4871-4903; actor translator lacks unit.review (BR-02)",
+   "technique": "EP",
+   "value": "OMITTED"
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "error": "state: This field may not be null.",
+    "status": 400,
+    "unchanged": true
+   },
+   "id": "unit_patch:body.state:EP:null",
+   "input": "state",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "null",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "state": null,
+     "target": [
+      "Bienvenido"
+     ]
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-04, FR-08, FR-09",
+   "rule": "BR-02, BR-04",
+   "source": "S/api/views.py L4871-4903; actor translator lacks unit.review (BR-02)",
+   "technique": "EP",
+   "value": null
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "error": "state: \"abc\" is not a valid choice.",
+    "status": 400,
+    "unchanged": true
+   },
+   "id": "unit_patch:body.state:EP:wrong-type",
+   "input": "state",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "wrong-type",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "state": "abc",
+     "target": [
+      "Bienvenido"
+     ]
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-04, FR-08, FR-09",
+   "rule": "BR-02, BR-04",
+   "source": "S/api/views.py L4871-4903; actor translator lacks unit.review (BR-02)",
+   "technique": "EP",
+   "value": "abc"
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "error": "state: \"5\" is not a valid choice.",
+    "status": 400,
+    "unchanged": true
+   },
+   "id": "unit_patch:body.state:EP:not-in-enum",
+   "input": "state",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "not-in-enum",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "state": 5,
+     "target": [
+      "Bienvenido"
+     ]
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-04, FR-08, FR-09",
+   "rule": "BR-02, BR-04",
+   "source": "S/api/views.py L4871-4903; actor translator lacks unit.review (BR-02)",
+   "technique": "EP",
+   "value": 5
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "state": 20,
+    "status": 200,
+    "target": [
+     "Bienvenido"
+    ]
+   },
+   "id": "unit_patch:body.state:EP:lenient-numeric-string",
+   "input": "state",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "lenient-numeric-string",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "state": "20",
+     "target": [
+      "Bienvenido"
+     ]
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-04, FR-08, FR-09",
+   "rule": "BR-02, BR-04",
+   "source": "S/api/views.py L4871-4903; actor translator lacks unit.review (BR-02)",
+   "technique": "EP",
+   "value": "20"
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "state": 20,
+    "status": 200,
+    "target": [
+     "Bienvenido"
+    ]
+   },
+   "id": "unit_patch:body.explanation:EP:omitted",
+   "input": "explanation",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "omitted",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "state": 20,
+     "target": [
+      "Bienvenido"
+     ]
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-01",
+   "rule": "",
+   "source": "S/api/views.py L4852-4857: source-unit field; our unit is a translation unit",
+   "technique": "EP",
+   "value": "OMITTED"
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "error": "Source strings properties can be set only on source strings",
+    "status": 403,
+    "unchanged": true
+   },
+   "id": "unit_patch:body.explanation:EP:provided-valid",
+   "input": "explanation",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "provided-valid",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "explanation": "SQE note",
+     "state": 20,
+     "target": [
+      "Bienvenido"
+     ]
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-01",
+   "rule": "",
+   "source": "S/api/views.py L4852-4857: source-unit field; our unit is a translation unit",
+   "technique": "EP",
+   "value": "SQE note"
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "error": "explanation: This field may not be null.",
+    "status": 400,
+    "unchanged": true
+   },
+   "id": "unit_patch:body.explanation:EP:null",
+   "input": "explanation",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "null",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "explanation": null,
+     "state": 20,
+     "target": [
+      "Bienvenido"
+     ]
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-01",
+   "rule": "",
+   "source": "S/api/views.py L4852-4857: source-unit field; our unit is a translation unit",
+   "technique": "EP",
+   "value": null
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "state": 20,
+    "status": 200,
+    "target": [
+     "Bienvenido"
+    ]
+   },
+   "id": "unit_patch:body.labels:EP:omitted",
+   "input": "labels",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "omitted",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "state": 20,
+     "target": [
+      "Bienvenido"
+     ]
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-01",
+   "rule": "",
+   "source": "S/api/views.py L4852-4857",
+   "technique": "EP",
+   "value": "OMITTED"
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "error": "Source strings properties can be set only on source strings",
+    "status": 403,
+    "unchanged": true
+   },
+   "id": "unit_patch:body.labels:EP:provided-valid",
+   "input": "labels",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "provided-valid",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "labels": [],
+     "state": 20,
+     "target": [
+      "Bienvenido"
+     ]
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-01",
+   "rule": "",
+   "source": "S/api/views.py L4852-4857",
+   "technique": "EP",
+   "value": []
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "error": "labels: This field may not be null.",
+    "status": 400,
+    "unchanged": true
+   },
+   "id": "unit_patch:body.labels:EP:null",
+   "input": "labels",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "null",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "labels": null,
+     "state": 20,
+     "target": [
+      "Bienvenido"
+     ]
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-01",
+   "rule": "",
+   "source": "S/api/views.py L4852-4857",
+   "technique": "EP",
+   "value": null
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "state": 20,
+    "status": 200,
+    "target": [
+     "Bienvenido"
+    ]
+   },
+   "id": "unit_patch:body.extra_flags:EP:omitted",
+   "input": "extra_flags",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "omitted",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "state": 20,
+     "target": [
+      "Bienvenido"
+     ]
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-06",
+   "rule": "",
+   "source": "S/api/views.py L4859-4862: needs meta:unit.flag, which the Translate role lacks",
+   "technique": "EP",
+   "value": "OMITTED"
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "error": "You do not have permission to edit string flags.",
+    "status": 403,
+    "unchanged": true
+   },
+   "id": "unit_patch:body.extra_flags:EP:provided-valid",
+   "input": "extra_flags",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "provided-valid",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "extra_flags": "max-length:30",
+     "state": 20,
+     "target": [
+      "Bienvenido"
+     ]
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-06",
+   "rule": "",
+   "source": "S/api/views.py L4859-4862: needs meta:unit.flag, which the Translate role lacks",
+   "technique": "EP",
+   "value": "max-length:30"
+  },
+  {
+   "actor": "translator",
+   "expect": {
+    "error": "extra_flags: This field may not be null.",
+    "status": 400,
+    "unchanged": true
+   },
+   "id": "unit_patch:body.extra_flags:EP:null",
+   "input": "extra_flags",
+   "location": "body",
+   "method": "PATCH",
+   "operation": "unit_patch",
+   "partition": "null",
+   "path": "/api/units/{id}/",
+   "request": {
+    "body": {
+     "extra_flags": null,
+     "state": 20,
+     "target": [
+      "Bienvenido"
+     ]
+    },
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-06",
+   "rule": "",
+   "source": "S/api/views.py L4859-4862: needs meta:unit.flag, which the Translate role lacks",
+   "technique": "EP",
+   "value": null
+  },
+  {
+   "actor": "reviewer",
+   "expect": {
+    "state": 0,
+    "status": 200,
+    "target": [
+     ""
+    ]
+   },
+   "id": "unit_get:request.all:EP:baseline",
+   "input": "all",
+   "location": "request",
+   "method": "GET",
+   "operation": "unit_get",
+   "partition": "baseline",
+   "path": "/api/units/{id}/",
+   "request": {
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-07",
+   "rule": "",
+   "source": "",
+   "technique": "EP",
+   "value": "BASELINE"
+  },
+  {
+   "actor": "reviewer",
+   "expect": {
+    "state": 0,
+    "status": 200,
+    "target": [
+     ""
+    ]
+   },
+   "id": "unit_get:path.id:EP:valid-reference",
+   "input": "id",
+   "location": "path",
+   "method": "GET",
+   "operation": "unit_get",
+   "partition": "valid-reference",
+   "path": "/api/units/{id}/",
+   "request": {
+    "path": {
+     "id": "$unit:Welcome"
+    },
+    "query": {}
+   },
+   "requirement": "FR-07",
+   "rule": "",
+   "source": "",
+   "technique": "EP",
+   "value": "$unit:Welcome"
+  },
+  {
+   "actor": "reviewer",
+   "expect": {
+    "status": 404
+   },
+   "id": "unit_get:path.id:EP:invalid-nonexistent",
+   "input": "id",
+   "location": "path",
+   "method": "GET",
+   "operation": "unit_get",
+   "partition": "invalid-nonexistent",
+   "path": "/api/units/{id}/",
+   "request": {
+    "path": {
+     "id": 999999999
+    },
+    "query": {}
+   },
+   "requirement": "FR-07",
+   "rule": "",
+   "source": "",
+   "technique": "EP",
+   "value": 999999999
+  },
+  {
+   "actor": "reviewer",
+   "expect": {
+    "status": 404
+   },
+   "id": "unit_get:path.id:EP:invalid-wrong-type",
+   "input": "id",
+   "location": "path",
+   "method": "GET",
+   "operation": "unit_get",
+   "partition": "invalid-wrong-type",
+   "path": "/api/units/{id}/",
+   "request": {
+    "path": {
+     "id": "abc"
+    },
+    "query": {}
+   },
+   "requirement": "FR-07",
+   "rule": "",
+   "source": "",
+   "technique": "EP",
+   "value": "abc"
+  },
+  {
+   "actor": "reviewer",
+   "expect": {
+    "count": 5,
+    "status": 200
+   },
+   "id": "units_list:request.all:EP:baseline",
+   "input": "all",
+   "location": "request",
+   "method": "GET",
+   "operation": "units_list",
+   "partition": "baseline",
+   "path": "/api/translations/{project}/{component}/{language}/units/",
+   "request": {
+    "path": {
+     "component": "sqe-interface-strings",
+     "language": "es",
+     "project": "sqe-translation-test"
+    },
+    "query": {}
+   },
+   "requirement": "FR-07",
+   "rule": "",
+   "source": "",
+   "technique": "EP",
+   "value": "BASELINE"
+  },
+  {
+   "actor": "reviewer",
+   "expect": {
+    "count": 5,
+    "status": 200
+   },
+   "id": "units_list:path.project:EP:valid-reference",
+   "input": "project",
+   "location": "path",
+   "method": "GET",
+   "operation": "units_list",
+   "partition": "valid-reference",
+   "path": "/api/translations/{project}/{component}/{language}/units/",
+   "request": {
+    "path": {
+     "component": "sqe-interface-strings",
+     "language": "es",
+     "project": "sqe-translation-test"
+    },
+    "query": {}
+   },
+   "requirement": "FR-07",
+   "rule": "",
+   "source": "",
+   "technique": "EP",
+   "value": "sqe-translation-test"
+  },
+  {
+   "actor": "reviewer",
+   "expect": {
+    "status": 404
+   },
+   "id": "units_list:path.project:EP:invalid-nonexistent",
+   "input": "project",
+   "location": "path",
+   "method": "GET",
+   "operation": "units_list",
+   "partition": "invalid-nonexistent",
+   "path": "/api/translations/{project}/{component}/{language}/units/",
+   "request": {
+    "path": {
+     "component": "sqe-interface-strings",
+     "language": "es",
+     "project": "sqe-missing"
+    },
+    "query": {}
+   },
+   "requirement": "FR-07",
+   "rule": "",
+   "source": "",
+   "technique": "EP",
+   "value": "sqe-missing"
+  },
+  {
+   "actor": "reviewer",
+   "expect": {
+    "count": 5,
+    "status": 200
+   },
+   "id": "units_list:path.component:EP:valid-reference",
+   "input": "component",
+   "location": "path",
+   "method": "GET",
+   "operation": "units_list",
+   "partition": "valid-reference",
+   "path": "/api/translations/{project}/{component}/{language}/units/",
+   "request": {
+    "path": {
+     "component": "sqe-interface-strings",
+     "language": "es",
+     "project": "sqe-translation-test"
+    },
+    "query": {}
+   },
+   "requirement": "FR-07",
+   "rule": "",
+   "source": "",
+   "technique": "EP",
+   "value": "sqe-interface-strings"
+  },
+  {
+   "actor": "reviewer",
+   "expect": {
+    "status": 404
+   },
+   "id": "units_list:path.component:EP:invalid-nonexistent",
+   "input": "component",
+   "location": "path",
+   "method": "GET",
+   "operation": "units_list",
+   "partition": "invalid-nonexistent",
+   "path": "/api/translations/{project}/{component}/{language}/units/",
+   "request": {
+    "path": {
+     "component": "sqe-missing",
+     "language": "es",
+     "project": "sqe-translation-test"
+    },
+    "query": {}
+   },
+   "requirement": "FR-07",
+   "rule": "",
+   "source": "",
+   "technique": "EP",
+   "value": "sqe-missing"
+  },
+  {
+   "actor": "reviewer",
+   "expect": {
+    "count": 5,
+    "status": 200
+   },
+   "id": "units_list:path.language:EP:valid-reference",
+   "input": "language",
+   "location": "path",
+   "method": "GET",
+   "operation": "units_list",
+   "partition": "valid-reference",
+   "path": "/api/translations/{project}/{component}/{language}/units/",
+   "request": {
+    "path": {
+     "component": "sqe-interface-strings",
+     "language": "es",
+     "project": "sqe-translation-test"
+    },
+    "query": {}
+   },
+   "requirement": "FR-07",
+   "rule": "",
+   "source": "",
+   "technique": "EP",
+   "value": "es"
+  },
+  {
+   "actor": "reviewer",
+   "expect": {
+    "status": 404
+   },
+   "id": "units_list:path.language:EP:invalid-nonexistent",
+   "input": "language",
+   "location": "path",
+   "method": "GET",
+   "operation": "units_list",
+   "partition": "invalid-nonexistent",
+   "path": "/api/translations/{project}/{component}/{language}/units/",
+   "request": {
+    "path": {
+     "component": "sqe-interface-strings",
+     "language": "xx",
+     "project": "sqe-translation-test"
+    },
+    "query": {}
+   },
+   "requirement": "FR-07",
+   "rule": "",
+   "source": "",
+   "technique": "EP",
+   "value": "xx"
+  },
+  {
+   "actor": "reviewer",
+   "expect": {
+    "count": 5,
+    "status": 200
+   },
+   "id": "units_list:query.page:EP:omitted",
+   "input": "page",
+   "location": "query",
+   "method": "GET",
+   "operation": "units_list",
+   "partition": "omitted",
+   "path": "/api/translations/{project}/{component}/{language}/units/",
+   "request": {
+    "path": {
+     "component": "sqe-interface-strings",
+     "language": "es",
+     "project": "sqe-translation-test"
+    },
+    "query": {}
+   },
+   "requirement": "FR-07",
+   "rule": "",
+   "source": "DRF PageNumberPagination: invalid or out-of-range page -> 404 'Invalid page.'",
+   "technique": "EP",
+   "value": "OMITTED"
+  },
+  {
+   "actor": "reviewer",
+   "expect": {
+    "status": 404
+   },
+   "id": "units_list:query.page:BVA:min-below+max-below=0",
+   "input": "page",
+   "location": "query",
+   "method": "GET",
+   "operation": "units_list",
+   "partition": "min-below+max-below=0",
+   "path": "/api/translations/{project}/{component}/{language}/units/",
+   "request": {
+    "path": {
+     "component": "sqe-interface-strings",
+     "language": "es",
+     "project": "sqe-translation-test"
+    },
+    "query": {
+     "page": 0
+    }
+   },
+   "requirement": "FR-07",
+   "rule": "",
+   "source": "DRF PageNumberPagination: invalid or out-of-range page -> 404 'Invalid page.'",
+   "technique": "BVA",
+   "value": 0
+  },
+  {
+   "actor": "reviewer",
+   "expect": {
+    "count": 5,
+    "results": 5,
+    "status": 200
+   },
+   "id": "units_list:query.page:BVA:min-at+max-at=1",
+   "input": "page",
+   "location": "query",
+   "method": "GET",
+   "operation": "units_list",
+   "partition": "min-at+max-at=1",
+   "path": "/api/translations/{project}/{component}/{language}/units/",
+   "request": {
+    "path": {
+     "component": "sqe-interface-strings",
+     "language": "es",
+     "project": "sqe-translation-test"
+    },
+    "query": {
+     "page": 1
+    }
+   },
+   "requirement": "FR-07",
+   "rule": "",
+   "source": "DRF PageNumberPagination: invalid or out-of-range page -> 404 'Invalid page.'",
+   "technique": "BVA",
+   "value": 1
+  },
+  {
+   "actor": "reviewer",
+   "expect": {
+    "status": 404
+   },
+   "id": "units_list:query.page:BVA:min-above+max-above=2",
+   "input": "page",
+   "location": "query",
+   "method": "GET",
+   "operation": "units_list",
+   "partition": "min-above+max-above=2",
+   "path": "/api/translations/{project}/{component}/{language}/units/",
+   "request": {
+    "path": {
+     "component": "sqe-interface-strings",
+     "language": "es",
+     "project": "sqe-translation-test"
+    },
+    "query": {
+     "page": 2
+    }
+   },
+   "requirement": "FR-07",
+   "rule": "",
+   "source": "DRF PageNumberPagination: invalid or out-of-range page -> 404 'Invalid page.'",
+   "technique": "BVA",
+   "value": 2
+  },
+  {
+   "actor": "reviewer",
+   "expect": {
+    "status": 404
+   },
+   "id": "units_list:query.page:EP:wrong-type",
+   "input": "page",
+   "location": "query",
+   "method": "GET",
+   "operation": "units_list",
+   "partition": "wrong-type",
+   "path": "/api/translations/{project}/{component}/{language}/units/",
+   "request": {
+    "path": {
+     "component": "sqe-interface-strings",
+     "language": "es",
+     "project": "sqe-translation-test"
+    },
+    "query": {
+     "page": "abc"
+    }
+   },
+   "requirement": "FR-07",
+   "rule": "",
+   "source": "DRF PageNumberPagination: invalid or out-of-range page -> 404 'Invalid page.'",
+   "technique": "EP",
+   "value": "abc"
+  },
+  {
+   "actor": "reviewer",
+   "expect": {
+    "count": 5,
+    "status": 200
+   },
+   "id": "units_list:query.page_size:EP:omitted",
+   "input": "page_size",
+   "location": "query",
+   "method": "GET",
+   "operation": "units_list",
+   "partition": "omitted",
+   "path": "/api/translations/{project}/{component}/{language}/units/",
+   "request": {
+    "path": {
+     "component": "sqe-interface-strings",
+     "language": "es",
+     "project": "sqe-translation-test"
+    },
+    "query": {}
+   },
+   "requirement": "FR-07",
+   "rule": "",
+   "source": "S/api/pagination.py L11-14",
+   "technique": "EP",
+   "value": "OMITTED"
+  },
+  {
+   "actor": "reviewer",
+   "expect": {
+    "count": 5,
+    "results": 5,
+    "status": 200
+   },
+   "id": "units_list:query.page_size:BVA:min-below=0",
+   "input": "page_size",
+   "location": "query",
+   "method": "GET",
+   "operation": "units_list",
+   "partition": "min-below=0",
+   "path": "/api/translations/{project}/{component}/{language}/units/",
+   "request": {
+    "path": {
+     "component": "sqe-interface-strings",
+     "language": "es",
+     "project": "sqe-translation-test"
+    },
+    "query": {
+     "page_size": 0
+    }
+   },
+   "requirement": "FR-07",
+   "rule": "",
+   "source": "S/api/pagination.py L11-14",
+   "technique": "BVA",
+   "value": 0
+  },
+  {
+   "actor": "reviewer",
+   "expect": {
+    "count": 5,
+    "results": 1,
+    "status": 200
+   },
+   "id": "units_list:query.page_size:BVA:min-at=1",
+   "input": "page_size",
+   "location": "query",
+   "method": "GET",
+   "operation": "units_list",
+   "partition": "min-at=1",
+   "path": "/api/translations/{project}/{component}/{language}/units/",
+   "request": {
+    "path": {
+     "component": "sqe-interface-strings",
+     "language": "es",
+     "project": "sqe-translation-test"
+    },
+    "query": {
+     "page_size": 1
+    }
+   },
+   "requirement": "FR-07",
+   "rule": "",
+   "source": "S/api/pagination.py L11-14",
+   "technique": "BVA",
+   "value": 1
+  },
+  {
+   "actor": "reviewer",
+   "expect": {
+    "count": 5,
+    "results": 2,
+    "status": 200
+   },
+   "id": "units_list:query.page_size:BVA:min-above=2",
+   "input": "page_size",
+   "location": "query",
+   "method": "GET",
+   "operation": "units_list",
+   "partition": "min-above=2",
+   "path": "/api/translations/{project}/{component}/{language}/units/",
+   "request": {
+    "path": {
+     "component": "sqe-interface-strings",
+     "language": "es",
+     "project": "sqe-translation-test"
+    },
+    "query": {
+     "page_size": 2
+    }
+   },
+   "requirement": "FR-07",
+   "rule": "",
+   "source": "S/api/pagination.py L11-14",
+   "technique": "BVA",
+   "value": 2
+  },
+  {
+   "actor": "reviewer",
+   "expect": {
+    "count": 5,
+    "results": 5,
+    "status": 200
+   },
+   "id": "units_list:query.page_size:BVA:max-below=999",
+   "input": "page_size",
+   "location": "query",
+   "method": "GET",
+   "operation": "units_list",
+   "partition": "max-below=999",
+   "path": "/api/translations/{project}/{component}/{language}/units/",
+   "request": {
+    "path": {
+     "component": "sqe-interface-strings",
+     "language": "es",
+     "project": "sqe-translation-test"
+    },
+    "query": {
+     "page_size": 999
+    }
+   },
+   "requirement": "FR-07",
+   "rule": "",
+   "source": "S/api/pagination.py L11-14",
+   "technique": "BVA",
+   "value": 999
+  },
+  {
+   "actor": "reviewer",
+   "expect": {
+    "count": 5,
+    "results": 5,
+    "status": 200
+   },
+   "id": "units_list:query.page_size:BVA:max-at=1000",
+   "input": "page_size",
+   "location": "query",
+   "method": "GET",
+   "operation": "units_list",
+   "partition": "max-at=1000",
+   "path": "/api/translations/{project}/{component}/{language}/units/",
+   "request": {
+    "path": {
+     "component": "sqe-interface-strings",
+     "language": "es",
+     "project": "sqe-translation-test"
+    },
+    "query": {
+     "page_size": 1000
+    }
+   },
+   "requirement": "FR-07",
+   "rule": "",
+   "source": "S/api/pagination.py L11-14",
+   "technique": "BVA",
+   "value": 1000
+  },
+  {
+   "actor": "reviewer",
+   "expect": {
+    "count": 5,
+    "results": 5,
+    "status": 200
+   },
+   "id": "units_list:query.page_size:BVA:max-above=1001",
+   "input": "page_size",
+   "location": "query",
+   "method": "GET",
+   "operation": "units_list",
+   "partition": "max-above=1001",
+   "path": "/api/translations/{project}/{component}/{language}/units/",
+   "request": {
+    "path": {
+     "component": "sqe-interface-strings",
+     "language": "es",
+     "project": "sqe-translation-test"
+    },
+    "query": {
+     "page_size": 1001
+    }
+   },
+   "requirement": "FR-07",
+   "rule": "",
+   "source": "S/api/pagination.py L11-14",
+   "technique": "BVA",
+   "value": 1001
+  },
+  {
+   "actor": "reviewer",
+   "expect": {
+    "count": 5,
+    "results": 5,
+    "status": 200
+   },
+   "id": "units_list:query.page_size:EP:wrong-type",
+   "input": "page_size",
+   "location": "query",
+   "method": "GET",
+   "operation": "units_list",
+   "partition": "wrong-type",
+   "path": "/api/translations/{project}/{component}/{language}/units/",
+   "request": {
+    "path": {
+     "component": "sqe-interface-strings",
+     "language": "es",
+     "project": "sqe-translation-test"
+    },
+    "query": {
+     "page_size": "abc"
+    }
+   },
+   "requirement": "FR-07",
+   "rule": "",
+   "source": "S/api/pagination.py L11-14",
+   "technique": "EP",
+   "value": "abc"
+  },
+  {
+   "actor": "reviewer",
+   "expect": {
+    "count": 5,
+    "status": 200
+   },
+   "id": "units_list:query.q:EP:omitted",
+   "input": "q",
+   "location": "query",
+   "method": "GET",
+   "operation": "units_list",
+   "partition": "omitted",
+   "path": "/api/translations/{project}/{component}/{language}/units/",
+   "request": {
+    "path": {
+     "component": "sqe-interface-strings",
+     "language": "es",
+     "project": "sqe-translation-test"
+    },
+    "query": {}
+   },
+   "requirement": "FR-07",
+   "rule": "",
+   "source": "S/api/views.py translation units action: parse_query -> 400 on SearchQueryError",
+   "technique": "EP",
+   "value": "OMITTED"
+  },
+  {
+   "actor": "reviewer",
+   "expect": {
+    "count": 5,
+    "status": 200
+   },
+   "id": "units_list:query.q:EP:valid-state-filter-match",
+   "input": "q",
+   "location": "query",
+   "method": "GET",
+   "operation": "units_list",
+   "partition": "valid-state-filter-match",
+   "path": "/api/translations/{project}/{component}/{language}/units/",
+   "request": {
+    "path": {
+     "component": "sqe-interface-strings",
+     "language": "es",
+     "project": "sqe-translation-test"
+    },
+    "query": {
+     "q": "state:empty"
+    }
+   },
+   "requirement": "FR-07",
+   "rule": "",
+   "source": "S/api/views.py translation units action: parse_query -> 400 on SearchQueryError",
+   "technique": "EP",
+   "value": "state:empty"
+  },
+  {
+   "actor": "reviewer",
+   "expect": {
+    "count": 0,
+    "status": 200
+   },
+   "id": "units_list:query.q:EP:valid-state-filter-no-match",
+   "input": "q",
+   "location": "query",
+   "method": "GET",
+   "operation": "units_list",
+   "partition": "valid-state-filter-no-match",
+   "path": "/api/translations/{project}/{component}/{language}/units/",
+   "request": {
+    "path": {
+     "component": "sqe-interface-strings",
+     "language": "es",
+     "project": "sqe-translation-test"
+    },
+    "query": {
+     "q": "state:translated"
+    }
+   },
+   "requirement": "FR-07",
+   "rule": "",
+   "source": "S/api/views.py translation units action: parse_query -> 400 on SearchQueryError",
+   "technique": "EP",
+   "value": "state:translated"
+  },
+  {
+   "actor": "reviewer",
+   "expect": {
+    "error": "q: Could not parse query string",
+    "status": 400
+   },
+   "id": "units_list:query.q:EP:invalid-query-syntax",
+   "input": "q",
+   "location": "query",
+   "method": "GET",
+   "operation": "units_list",
+   "partition": "invalid-query-syntax",
+   "path": "/api/translations/{project}/{component}/{language}/units/",
+   "request": {
+    "path": {
+     "component": "sqe-interface-strings",
+     "language": "es",
+     "project": "sqe-translation-test"
+    },
+    "query": {
+     "q": "state:=="
+    }
+   },
+   "requirement": "FR-07",
+   "rule": "",
+   "source": "S/api/views.py translation units action: parse_query -> 400 on SearchQueryError",
+   "technique": "EP",
+   "value": "state:=="
+  },
+  {
+   "actor": "reviewer",
+   "expect": {
+    "status": 200
+   },
+   "id": "translation_get:request.all:EP:baseline",
+   "input": "all",
+   "location": "request",
+   "method": "GET",
+   "operation": "translation_get",
+   "partition": "baseline",
+   "path": "/api/translations/{project}/{component}/{language}/",
+   "request": {
+    "path": {
+     "component": "sqe-interface-strings",
+     "language": "es",
+     "project": "sqe-translation-test"
+    },
+    "query": {}
+   },
+   "requirement": "FR-07",
+   "rule": "",
+   "source": "",
+   "technique": "EP",
+   "value": "BASELINE"
+  },
+  {
+   "actor": "reviewer",
+   "expect": {
+    "status": 200
+   },
+   "id": "translation_get:path.project:EP:valid-reference",
+   "input": "project",
+   "location": "path",
+   "method": "GET",
+   "operation": "translation_get",
+   "partition": "valid-reference",
+   "path": "/api/translations/{project}/{component}/{language}/",
+   "request": {
+    "path": {
+     "component": "sqe-interface-strings",
+     "language": "es",
+     "project": "sqe-translation-test"
+    },
+    "query": {}
+   },
+   "requirement": "FR-07",
+   "rule": "",
+   "source": "",
+   "technique": "EP",
+   "value": "sqe-translation-test"
+  },
+  {
+   "actor": "reviewer",
+   "expect": {
+    "status": 404
+   },
+   "id": "translation_get:path.project:EP:invalid-nonexistent",
+   "input": "project",
+   "location": "path",
+   "method": "GET",
+   "operation": "translation_get",
+   "partition": "invalid-nonexistent",
+   "path": "/api/translations/{project}/{component}/{language}/",
+   "request": {
+    "path": {
+     "component": "sqe-interface-strings",
+     "language": "es",
+     "project": "sqe-missing"
+    },
+    "query": {}
+   },
+   "requirement": "FR-07",
+   "rule": "",
+   "source": "",
+   "technique": "EP",
+   "value": "sqe-missing"
+  },
+  {
+   "actor": "reviewer",
+   "expect": {
+    "status": 200
+   },
+   "id": "translation_get:path.component:EP:valid-reference",
+   "input": "component",
+   "location": "path",
+   "method": "GET",
+   "operation": "translation_get",
+   "partition": "valid-reference",
+   "path": "/api/translations/{project}/{component}/{language}/",
+   "request": {
+    "path": {
+     "component": "sqe-interface-strings",
+     "language": "es",
+     "project": "sqe-translation-test"
+    },
+    "query": {}
+   },
+   "requirement": "FR-07",
+   "rule": "",
+   "source": "",
+   "technique": "EP",
+   "value": "sqe-interface-strings"
+  },
+  {
+   "actor": "reviewer",
+   "expect": {
+    "status": 404
+   },
+   "id": "translation_get:path.component:EP:invalid-nonexistent",
+   "input": "component",
+   "location": "path",
+   "method": "GET",
+   "operation": "translation_get",
+   "partition": "invalid-nonexistent",
+   "path": "/api/translations/{project}/{component}/{language}/",
+   "request": {
+    "path": {
+     "component": "sqe-missing",
+     "language": "es",
+     "project": "sqe-translation-test"
+    },
+    "query": {}
+   },
+   "requirement": "FR-07",
+   "rule": "",
+   "source": "",
+   "technique": "EP",
+   "value": "sqe-missing"
+  },
+  {
+   "actor": "reviewer",
+   "expect": {
+    "status": 200
+   },
+   "id": "translation_get:path.language:EP:valid-reference",
+   "input": "language",
+   "location": "path",
+   "method": "GET",
+   "operation": "translation_get",
+   "partition": "valid-reference",
+   "path": "/api/translations/{project}/{component}/{language}/",
+   "request": {
+    "path": {
+     "component": "sqe-interface-strings",
+     "language": "es",
+     "project": "sqe-translation-test"
+    },
+    "query": {}
+   },
+   "requirement": "FR-07",
+   "rule": "",
+   "source": "",
+   "technique": "EP",
+   "value": "es"
+  },
+  {
+   "actor": "reviewer",
+   "expect": {
+    "status": 404
+   },
+   "id": "translation_get:path.language:EP:invalid-nonexistent",
+   "input": "language",
+   "location": "path",
+   "method": "GET",
+   "operation": "translation_get",
+   "partition": "invalid-nonexistent",
+   "path": "/api/translations/{project}/{component}/{language}/",
+   "request": {
+    "path": {
+     "component": "sqe-interface-strings",
+     "language": "xx",
+     "project": "sqe-translation-test"
+    },
+    "query": {}
+   },
+   "requirement": "FR-07",
+   "rule": "",
+   "source": "",
+   "technique": "EP",
+   "value": "xx"
+  }
+ ],
+ "spec": "sqe-units-api.json",
+ "spec_title": "SQE focused spec: Weblate 2026.11.2 translation-unit API (W1/W2)"
+}

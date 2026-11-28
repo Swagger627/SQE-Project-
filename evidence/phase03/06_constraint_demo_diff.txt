@@ -1,0 +1,22 @@
+77 cases (BVA 21, EP 56) over 21 inputs of 4 operations -> out/constraint-demo\cases.original.json
+77 cases (BVA 21, EP 56) over 21 inputs of 4 operations -> out/constraint-demo\cases.demo.json
+original spec unchanged: D:\SQE project\tests\team\api\openapi\sqe-units-api.json
+cases: original 77, demo 77; only in original 6, only in demo 6
+  REMOVED unit_patch:body.target[0]:BVA:length-check-above=21  value=['GGGGGGGGGGGGGGGGGGGGG']  expect={'state': 11, 'status': 200, 'target': ['GGGGGGGGGGGGGGGGGGGGG']}
+  REMOVED unit_patch:body.target[0]:BVA:length-check-at=20  value=['GGGGGGGGGGGGGGGGGGGG']  expect={'state': 20, 'status': 200, 'target': ['GGGGGGGGGGGGGGGGGGGG']}
+  REMOVED unit_patch:body.target[0]:BVA:length-check-below=19  value=['GGGGGGGGGGGGGGGGGGG']  expect={'state': 20, 'status': 200, 'target': ['GGGGGGGGGGGGGGGGGGG']}
+  REMOVED unit_patch:body.target[0]:BVA:length-hard-above=1201  value=["<1201 x 'G'>"]  expect={'error': 'target: Translation text too long!', 'status': 400, 'unchanged': True}
+  REMOVED unit_patch:body.target[0]:BVA:length-hard-at=1200  value=["<1200 x 'G'>"]  expect={'state': 11, 'status': 200, 'target': [{'$repeat': 'G', 'count': 1200}]}
+  REMOVED unit_patch:body.target[0]:BVA:length-hard-below=1199  value=["<1199 x 'G'>"]  expect={'state': 11, 'status': 200, 'target': [{'$repeat': 'G', 'count': 1199}]}
+  ADDED   unit_patch:body.target[0]:BVA:length-check-above=31  value=['GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG']  expect={'state': 11, 'status': 200, 'target': ['GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG']}
+  ADDED   unit_patch:body.target[0]:BVA:length-check-at=30  value=['GGGGGGGGGGGGGGGGGGGGGGGGGGGGGG']  expect={'state': 20, 'status': 200, 'target': ['GGGGGGGGGGGGGGGGGGGGGGGGGGGGGG']}
+  ADDED   unit_patch:body.target[0]:BVA:length-check-below=29  value=['GGGGGGGGGGGGGGGGGGGGGGGGGGGGG']  expect={'state': 20, 'status': 200, 'target': ['GGGGGGGGGGGGGGGGGGGGGGGGGGGGG']}
+  ADDED   unit_patch:body.target[0]:BVA:length-hard-above=1301  value=["<1301 x 'G'>"]  expect={'error': 'target: Translation text too long!', 'status': 400, 'unchanged': True}
+  ADDED   unit_patch:body.target[0]:BVA:length-hard-at=1300  value=["<1300 x 'G'>"]  expect={'state': 11, 'status': 200, 'target': [{'$repeat': 'G', 'count': 1300}]}
+  ADDED   unit_patch:body.target[0]:BVA:length-hard-below=1299  value=["<1299 x 'G'>"]  expect={'state': 11, 'status': 200, 'target': [{'$repeat': 'G', 'count': 1299}]}
+same id, changed value or expectation: 1
+  CHANGED unit_patch:body.state:EP:enum-12
+          original value=12                 expect={'error': 'state: This state cannot be set manually.', 'status': 400, 'unchanged': True}
+          demo     value=12                 expect={'state': 12, 'status': 200, 'target': ['Bienvenido']}
+unchanged cases: 70
+spec hash before: 32f93731feced480ff8fc3d44fe9f54ca003f767 after: 32f93731feced480ff8fc3d44fe9f54ca003f767

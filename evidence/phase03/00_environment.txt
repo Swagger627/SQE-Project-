@@ -1,0 +1,12 @@
+## Phase 03 environment and tool versions (2026-11-27T20:59:41Z)
+repo HEAD: c3f9c89 (Phase 03 work uncommitted)
+docker client 29.8.0 server 29.8.0
+test image sqe-weblate-test:2026.11.2: python 3.14.10 | pytest 9.2.0 | requests 2.34.2
+test image size 1.9GB
+Weblate 2026.11.2
+API rate limits: user 5000/hour | anon 100/day | overrides {'admin': '100000/hour'}
+upstream baseline: PASS
+sqe-weblate-weblate-1 mem=1.903GiB / 7.381GiB
+sqe-weblate-database-1 mem=64.36MiB / 7.381GiB
+sqe-weblate-cache-1 mem=11.77MiB / 7.381GiB
+C: free 31.8 GB; D: free 54.2 GB

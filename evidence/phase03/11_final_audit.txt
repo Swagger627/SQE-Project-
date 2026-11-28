@@ -1,0 +1,10 @@
+## Phase 03 final audit (2026-11-27T21:02:02Z)
+projects: ['sqe-translation-test']
+components in SQE project: ['sqe-interface-strings', 'glossary']
+es units: 5 | users: ['admin', 'anonymous', 'sqe_outsider', 'sqe_reviewer', 'sqe_translator', 'weblate:alerts', 'weblate:commit', 'weblate:team-assignment']
+fixture baseline problems: none
+regeneration: identical to the committed cases.json (deterministic)
+upstream: PASS
+files to be committed: 52; containing a generated password/token: 1
+tool-name matches outside the AI-use log: 0
+secret-like patterns in test code: 0

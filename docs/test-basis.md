@@ -29,7 +29,7 @@ consistency: see [business-rules.md](business-rules.md) for descriptions, exact 
 | A-01 | The REST API and the web editor apply the same rules | Both reach `Unit.translate` (F09) and the same permission checks. Confirmed in Phase 01B for W1, W2, BR-01 and BR-03: every UI action matched the API read-back (`evidence/phase01b/ui/`). |
 | A-02 | A *Needs rewriting* (11) result for over-length text counts as "the rule did not accept the translation as finished" | Weblate stores the text but does not count it as translated (`docs/admin/checks.rst`, enforcing checks). The hard limit is the only outright refusal. |
 | A-03 | "Send back for editing" in W2 is a reviewer setting state 10 | The API and editor offer *Needs editing*. The suggestion-based review flow is out of scope. |
-| A-04 | A signed-in user who is in no project team is a valid third access role for negative tests (FR-06) | Weblate's private access control hides the project from non-members. The fixture will add `sqe_outsider` in Phase 03 (seed change, no business-logic change). |
+| A-04 | A signed-in user who is in no project team is a valid third access role for negative tests (FR-06) | Weblate's private access control hides the project from non-members. The fixture will add `sqe_outsider` in Phase 03 (seed change, no business-logic change).  **Implemented in Phase 03:** seed creates `sqe_outsider` with no team. Observed: 404 for reads and writes of the private project. |
 | A-05 | The fixture's flag value N = 20 represents the general rule | The formula H = 10·(N+100) and the check are parameterised by N. A second N value is covered by unit tests (F12, F13). |
 
 ## 4. Observations (not defects; to be triaged in later phases)
@@ -37,7 +37,7 @@ consistency: see [business-rules.md](business-rules.md) for descriptions, exact 
 | ID | Observation | Evidence |
 |---|---|---|
 | OBS-01 | Through the API, the view's "Can not use non empty state with empty target" branch (F02 L4891-4894) cannot be reached with `target: [""]`, because the serializer already refuses blank text (F03). White-box decision: unit test it directly, or justify it as unreachable through the API. | `evidence/phase01b/07_api_probe_run3.txt` (BR-04) |
-| OBS-02 | A reviewer who approves an over-length text gets **200**, but the unit is stored as state 11, not the requested 30. Whether the response body reports the stored state is to be checked in the API phase. | `07_api_probe_run3` (BR-03 block) |
+| OBS-02 | A reviewer who approves an over-length text gets **200**, but the unit is stored as state 11, not the requested 30. **Closed in Phase 03:** the response body itself reports `state: 11` (`evidence/phase03/01_probe_api_inputs.txt`, test T13), so the API reports what it stored. Not a weakness. | `07_api_probe_run3`; Phase 03 T13 |
 | OBS-03 | The hard limit is 10·(N+100), far above N. Only the enforced check limits text at N, and only by changing the state. | BR-01 |
 | OBS-04 | Weblate creates a glossary component automatically for every project, so the SQE project has 2 components | `06_seed_run2` |
 | OBS-05 | The editor does not limit length on the client (no `maxlength`; the counter shows `21/20`). Both limits are enforced by the server. | `ui/05`-`07` |
@@ -45,6 +45,14 @@ consistency: see [business-rules.md](business-rules.md) for descriptions, exact 
 | OBS-07 | Reset keeps Weblate's change history, so a "Has been translated" check can appear on reset strings. It does not block saving. | `ui/02` |
 | OBS-08 | The OpenAPI schema does not list the `q` search parameter that `GET /api/translations/…/units/` accepts (`S/api/views.py`, `units` action). | `GET /api/schema/` (Phase 02) |
 | OBS-09 | The schema's `StringStateEnum` for unit writes includes 11, 12 and 100, but the view refuses all three for manual writes (BR-04). The specification is wider than the behaviour. | `GET /api/schema/`, BR-04 |
+| OBS-10 | **Lenient inputs** (endpoint weaknesses to report). `PATCH /api/units/{id}/`: a non-string text item `[123]` is stored as "123"; `"20"` is accepted as state 20; an empty body `{}` returns 200 and does nothing. `GET …/units/`: `page_size` 0, negative or non-integer is silently ignored, and above 1000 is clamped; an unterminated quote in `q` returns an empty result instead of 400. None of these breaks W1/W2, but clients get no error for malformed input. | `evidence/phase03/01_probe_api_inputs.txt`; generated cases `lenient-*`, `page_size` |
+| OBS-11 | Weblate's default API rate limit (5,000 requests per hour per user, 100 per day anonymous) throttles automated test runs with HTTP 429. It is a security control, not a defect. The test environment raises the limit for the admin setup account only (environment.md §8). | `evidence/phase03/03_all_api_run2.txt` |
+
+### Defect candidates (reproduced; GitHub Issue pending team triage)
+
+| ID | Defect candidate | Evidence | Impact |
+|---|---|---|---|
+| DC-01 | `PUT /api/units/{id}/` ("Performs full update on translation unit", `docs/api.rst` L3143-3153) can never succeed on a translation unit. Without `labels` it gets 400 "This field is required" (the serializer requires it); with `labels` it gets 403 "Source strings properties can be set only on source strings" (`S/api/views.py` L4852-4857). Reproduced for translator, reviewer and admin. | `evidence/phase03/09_probe_put.txt`; tests `test_api_dc01_*` (refusal checked, documented behaviour as strict xfail) | API contract broken for full updates; clients must use PATCH. W1/W2 not blocked (they use PATCH). Proposed S3 / P3 (progress-log §4). Linked risk PR-05. |
 
 ## 5. Server-side function inventory and white-box scope
 

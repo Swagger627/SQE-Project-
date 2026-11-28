@@ -1,0 +1,174 @@
+﻿## Demo cases (changed spec) against the UNCHANGED application. Predicted: 29, 30, 1299, 1300, enum-12 FAIL; 31, 1301 PASS.
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work/tests/team/api
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collected 170 items / 163 deselected / 7 selected
+
+tests/team/api/test_generated_cases.py FF.FF.F                           [100%]
+
+=================================== FAILURES ===================================
+___ test_generated_case[unit_patch:body.target[0]:BVA:length-check-below=29] ___
+
+case = {'actor': 'translator', 'expect': {'state': 20, 'status': 200, 'target': ['GGGGGGGGGGGGGGGGGGGGGGGGGGGGG']}, 'id': 'unit_patch:body.target[0]:BVA:length-check-below=29', 'input': 'target[0]', ...}
+roles = {'translator': <conftest.Client object at 0x7f054104e7b0>, 'reviewer': <conftest.Client object at 0x7f0540ca07d0>, 'outsider': <conftest.Client object at 0x7f0540ca0f50>, 'anonymous': <conftest.Client object at 0x7f0540ea5940>, ...}
+fixture = <conftest.Fixture object at 0x7f054104f770>
+observe = <built-in method append of list object at 0x7f0540d86680>
+
+    @pytest.mark.parametrize('case', CASES, ids=[c['id'] for c in CASES])
+    def test_generated_case(case, roles, fixture, observe):
+        req = case['request']
+        path = case['path']
+        for name, value in req.get('path', {}).items():
+            path = path.replace('{' + name + '}', str(resolve(value, fixture)))
+        body = {k: resolve(v, fixture) for k, v in req['body'].items()} if 'body' in req else None
+        exp = case['expect']
+        before = fixture.snapshot()
+        status, resp = roles[case['actor']].call(case['method'], path, body=body, params=req.get('query') or None)
+        after = fixture.snapshot()
+        observe({'case': case['id'], 'technique': case['technique'], 'value': case['value'], 'expected': exp.get('status'),
+                 'status': status, 'error': error_detail(resp) if status >= 400 else None,
+                 'read_back_welcome': short(after[0]['Welcome'][0]) + [after[0]['Welcome'][1]]})
+        assert status == exp['status'], f"{case['id']}: {short(error_detail(resp), 200)}"
+        if 'error' in exp:
+            assert exp['error'] in error_detail(resp), error_detail(resp)
+        if exp.get('unchanged'):
+            assert after == before, 'a refused request changes nothing'
+        if case['method'] == 'PATCH' and status == 200:
+            target, state = fixture.text_state('Welcome')
+>           assert (target, state) == (expand(exp['target']), exp['state']), 'persisted text and state'
+E           AssertionError: persisted text and state
+E           assert (['GGGGGGGGGG...GGGGGGG'], 11) == (['GGGGGGGGGG...GGGGGGG'], 20)
+E             
+E             At index 1 diff: 11 != 20
+E             Use -v to get more diff
+
+tests/team/api/test_generated_cases.py:58: AssertionError
+____ test_generated_case[unit_patch:body.target[0]:BVA:length-check-at=30] _____
+
+case = {'actor': 'translator', 'expect': {'state': 20, 'status': 200, 'target': ['GGGGGGGGGGGGGGGGGGGGGGGGGGGGGG']}, 'id': 'unit_patch:body.target[0]:BVA:length-check-at=30', 'input': 'target[0]', ...}
+roles = {'translator': <conftest.Client object at 0x7f054104e7b0>, 'reviewer': <conftest.Client object at 0x7f0540ca07d0>, 'outsider': <conftest.Client object at 0x7f0540ca0f50>, 'anonymous': <conftest.Client object at 0x7f0540ea5940>, ...}
+fixture = <conftest.Fixture object at 0x7f0540ca1e50>
+observe = <built-in method append of list object at 0x7f0540e30e80>
+
+    @pytest.mark.parametrize('case', CASES, ids=[c['id'] for c in CASES])
+    def test_generated_case(case, roles, fixture, observe):
+        req = case['request']
+        path = case['path']
+        for name, value in req.get('path', {}).items():
+            path = path.replace('{' + name + '}', str(resolve(value, fixture)))
+        body = {k: resolve(v, fixture) for k, v in req['body'].items()} if 'body' in req else None
+        exp = case['expect']
+        before = fixture.snapshot()
+        status, resp = roles[case['actor']].call(case['method'], path, body=body, params=req.get('query') or None)
+        after = fixture.snapshot()
+        observe({'case': case['id'], 'technique': case['technique'], 'value': case['value'], 'expected': exp.get('status'),
+                 'status': status, 'error': error_detail(resp) if status >= 400 else None,
+                 'read_back_welcome': short(after[0]['Welcome'][0]) + [after[0]['Welcome'][1]]})
+        assert status == exp['status'], f"{case['id']}: {short(error_detail(resp), 200)}"
+        if 'error' in exp:
+            assert exp['error'] in error_detail(resp), error_detail(resp)
+        if exp.get('unchanged'):
+            assert after == before, 'a refused request changes nothing'
+        if case['method'] == 'PATCH' and status == 200:
+            target, state = fixture.text_state('Welcome')
+>           assert (target, state) == (expand(exp['target']), exp['state']), 'persisted text and state'
+E           AssertionError: persisted text and state
+E           assert (['GGGGGGGGGG...GGGGGGG'], 11) == (['GGGGGGGGGG...GGGGGGG'], 20)
+E             
+E             At index 1 diff: 11 != 20
+E             Use -v to get more diff
+
+tests/team/api/test_generated_cases.py:58: AssertionError
+__ test_generated_case[unit_patch:body.target[0]:BVA:length-hard-below=1299] ___
+
+case = {'actor': 'translator', 'expect': {'state': 11, 'status': 200, 'target': [{'$repeat': 'G', 'count': 1299}]}, 'id': 'unit_patch:body.target[0]:BVA:length-hard-below=1299', 'input': 'target[0]', ...}
+roles = {'translator': <conftest.Client object at 0x7f054104e7b0>, 'reviewer': <conftest.Client object at 0x7f0540ca07d0>, 'outsider': <conftest.Client object at 0x7f0540ca0f50>, 'anonymous': <conftest.Client object at 0x7f0540ea5940>, ...}
+fixture = <conftest.Fixture object at 0x7f0540ea7230>
+observe = <built-in method append of list object at 0x7f0540fd6700>
+
+    @pytest.mark.parametrize('case', CASES, ids=[c['id'] for c in CASES])
+    def test_generated_case(case, roles, fixture, observe):
+        req = case['request']
+        path = case['path']
+        for name, value in req.get('path', {}).items():
+            path = path.replace('{' + name + '}', str(resolve(value, fixture)))
+        body = {k: resolve(v, fixture) for k, v in req['body'].items()} if 'body' in req else None
+        exp = case['expect']
+        before = fixture.snapshot()
+        status, resp = roles[case['actor']].call(case['method'], path, body=body, params=req.get('query') or None)
+        after = fixture.snapshot()
+        observe({'case': case['id'], 'technique': case['technique'], 'value': case['value'], 'expected': exp.get('status'),
+                 'status': status, 'error': error_detail(resp) if status >= 400 else None,
+                 'read_back_welcome': short(after[0]['Welcome'][0]) + [after[0]['Welcome'][1]]})
+>       assert status == exp['status'], f"{case['id']}: {short(error_detail(resp), 200)}"
+E       AssertionError: unit_patch:body.target[0]:BVA:length-hard-below=1299: target: Translation text too long!
+E       assert 400 == 200
+
+tests/team/api/test_generated_cases.py:51: AssertionError
+____ test_generated_case[unit_patch:body.target[0]:BVA:length-hard-at=1300] ____
+
+case = {'actor': 'translator', 'expect': {'state': 11, 'status': 200, 'target': [{'$repeat': 'G', 'count': 1300}]}, 'id': 'unit_patch:body.target[0]:BVA:length-hard-at=1300', 'input': 'target[0]', ...}
+roles = {'translator': <conftest.Client object at 0x7f054104e7b0>, 'reviewer': <conftest.Client object at 0x7f0540ca07d0>, 'outsider': <conftest.Client object at 0x7f0540ca0f50>, 'anonymous': <conftest.Client object at 0x7f0540ea5940>, ...}
+fixture = <conftest.Fixture object at 0x7f0540ea76f0>
+observe = <built-in method append of list object at 0x7f0540e32b00>
+
+    @pytest.mark.parametrize('case', CASES, ids=[c['id'] for c in CASES])
+    def test_generated_case(case, roles, fixture, observe):
+        req = case['request']
+        path = case['path']
+        for name, value in req.get('path', {}).items():
+            path = path.replace('{' + name + '}', str(resolve(value, fixture)))
+        body = {k: resolve(v, fixture) for k, v in req['body'].items()} if 'body' in req else None
+        exp = case['expect']
+        before = fixture.snapshot()
+        status, resp = roles[case['actor']].call(case['method'], path, body=body, params=req.get('query') or None)
+        after = fixture.snapshot()
+        observe({'case': case['id'], 'technique': case['technique'], 'value': case['value'], 'expected': exp.get('status'),
+                 'status': status, 'error': error_detail(resp) if status >= 400 else None,
+                 'read_back_welcome': short(after[0]['Welcome'][0]) + [after[0]['Welcome'][1]]})
+>       assert status == exp['status'], f"{case['id']}: {short(error_detail(resp), 200)}"
+E       AssertionError: unit_patch:body.target[0]:BVA:length-hard-at=1300: target: Translation text too long!
+E       assert 400 == 200
+
+tests/team/api/test_generated_cases.py:51: AssertionError
+____________ test_generated_case[unit_patch:body.state:EP:enum-12] _____________
+
+case = {'actor': 'translator', 'expect': {'state': 12, 'status': 200, 'target': ['Bienvenido']}, 'id': 'unit_patch:body.state:EP:enum-12', 'input': 'state', ...}
+roles = {'translator': <conftest.Client object at 0x7f054104e7b0>, 'reviewer': <conftest.Client object at 0x7f0540ca07d0>, 'outsider': <conftest.Client object at 0x7f0540ca0f50>, 'anonymous': <conftest.Client object at 0x7f0540ea5940>, ...}
+fixture = <conftest.Fixture object at 0x7f0540f52690>
+observe = <built-in method append of list object at 0x7f0540c92c00>
+
+    @pytest.mark.parametrize('case', CASES, ids=[c['id'] for c in CASES])
+    def test_generated_case(case, roles, fixture, observe):
+        req = case['request']
+        path = case['path']
+        for name, value in req.get('path', {}).items():
+            path = path.replace('{' + name + '}', str(resolve(value, fixture)))
+        body = {k: resolve(v, fixture) for k, v in req['body'].items()} if 'body' in req else None
+        exp = case['expect']
+        before = fixture.snapshot()
+        status, resp = roles[case['actor']].call(case['method'], path, body=body, params=req.get('query') or None)
+        after = fixture.snapshot()
+        observe({'case': case['id'], 'technique': case['technique'], 'value': case['value'], 'expected': exp.get('status'),
+                 'status': status, 'error': error_detail(resp) if status >= 400 else None,
+                 'read_back_welcome': short(after[0]['Welcome'][0]) + [after[0]['Welcome'][1]]})
+>       assert status == exp['status'], f"{case['id']}: {short(error_detail(resp), 200)}"
+E       AssertionError: unit_patch:body.state:EP:enum-12: state: This state cannot be set manually.
+E       assert 400 == 200
+
+tests/team/api/test_generated_cases.py:51: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+throttled requests retried: 0 baseline after session: OK
+==================================== PASSES ====================================
+----------------- generated xml file: /work/out/api/junit.xml ------------------
+=========================== short test summary info ============================
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.target[0]:BVA:length-check-above=31]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.target[0]:BVA:length-hard-above=1301]
+FAILED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.target[0]:BVA:length-check-below=29]
+FAILED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.target[0]:BVA:length-check-at=30]
+FAILED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.target[0]:BVA:length-hard-below=1299]
+FAILED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.target[0]:BVA:length-hard-at=1300]
+FAILED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.state:EP:enum-12]
+================= 5 failed, 2 passed, 163 deselected in 7.32s ==================

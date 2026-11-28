@@ -101,9 +101,12 @@ for c in rows(all_docs['test-basis.md'], r'F\d\d'):
     if source.get(c[0]) != c[3]:
         problems.append(f'test-basis.md {c[0]}: lines {c[3]} but source says {source.get(c[0])}')
 
-# 5. no claimed results without tests
-if re.search(r'\| (PASSED|FULLY VERIFIED|PARTIALLY TESTED) \|$', trace, re.M):
-    problems.append('traceability.md claims a test status other than NOT TESTED')
+# 5. no requirement may be FULLY VERIFIED while a mandatory test level has not run (update when Phases 04-05 report)
+if re.search(r'\| (PASSED|FULLY VERIFIED) \|$', trace, re.M):
+    problems.append('traceability.md claims FULLY VERIFIED/PASSED before all mandatory test levels have run')
+for line in trace.splitlines():
+    if line.startswith('| FR-') and not re.search(r'\| (NOT TESTED|PARTIALLY TESTED) \|$', line):
+        problems.append(f'traceability.md: unexpected status in {line[:20]}')
 
 # 6. local Markdown links
 for name, text in all_docs.items():

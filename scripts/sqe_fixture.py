@@ -21,6 +21,7 @@ import subprocess
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import uuid
 import zipfile
@@ -46,7 +47,9 @@ STRINGS = {
     'Account settings': 'BR-03 protection of approved strings',
     'Invalid input': 'BR-04 text/state combinations',
 }
-USERS = {'sqe_translator': ('SQE Translator', 'Translate'), 'sqe_reviewer': ('SQE Reviewer', 'Review')}
+# username -> (full name, project team); sqe_outsider is a signed-in user in NO project team (FR-06, assumption A-04)
+USERS = {'sqe_translator': ('SQE Translator', 'Translate'), 'sqe_reviewer': ('SQE Reviewer', 'Review'),
+         'sqe_outsider': ('SQE Outsider', None)}
 
 
 # ------------------------------------------------------------------ helpers
@@ -123,6 +126,9 @@ class Api:
             _, page = self.get(url, expect=200)
             out += page['results']
             url = page.get('next')
+            if url:   # Weblate builds 'next' from its site domain; keep requests on the configured base URL
+                parts = urllib.parse.urlsplit(url)
+                url = parts.path + ('?' + parts.query if parts.query else '')
         return out
 
 
@@ -247,13 +253,13 @@ def project_teams(a):
 def ensure_teams(a, log):
     teams = project_teams(a)
     for username, (_, team) in USERS.items():
-        if team not in teams:
+        if team is not None and team not in teams:
             raise RuntimeError(f'project team "{team}" not found (expected for a private project)')
         _, u = a.get(f'/api/users/{username}/', expect=200)
         groups = set(u.get('groups', []))
-        wanted = teams[team]['url']
+        wanted = teams[team]['url'] if team else None
         others = {t['url'] for name, t in teams.items() if name != team} & groups
-        if wanted not in groups:
+        if wanted and wanted not in groups:
             a.call('POST', f'/api/users/{username}/groups/', body={'group_id': teams[team]['id']}, expect=200)
             log.append(f'user {username}: added to project team {team}')
         for url in others:
@@ -282,6 +288,16 @@ def reset_units(a, log):
     if a.get(component_path() + 'repository/', expect=200)[1].get('needs_commit'):
         a.call('POST', component_path() + 'repository/', body={'operation': 'commit'}, expect=200)
         log.append('component: pending changes committed to the PO file')
+
+
+def restore_api(a, log, units_too=True):
+    """Everything reset needs except users and passwords: project and component settings, team membership,
+    unit text and state, pending file writes. REST API only, so API tests can call it without Docker access."""
+    ensure_project(a, log)
+    ensure_component(a, log)
+    ensure_teams(a, log)
+    if units_too:
+        reset_units(a, log)
 
 
 def file_translations(a):
@@ -327,7 +343,7 @@ def at_baseline(s):
         if f'max-length:{MAX_LENGTH}' not in (u['flags'] or ''):
             problems.append(f"unit {src!r} flags {u['flags']!r}")
     for username, (_, team) in USERS.items():
-        if s['team_membership'][username] != [team]:
+        if s['team_membership'][username] != ([team] if team else []):
             problems.append(f"{username} teams {s['team_membership'][username]}")
     if s['repository_needs_commit']:
         problems.append('pending changes not yet written to the PO file')
@@ -344,11 +360,7 @@ def main(cmd):
         raise SystemExit('no local/sqe-accounts.env: run seed first')
     a = Api(acc['ADMIN_TOKEN'])
     if cmd in ('seed', 'reset'):
-        ensure_project(a, log)
-        ensure_component(a, log)
-        ensure_teams(a, log)
-        if cmd == 'reset':
-            reset_units(a, log)
+        restore_api(a, log, units_too=(cmd == 'reset'))
         print('\n'.join(log) or f'{cmd}: nothing to change')
     s = state(a)
     problems = at_baseline(s)

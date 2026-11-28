@@ -1,0 +1,7 @@
+translator PUT {"target": ["Bienvenido"], "state": 20}                        -> 400 {"type": "validation_error", "errors": [{"code": "required", "detail": "This field is required.", "attr": "labels"}]}
+translator PUT {"target": ["Bienvenido"], "state": 20, "labels": []}          -> 403 {"type": "client_error", "errors": [{"code": "permission_denied", "detail": "Source strings properties can be set only on source strings", "attr": nul
+reviewer   PUT {"target": ["Bienvenido"], "state": 20}                        -> 400 {"type": "validation_error", "errors": [{"code": "required", "detail": "This field is required.", "attr": "labels"}]}
+reviewer   PUT {"target": ["Bienvenido"], "state": 20, "labels": []}          -> 403 {"type": "client_error", "errors": [{"code": "permission_denied", "detail": "Source strings properties can be set only on source strings", "attr": nul
+admin      PUT {"target": ["Bienvenido"], "state": 20}                        -> 400 {"type": "validation_error", "errors": [{"code": "required", "detail": "This field is required.", "attr": "labels"}]}
+admin      PUT {"target": ["Bienvenido"], "state": 20, "labels": []}          -> 403 {"type": "client_error", "errors": [{"code": "permission_denied", "detail": "Source strings properties can be set only on source strings", "attr": nul
+baseline: OK

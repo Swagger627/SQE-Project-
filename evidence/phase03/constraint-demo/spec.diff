@@ -1,0 +1,19 @@
+4c4
+<   "title": "SQE focused spec: Weblate 2026.11.2 translation-unit API (W1/W2)",
+---
+>   "title": "SQE focused spec: Weblate 2026.11.2 translation-unit API (W1/W2) [DEMO: C1 N 20->30, C2 state 12 manual]",
+326a327
+>             12,
+334,335c335
+<             11,
+<             12
+---
+>             11
+341c341
+<            "maxLength": 1200,
+---
+>            "maxLength": 1300,
+345c345
+<            "x-sqe-check-maxLength": 20,
+---
+>            "x-sqe-check-maxLength": 30,

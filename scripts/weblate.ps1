@@ -8,8 +8,14 @@ SQE Weblate environment wrapper (run from the repository root in PowerShell).
   ./scripts/weblate.ps1 verify   check the fixture is at its baseline (exit 1 if not)
   ./scripts/weblate.ps1 reset    restore the SQE fixture to its baseline, then verify
   ./scripts/weblate.ps1 down     stop the stack (data is kept)
+  ./scripts/weblate.ps1 test-api [-PytestArgs '...']
+                                 run tests/team/api in the test image (built if missing) against the running stack;
+                                 JUnit to out/api/junit.xml
 #>
-param([Parameter(Mandatory)][ValidateSet('init', 'up', 'health', 'seed', 'verify', 'reset', 'down')][string]$Command)
+param(
+    [Parameter(Mandatory)][ValidateSet('init', 'up', 'health', 'seed', 'verify', 'reset', 'down', 'test-api')][string]$Command,
+    [string]$PytestArgs = ''
+)
 # Not 'Stop': Windows PowerShell 5.1 turns docker's progress output on stderr into errors; exit codes are checked instead.
 $ErrorActionPreference = 'Continue'
 $repo = (Resolve-Path "$PSScriptRoot/..").Path
@@ -48,6 +54,20 @@ switch ($Command) {
         if (Test-Api) { 'API http://127.0.0.1:8080/api/ -> 200' } else { 'API http://127.0.0.1:8080/api/ -> NOT REACHABLE'; exit 1 }
     }
     'down' { docker compose -f $compose stop }
+    'test-api' {
+        $image = 'sqe-weblate-test:2026.11.2'
+        docker image inspect $image *> $null
+        if ($LASTEXITCODE -ne 0) {
+            docker build -t $image (Join-Path $repo 'docker/test') 2>&1 | ForEach-Object { "$_" }
+            if ($LASTEXITCODE -ne 0) { throw "test image build failed" }
+        }
+        New-Item -ItemType Directory -Force (Join-Path $repo 'out/api') | Out-Null
+        $cmd = "/app/venv/bin/python -m pytest -c tests/team/api/pytest.ini -p no:cacheprovider --junitxml=out/api/junit.xml -rA $PytestArgs tests/team/api"
+        # SQE_CASES_FILE (optional, repository-relative) runs another generated case file, e.g. the constraint demo
+        docker run --rm --network sqe-weblate_default -v "${repo}:/work" -w /work `
+            -e SQE_WEBLATE_URL=http://weblate:8080 -e PYTHONDONTWRITEBYTECODE=1 -e "SQE_CASES_FILE=$env:SQE_CASES_FILE" $image sh -c $cmd
+        exit $LASTEXITCODE
+    }
     default {
         python -I -B (Join-Path $repo 'scripts/sqe_fixture.py') $Command
         exit $LASTEXITCODE

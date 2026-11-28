@@ -44,7 +44,10 @@ Requires Docker Desktop and Python 3.12+ (standard library only).
 ./scripts/weblate.ps1 verify   # check the fixture baseline
 ./scripts/weblate.ps1 reset    # restore the fixture baseline between test runs
 ./scripts/weblate.ps1 health   # container and API status
+./scripts/weblate.ps1 test-api # run the API tests (pytest in the pinned test image)
+python tests/team/api/generate_cases.py   # regenerate EP/BVA cases from the focused OpenAPI spec
 ./scripts/weblate.ps1 down     # stop (data is kept)
+./scripts/switch-student.ps1 2 # select the student doing the work (1, 2 or 3; docs/environment.md section 9)
 python scripts/verify_upstream.py --online   # check upstream/weblate is unmodified
 ```
 
@@ -57,7 +60,9 @@ committed. More detail: [docs/environment.md](docs/environment.md).
 |---|---|
 | `upstream/weblate/` | Pinned Weblate source (unmodified), `upstream/BASELINE.md`, `upstream/MANIFEST.txt` |
 | `deploy/weblate/` | Docker Compose file and settings template for the local stack |
-| `scripts/` | `weblate.ps1` (wrapper), `sqe_fixture.py` (seed/verify/reset), `verify_upstream.py`, `source_inventory.py` (function inventory), `check_docs.py` (document consistency checks) |
+| `docker/test/` | Test image (the pinned Weblate image plus pinned test tools) |
+| `tests/team/api/` | API tests, focused OpenAPI spec, generator, generated cases, constraint demo, coverage report |
+| `scripts/` | `weblate.ps1` (wrapper), `switch-student.ps1` (selects the student's GitHub account and Git author), `sqe_fixture.py` (seed/verify/reset), `verify_upstream.py`, `source_inventory.py` (function inventory), `check_docs.py` (document consistency checks) |
 | `docs/` | Project documentation |
 | `evidence/` | Saved outputs of each phase |
 | `local/` | Git-ignored: secrets, accounts, scratch |
@@ -68,7 +73,7 @@ committed. More detail: [docs/environment.md](docs/environment.md).
 |---|---|
 | Static analysis, white-box testing, mutation, CI | Student 1 (Faseeh) |
 | API testing and test-data generation | Student 2 (Mughees Hiader) |
-| Use cases, usability, accessibility, security, performance | Student 3 |
+| Use cases, usability, accessibility, security, performance | Student 3 (Mazhar) |
 | Test management | Shared |
 
 ## History

@@ -46,15 +46,22 @@ Phase 01B probes do not change a status.
   - synthetic test passwords rotated (see environment.md §6);
   - Phase 02 documents drafted and audited. The audit enlarged the white-box scope from 17 to 22 functions
     (F19, F22 and three helpers hold W1/W2 rules); PJ-01 raised to 16; E02 raised to 33 hours.
-- **Hours:** NOT RECORDED for Phases 01-02. The effort log in `estimation.md` starts now.
-- **Defects:** none confirmed. Observations OBS-01 to OBS-09 await triage.
-- **GQM-01:** 0 / 12 (0%). **GQM-02:** not measurable yet (no confirmed defects; KLOC fixed in Phase 03).
+  - Phase 03 (API testing and test-data generation, owner Student 2): pinned test image, `test-api` command,
+    `sqe_outsider`, 4 API test modules, focused OpenAPI spec, generator (77 cases), two-constraint demonstration,
+    coverage inventory. Final run: **178 passed, 2 xfailed (DC-01), 0 failed** (`evidence/phase03/`).
+    Reviewed and approved by Student 2; committed locally under his identity (not pushed). Review run 7 repeated
+    the result.
+- **Hours:** NOT RECORDED for Phases 01-03. The effort log in `estimation.md` has no logged sessions yet.
+- **Defects:** 1 reproduced defect candidate, **DC-01** (PUT cannot update a translation unit). Its GitHub Issue
+  awaits team triage. Observations OBS-01 and OBS-03 to OBS-11 await triage; OBS-02 is closed (not a weakness).
+- **GQM-01:** 0 / 12 FULLY VERIFIED (0%); 12 / 12 PARTIALLY TESTED (API level passed). **GQM-02:** not measurable
+  yet (KLOC denominator fixed with the white-box phase; DC-01 not yet confirmed by triage).
   **GQM-03:** undefined (nothing closed).
 - **Risks changed:** first assessment (risk-register.md).
 - **Blockers:** the topic-change registration is still to be confirmed with the instructor (PJ-04).
 - **Control actions:** start the white-box test image first (PJ-01); Student 2 supports the API-level unit tests;
   record hours per session (PJ-05).
-- **Next:** Phase 03 (test image, white-box, OpenAPI spec, use-case specs).
+- **Next:** Student 2 reviews Phase 03; triage DC-01; Phase 04 (white-box tests in the test image).
 
 ## 4. Defect triage policy
 

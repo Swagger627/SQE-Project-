@@ -82,3 +82,16 @@ Observations OBS-xx stay observations until triage confirms a defect ([progress-
 **Depth for High risks (D3).** Every combination in the relevant decision table; boundaries on both sides of
 every limit; read-back after success **and** refusal; UI and API both; mutation operators aimed at the rule;
 the risk is closed only by an exit criterion ([release-criteria.md](release-criteria.md)).
+
+## 5. Status after Phase 03 (API level; scores unchanged until all levels have run)
+
+| ID | API-level evidence (run 6, `evidence/phase03/`) | Still open |
+|---|---|---|
+| PR-01 | DT-01 R1-R4, W2-03/04, D01/D04/D05/D08: every unauthorised or misconfigured approval refused (400), unchanged | MC/DC unit tests; Playwright access checks |
+| PR-02 | DT-02 R1-R8, W2-06 (5 variants, all 403), D06: no translator change to an approved unit succeeded | MCC/MC/DC on F18; Playwright UC-05 including a forced POST |
+| PR-03 | DT-03 (18 cells), generated `state` (12 classes) and `target` classes: no invalid text/state combination stored | Unit tests including the OBS-01 branch |
+| PR-04 | BVA 19/20/21 and 1199/1200/1201, DT-04 R1-R4: both limits behave as specified | Unit tests F12-F16; mutation CMO-1 |
+| PR-05 | Response state always equals stored state (OBS-02 closed); new weaknesses OBS-10 (lenient inputs) and DC-01 (PUT unusable on translation units) | Triage of DC-01 and OBS-10; Playwright UI/API comparison |
+| PR-06 | W1-05, W2-08: repeated saves and approvals add no change entry and no unit | - |
+| PR-08 | FR-12 control and stale-editor tests at HTTP level: stale save refused, reviewer's state kept | Playwright two-context flow; unit tests F10, F11 |
+| PJ-02, PJ-03 | Throttling (HTTP 429) appeared after about 5,000 admin requests in an hour (OBS-11). Mitigated by lighter restores and an admin-only limit override | CI needs the same override, or fewer setup requests |

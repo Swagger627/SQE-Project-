@@ -1,0 +1,431 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SQE focused spec: Weblate 2026.11.2 translation-unit API (W1/W2) [DEMO: C1 N 20->30, C2 state 12 manual]",
+    "version": "1.0",
+    "description": "The four operations W1 and W2 use, taken from GET /api/schema/ of the pinned instance (OpenAPI 3.1.1) and extended with x-sqe- constraints that the official schema does not express. Every x-sqe- value cites the pinned source or the Phase 03 probe (evidence/phase03/01_probe_api_inputs.txt). Generator: tests/team/api/generate_cases.py.",
+    "x-sqe-schema-differences": [
+      "target items: the official schema has no length limit; the server applies the max-length check (N) and the hard limit 10 * (N + 100) (S/trans/validators.py L58-90, S/checks/chars.py L569-573)",
+      "state: the official StringStateEnum lists 0, 10, 11, 12, 20, 30, 100, but only 0, 10, 20, 30 may be written (S/api/views.py L4875-4884) (OBS-09)",
+      "q: accepted by the units list (S/api/views.py, translation 'units' action) but missing from the official schema (OBS-08)",
+      "page_size: the official schema gives no bounds; StandardPagination clamps to max_page_size 1000 and ignores invalid values (S/api/pagination.py L11-14)"
+    ]
+  },
+  "paths": {
+    "/api/units/{id}/": {
+      "patch": {
+        "operationId": "unit_patch",
+        "summary": "W1/W2 write: save text and state of one unit",
+        "x-sqe-actor": "translator",
+        "x-sqe-requirement": "FR-01, FR-04",
+        "x-sqe-valid-request": {
+          "path": {
+            "id": "$unit:Welcome"
+          },
+          "body": {
+            "target": [
+              "Bienvenido"
+            ],
+            "state": 20
+          }
+        },
+        "x-sqe-valid-expect": {
+          "status": 200,
+          "state": 20,
+          "target": [
+            "Bienvenido"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "x-sqe-valid-example": "$unit:Welcome",
+              "x-sqe-nonexistent": 999999999,
+              "x-sqe-source": "DRF lookup: unknown or non-integer id -> 404 (probe)"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "target": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "x-sqe-requirement": "FR-01, FR-02, FR-03",
+                    "x-sqe-rule": "BR-01, BR-04",
+                    "x-sqe-source": "S/api/serializers.py L4263-4272; plural count: S/trans/models/unit.py L2359-2379 via S/api/views.py L4864-4867",
+                    "x-sqe-expect": {
+                      "omitted": {
+                        "status": 400,
+                        "error": "target: Number of plurals does not match"
+                      },
+                      "null": {
+                        "status": 400,
+                        "error": "target: This field may not be null."
+                      },
+                      "wrong-type": {
+                        "value": "Bienvenido",
+                        "status": 400,
+                        "error": "target: Expected a list of items"
+                      },
+                      "items-below-min": {
+                        "status": 400,
+                        "error": "target: Number of plurals does not match"
+                      },
+                      "items-above-max": {
+                        "status": 400,
+                        "error": "target: Number of plurals does not match"
+                      }
+                    },
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1300,
+                      "x-sqe-check-maxLength": 30,
+                      "x-sqe-hard-limit-formula": "10 * (check + 100)",
+                      "x-sqe-check-exceeded-state": 11,
+                      "x-sqe-lenient-types": {
+                        "integer-item": {
+                          "value": 123,
+                          "expect": {
+                            "status": 200,
+                            "state": 20,
+                            "target": [
+                              "123"
+                            ]
+                          }
+                        }
+                      },
+                      "x-sqe-expect": {
+                        "below-minLength": {
+                          "status": 400,
+                          "error": "target.0: This field may not be blank."
+                        },
+                        "above-maxLength": {
+                          "status": 400,
+                          "error": "target: Translation text too long!"
+                        }
+                      },
+                      "x-sqe-source": "check at N: fixture flag max-length:20 (PO file) + enforced check (component); hard limit: S/trans/validators.py L58-66"
+                    }
+                  },
+                  "state": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      10,
+                      11,
+                      12,
+                      20,
+                      30,
+                      100
+                    ],
+                    "x-sqe-requirement": "FR-04, FR-08, FR-09",
+                    "x-sqe-rule": "BR-02, BR-04",
+                    "x-sqe-state-rules": {
+                      "manual": [
+                        0,
+                        10,
+                        12,
+                        20,
+                        30
+                      ],
+                      "system-only": [
+                        11
+                      ],
+                      "empty-text-only": [
+                        0
+                      ],
+                      "needs-review-permission": [
+                        30
+                      ]
+                    },
+                    "x-sqe-messages": {
+                      "system-only": "state: This state cannot be set manually.",
+                      "not-manual": "state: Invalid state",
+                      "empty-text-only": "state: Can not use empty state with non empty target",
+                      "needs-review-permission": "state: You do not have permission to approve translations."
+                    },
+                    "x-sqe-expect": {
+                      "omitted": {
+                        "status": 400,
+                        "error": "Please provide both state and target for a partial update"
+                      },
+                      "null": {
+                        "status": 400,
+                        "error": "state: This field may not be null."
+                      },
+                      "wrong-type": {
+                        "value": "abc",
+                        "status": 400,
+                        "error": "state: \"abc\" is not a valid choice."
+                      },
+                      "not-in-enum": {
+                        "value": 5,
+                        "status": 400,
+                        "error": "state: \"5\" is not a valid choice."
+                      }
+                    },
+                    "x-sqe-lenient-types": {
+                      "numeric-string": {
+                        "value": "20",
+                        "expect": {
+                          "status": 200,
+                          "state": 20
+                        }
+                      }
+                    },
+                    "x-sqe-source": "S/api/views.py L4871-4903; actor translator lacks unit.review (BR-02)"
+                  },
+                  "explanation": {
+                    "type": "string",
+                    "x-sqe-requirement": "FR-01",
+                    "x-sqe-valid-example": "SQE note",
+                    "x-sqe-expect": {
+                      "provided": {
+                        "status": 403,
+                        "error": "Source strings properties can be set only on source strings"
+                      }
+                    },
+                    "x-sqe-source": "S/api/views.py L4852-4857: source-unit field; our unit is a translation unit"
+                  },
+                  "labels": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "x-sqe-requirement": "FR-01",
+                    "x-sqe-valid-example": [],
+                    "x-sqe-expect": {
+                      "provided": {
+                        "status": 403,
+                        "error": "Source strings properties can be set only on source strings"
+                      }
+                    },
+                    "x-sqe-source": "S/api/views.py L4852-4857"
+                  },
+                  "extra_flags": {
+                    "type": "string",
+                    "x-sqe-requirement": "FR-06",
+                    "x-sqe-valid-example": "max-length:30",
+                    "x-sqe-expect": {
+                      "provided": {
+                        "status": 403,
+                        "error": "You do not have permission to edit string flags."
+                      }
+                    },
+                    "x-sqe-source": "S/api/views.py L4859-4862: needs meta:unit.flag, which the Translate role lacks"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "unit_get",
+        "summary": "W2 read-back of one unit",
+        "x-sqe-actor": "reviewer",
+        "x-sqe-requirement": "FR-07",
+        "x-sqe-valid-request": {
+          "path": {
+            "id": "$unit:Welcome"
+          }
+        },
+        "x-sqe-valid-expect": {
+          "status": 200,
+          "state": 0,
+          "target": [
+            ""
+          ]
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "x-sqe-valid-example": "$unit:Welcome",
+              "x-sqe-nonexistent": 999999999
+            }
+          }
+        ]
+      }
+    },
+    "/api/translations/{project}/{component}/{language}/units/": {
+      "get": {
+        "operationId": "units_list",
+        "summary": "W2 finds units to review (list, filter, pages)",
+        "x-sqe-actor": "reviewer",
+        "x-sqe-requirement": "FR-07",
+        "x-sqe-runtime": {
+          "units_total": 5,
+          "default_page_size": 50
+        },
+        "x-sqe-valid-request": {
+          "path": {
+            "project": "sqe-translation-test",
+            "component": "sqe-interface-strings",
+            "language": "es"
+          },
+          "query": {}
+        },
+        "x-sqe-valid-expect": {
+          "status": 200,
+          "count": 5
+        },
+        "parameters": [
+          {
+            "name": "project",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "x-sqe-valid-example": "sqe-translation-test",
+              "x-sqe-nonexistent": "sqe-missing"
+            }
+          },
+          {
+            "name": "component",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "x-sqe-valid-example": "sqe-interface-strings",
+              "x-sqe-nonexistent": "sqe-missing"
+            }
+          },
+          {
+            "name": "language",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "x-sqe-valid-example": "es",
+              "x-sqe-nonexistent": "xx"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "x-sqe-maximum-runtime": "ceil(units_total / default_page_size)",
+              "x-sqe-invalid-status": 404,
+              "x-sqe-source": "DRF PageNumberPagination: invalid or out-of-range page -> 404 'Invalid page.'"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000,
+              "x-sqe-lenient": "values below 1 or not integers are ignored (default page size); values above 1000 are clamped to 1000 (S/api/pagination.py L11-14, DRF)",
+              "x-sqe-source": "S/api/pagination.py L11-14"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "x-sqe-undocumented": true,
+              "x-sqe-partitions": [
+                {
+                  "label": "valid-state-filter-match",
+                  "value": "state:empty",
+                  "expect": {
+                    "status": 200,
+                    "count": 5
+                  }
+                },
+                {
+                  "label": "valid-state-filter-no-match",
+                  "value": "state:translated",
+                  "expect": {
+                    "status": 200,
+                    "count": 0
+                  }
+                },
+                {
+                  "label": "invalid-query-syntax",
+                  "value": "state:==",
+                  "expect": {
+                    "status": 400,
+                    "error": "q: Could not parse query string"
+                  }
+                }
+              ],
+              "x-sqe-source": "S/api/views.py translation units action: parse_query -> 400 on SearchQueryError"
+            }
+          }
+        ]
+      }
+    },
+    "/api/translations/{project}/{component}/{language}/": {
+      "get": {
+        "operationId": "translation_get",
+        "summary": "Translation statistics read-back",
+        "x-sqe-actor": "reviewer",
+        "x-sqe-requirement": "FR-07",
+        "x-sqe-valid-request": {
+          "path": {
+            "project": "sqe-translation-test",
+            "component": "sqe-interface-strings",
+            "language": "es"
+          }
+        },
+        "x-sqe-valid-expect": {
+          "status": 200
+        },
+        "parameters": [
+          {
+            "name": "project",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "x-sqe-valid-example": "sqe-translation-test",
+              "x-sqe-nonexistent": "sqe-missing"
+            }
+          },
+          {
+            "name": "component",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "x-sqe-valid-example": "sqe-interface-strings",
+              "x-sqe-nonexistent": "sqe-missing"
+            }
+          },
+          {
+            "name": "language",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "x-sqe-valid-example": "es",
+              "x-sqe-nonexistent": "xx"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

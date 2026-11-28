@@ -1,4 +1,10 @@
-# Test design (all items PLANNED)
+# Test design
+
+**Status after Phase 03 (API level):** §1 DT-01 to DT-04, §3 transitions, and the §4/§5 inventories executed and
+passed through the API (`tests/team/api/`; results `evidence/phase03/08_api_coverage.md`, run 6: 178 passed, 2
+xfailed for DC-01). Test-ID mapping: API-DT0x-n = `test_api_dt0x_*[Rn…]` (DT-03 by cell, e.g. `[10-text]`);
+API-ST-Txx/Dxx = `test_api_st_allowed[Txx]` / `test_api_st_disallowed[Dxx]`. Unit-level (UT-*), MCC/MC/DC and
+Playwright items below remain PLANNED.
 
 Design artifacts for Phases 03-05. Nothing here is an executed test unless it says *preliminary*, which means
 a Phase 01B probe (`evidence/phase01b/`), not a formal test. States are written by code: 0 Empty, 10 Needs
@@ -57,7 +63,7 @@ API-DT03-xx (one invalid value per test), UT-BR04-xx, UT-F22-NORM.
 |---|---|---|---|---|---|
 | R1 | T | - | - | any | saved, state 20 |
 | R2 | - | T | - | T | saved, **state 11**, failing check |
-| R3 | - | T | - | F | saved, state 20, failing (dismissable) check *(source only: enforced-check revert skipped; to confirm)* |
+| R3 | - | T | - | F | saved, state 20, failing (dismissable) `max-length` check *(confirmed in Phase 03)* |
 | R4 | - | - | T | any | **400** "Translation text too long!", unchanged |
 
 Test IDs: UT-BR01-xx, API-DT04-1…4. R3 needs the component's enforced checks turned off (fixture reset restores it).
@@ -136,12 +142,13 @@ API-ST-D01…D09. Every disallowed case asserts that text and state are unchange
 | `target[0]` length vs N (flag `max-length:20`) | 20 | 19 / 20 / 21 | 20 / 20 / **11** |
 | `target[0]` length vs H = 10·(N+100) | 1200 | 1199 / 1200 / 1201 | 11 / 11 / **400** |
 | `target[0]` length vs empty | 1 | 0 / 1 / 2 | 400 (state 20) or cleared (state 0) / 20 / 20 |
-| `target` item count (singular string) | 1 | 0 / 1 / 2 | 400 / 200 / 400 "Number of plurals does not match" *(to confirm)* |
+| `target` item count (singular string) | 1 | 0 / 1 / 2 | 400 / 200 / 400 "Number of plurals does not match" *(confirmed)* |
 | `state` neighbours of the allowed values | 0, 10, 20, 30 | -1/0/1 … 29/30/31 | only 0, 10, 20, 30 accepted; 11/12 manual refused (BR-04) |
-| `page_size` (`GET …/units/`, `StandardPagination`, max 1000) | 1, 1000 | 0/1/2, 999/1000/1001 | *to confirm* (DRF clamps at the maximum) |
+| `page_size` (`GET …/units/`, `StandardPagination`, max 1000) | 1, 1000 | 0/1/2, 999/1000/1001 | all 200; 0 is ignored (default size), 1 and 2 limit the page, 1001 is clamped (OBS-10) *(confirmed)* |
+| `page` (`GET …/units/`; 5 units, page size 50 → 1 page) | 1 (min = max) | 0 / 1 / 2 | 404 / 200 / 404 "Invalid page." *(confirmed)* |
 | `id` path | ≥ 1, existing | 0 / existing / non-existing | 404 / 200 / 404 |
 
-## 5. API input inventory (PLANNED; the generator reads our OpenAPI spec)
+## 5. API input inventory (executed in Phase 03; the generator reads `tests/team/api/openapi/sqe-units-api.json`)
 
 | Endpoint | Inputs (location: type) | Classes (EP) | Workflow |
 |---|---|---|---|
@@ -170,9 +177,9 @@ A2 is the keyboard test.
 
 ## 7. Role-access matrix (security; ≥ 4 decisions automated in Playwright)
 
-| Action | Translator | Reviewer | Non-member (`sqe_outsider`, planned) | Anonymous | Preliminary (API) |
+| Action | Translator | Reviewer | Non-member (`sqe_outsider`) | Anonymous | Preliminary (API) |
 |---|---|---|---|---|---|
-| View the SQE translation | allow | allow | deny (404) | deny (404) | translator 200, reviewer 200, anonymous 404 |
+| View the SQE translation | allow | allow | deny (404) | deny (404) | translator 200, reviewer 200, outsider 404, anonymous 404 (Phase 03) |
 | Save a translation (state 20) | allow | allow | deny | deny (401) | 200, 200, -, 401 |
 | Approve (state 30) | **deny** (400) | allow | deny | deny | 400 / 200 |
 | Change an approved unit | **deny** (403) | allow | deny | deny | 403 / 200 |

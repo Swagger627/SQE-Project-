@@ -7,7 +7,13 @@ The assignment's three required rule types are:
 - **decision with two or more Boolean conditions:** BR-02 and BR-03;
 - **change of state:** BR-03 and BR-04.
 
-Phase 01B results are **preliminary** (manual probes). Formal tests are PLANNED (see
+Phase 01B results are **preliminary** (manual probes). **Phase 03:** every rule has passing formal API tests:
+- BR-01: DT-04 and the generated BVA at N and H;
+- BR-02: DT-01;
+- BR-03: DT-02, W2-06/07, D06;
+- BR-04: DT-03, W1-04, the generated `state` and `target` classes.
+
+The evidence is in `evidence/phase03/`. The unit-level (white-box) and browser tests are still PLANNED (see
 [traceability.md](traceability.md)).
 
 ## BR-01 Translation length (boundary)

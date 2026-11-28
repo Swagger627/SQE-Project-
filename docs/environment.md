@@ -48,6 +48,8 @@ Settings that differ from the official `environment` file:
 | 5 | `./scripts/weblate.ps1 verify` | Checks the fixture is at its baseline. Exit code 1 if not. |
 | 6 | `./scripts/weblate.ps1 reset` | Restores the SQE fixture to its baseline, then verifies |
 | 7 | `./scripts/weblate.ps1 down` | Stops the stack. Data is kept. |
+| 8 | `./scripts/weblate.ps1 test-api [-PytestArgs '...']` | Runs `tests/team/api` in the test image (built from `docker/test/Dockerfile` if missing) on the stack's network; JUnit to `out/api/junit.xml`, observations to `out/api/observations.jsonl`. `$env:SQE_CASES_FILE` runs another generated case file. |
+| - | `python tests/team/api/generate_cases.py` | Regenerates `tests/team/api/generated/cases.json` from the focused spec |
 | - | `python scripts/verify_upstream.py --online` | Checks that `upstream/weblate` is unchanged (see `upstream/BASELINE.md`) |
 
 The web UI is at http://127.0.0.1:8080/. Accounts and API tokens are in the git-ignored
@@ -70,7 +72,7 @@ Baseline (checked by `verify`):
 | Project | `sqe-translation-test` (SQE Translation Test): `translation_review` on, `source_review` off, access control **Private** (100) |
 | Component | `sqe-interface-strings` (SQE Interface Strings): gettext PO, `po/*.po`, base `po/sqe.pot`, source English, local repository (no remote VCS), enforced checks `["max-length"]`. Weblate also creates its automatic project glossary component. |
 | Translation | Spanish (`es`). 5 strings, each untranslated (state 0, empty target), each with the flag `max-length:20` from `#, max-length:20` in the PO file. No suggestions. |
-| Users | `sqe_translator`, a member of the project team **Translate** only; `sqe_reviewer`, a member of the project team **Review** only. Neither is a superuser. |
+| Users | `sqe_translator`, a member of the project team **Translate** only; `sqe_reviewer`, a member of the project team **Review** only; `sqe_outsider` (added in Phase 03), signed in but in **no** project team. None is a superuser. |
 | File storage | No pending changes. The PO file in the component's internal Git repository has an empty `msgstr` for all 5 strings. |
 
 **Reset** repairs:
@@ -104,15 +106,67 @@ volumes), then `up` and `seed`. Only do this with the team's approval.
 | Date | Event | Outcome |
 |---|---|---|
 | 2026-11-28 | **Synthetic password rotation.** The passwords of `sqe_translator` and `sqe_reviewer` had been used for interactive sign-in in Phase 01B, so they were rotated. Only their two `*_PASSWORD` lines were removed from `local/sqe-accounts.env`, then `seed` generated new values and set them on the server. | Checked through the real login form: the new passwords sign in and the old ones are refused. Admin and other accounts and the API tokens were unchanged. Fixture at baseline afterwards. No credential is stored in the repository; the result is kept in the git-ignored `local/rotation_check.txt`. |
+| 2026-11-28 | **Credential exposure and rotation (Phase 03).** A failing test's traceback printed the synthetic `accounts` object into a saved run log (`evidence/phase03/02_handwritten_run1.txt`); a diagnostic also showed fragments in the working session. Nothing was committed or pushed. | The 4 values were redacted in the log. The passwords of `sqe_translator`, `sqe_reviewer` and `sqe_outsider` and the API tokens of those three and `admin` were rotated (tokens deleted through the Django ORM, then `seed`). Checked: 4 new tokens and 3 new passwords work; all old ones are refused. The admin password was not exposed. The test fixture's repr is now redacted. |
 
 **To rotate again**, delete the two `SQE_*_PASSWORD` lines from `local/sqe-accounts.env` and run
 `./scripts/weblate.ps1 seed`. The seed sets the server password whenever it differs from the stored value
 (`scripts/sqe_fixture.py`, `USERS_CODE`).
 
-## 7. Planned test tooling (Phase 03 onward; not installed yet)
+## 7. Test tooling
 
 | Need | Plan |
 |---|---|
-| Unit tests, coverage, mutation | `docker/test/Dockerfile` `FROM weblate/weblate:2026.11.2.0` plus the pinned `test` dependency group and Cosmic Ray. Uses the stack's PostgreSQL (a separate `test_*` database) and `CI_BASE_DIR` outside `upstream/`. See test-basis §6. |
+| API tests (**built in Phase 03**) | Image `sqe-weblate-test:2026.11.2` from `docker/test/Dockerfile`: `FROM` the pinned Weblate image (same digest), plus pytest 9.2.0 (Weblate's own pin). `requests` 2.34.2 and Python 3.14.10 come from the base image. 1.9 GB, almost all shared with the Weblate image. |
+| Unit tests, coverage, mutation (planned) | The same Dockerfile, extended with the rest of the pinned `test` group and Cosmic Ray. Uses the stack's PostgreSQL (a separate `test_*` database) and `CI_BASE_DIR` outside `upstream/`. See test-basis §6. |
 | SonarQube | Community server and scanner images, run only while needed (about 2 GB RAM), with `SONAR_ES_BOOTSTRAP_CHECKS_DISABLE=true` |
 | Playwright, Lighthouse, axe-core, k6, OWASP ZAP | Containers or Node tools under `tests/team/`, added in their phase |
+
+## 8. API rate limits in the test environment
+
+Weblate throttles the REST API: 5,000 requests per hour per user and 100 per day anonymous (`settings_docker.py`
+L1434-1437). In Phase 03, the admin setup account reached this limit across repeated runs (HTTP 429,
+`evidence/phase03/03_all_api_run2.txt`).
+
+`local/weblate.env` therefore sets `WEBLATE_API_RATELIMIT_USER_OVERRIDES={"admin":"100000/hour"}`, a supported
+setting since 2026.10, documented in `docs/admin/install/docker.rst`. It is also in `deploy/weblate/environment.example`.
+- **Who it applies to:** only the admin account that performs fixture setup and read-back. The tested roles
+  (Translator, Reviewer, Outsider, anonymous) keep the defaults, so throttling remains testable in the security
+  phase.
+- **Client side:** the tests retry a 429 at most 5 times, honouring `Retry-After`, and report the count; run 5
+  needed none.
+- **Applying it to an existing stack:** add the line to `local/weblate.env`, then run
+  `docker compose -f deploy/weblate/docker-compose.yml up -d weblate`.
+
+## 9. Student accounts on the shared laptop
+
+All three students work on one laptop. Before a student's work starts, select that student:
+
+```powershell
+./scripts/switch-student.ps1 1   # Faseeh (Swagger627)
+./scripts/switch-student.ps1 2   # Mughees Hiader (MugheesHiader476)
+./scripts/switch-student.ps1 3   # Mazhar (GitHub account not connected yet)
+```
+
+The script switches the GitHub CLI account (`gh auth switch`) and confirms it with `gh api user`. It sets the
+repository-local Git author, using Student 1's existing commit address and the GitHub no-reply address for the
+others. It checks that Git's github.com credential helper is the GitHub CLI, so a push uses the selected account.
+It also reports the account's access to this repository. It exits with code 1 if the account cannot be verified.
+It never commits, pushes or stores tokens, and never changes the global Git identity.
+
+**Adding a student's account:** the student signs in with
+`gh auth login --hostname github.com --git-protocol https --web` in their own browser session. They answer No
+to the global Git setup question. Their login then goes into the script. Repository access needs a collaborator
+invitation from the owner (Swagger627), which the student accepts.
+
+| Phase | Owner selected at the start |
+|---|---|
+| 03 API testing and test data | Student 2 |
+| 04 Static analysis, white-box, mutation, CI | Student 1 |
+| 05, 06 Browser, usability, accessibility, security, performance, recovery | Student 3 |
+| 07 | The student who owns the specific piece of work |
+| 08 | The student who reviews and commits the final deliverables |
+
+- **Before a commit:** run the script again for the owner, and commit only after that student has reviewed and
+  approved the work.
+- **Before a push:** check that the selected account has write access, and push only with explicit approval.
+  Use a normal push, never a force push.
