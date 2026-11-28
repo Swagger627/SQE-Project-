@@ -1,0 +1,2270 @@
+{
+ "paging": {
+  "pageIndex": 1,
+  "pageSize": 500,
+  "total": 40
+ },
+ "baseComponent": {
+  "key": "sqe-weblate",
+  "name": "sqe-weblate",
+  "qualifier": "TRK",
+  "measures": []
+ },
+ "components": [
+  {
+   "key": "sqe-weblate:upstream/weblate/weblate/checks/chars.py",
+   "name": "chars.py",
+   "qualifier": "FIL",
+   "path": "upstream/weblate/weblate/checks/chars.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "branch_coverage",
+     "value": "36.3",
+     "bestValue": false
+    },
+    {
+     "metric": "cognitive_complexity",
+     "value": "133",
+     "bestValue": false
+    },
+    {
+     "metric": "complexity",
+     "value": "158"
+    },
+    {
+     "metric": "conditions_to_cover",
+     "value": "146"
+    },
+    {
+     "metric": "coverage",
+     "value": "57.9",
+     "bestValue": false
+    },
+    {
+     "metric": "functions",
+     "value": "48"
+    },
+    {
+     "metric": "line_coverage",
+     "value": "65.5",
+     "bestValue": false
+    },
+    {
+     "metric": "lines_to_cover",
+     "value": "417"
+    },
+    {
+     "metric": "ncloc",
+     "value": "568"
+    },
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "uncovered_conditions",
+     "value": "93",
+     "bestValue": false
+    },
+    {
+     "metric": "uncovered_lines",
+     "value": "144",
+     "bestValue": false
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:tests/team/api/conftest.py",
+   "name": "conftest.py",
+   "qualifier": "UTS",
+   "path": "tests/team/api/conftest.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:tests/team/api/coverage_report.py",
+   "name": "coverage_report.py",
+   "qualifier": "UTS",
+   "path": "tests/team/api/coverage_report.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:upstream/weblate/weblate/trans/views/edit.py",
+   "name": "edit.py",
+   "qualifier": "FIL",
+   "path": "upstream/weblate/weblate/trans/views/edit.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "branch_coverage",
+     "value": "11.3",
+     "bestValue": false
+    },
+    {
+     "metric": "cognitive_complexity",
+     "value": "414",
+     "bestValue": false
+    },
+    {
+     "metric": "complexity",
+     "value": "375"
+    },
+    {
+     "metric": "conditions_to_cover",
+     "value": "390"
+    },
+    {
+     "metric": "coverage",
+     "value": "26.4",
+     "bestValue": false
+    },
+    {
+     "metric": "functions",
+     "value": "73"
+    },
+    {
+     "metric": "line_coverage",
+     "value": "31.9",
+     "bestValue": false
+    },
+    {
+     "metric": "lines_to_cover",
+     "value": "1058"
+    },
+    {
+     "metric": "ncloc",
+     "value": "1897"
+    },
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "uncovered_conditions",
+     "value": "346",
+     "bestValue": false
+    },
+    {
+     "metric": "uncovered_lines",
+     "value": "720",
+     "bestValue": false
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:upstream/weblate/weblate/trans/forms.py",
+   "name": "forms.py",
+   "qualifier": "FIL",
+   "path": "upstream/weblate/weblate/trans/forms.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "branch_coverage",
+     "value": "9.3",
+     "bestValue": false
+    },
+    {
+     "metric": "cognitive_complexity",
+     "value": "611",
+     "bestValue": false
+    },
+    {
+     "metric": "complexity",
+     "value": "686"
+    },
+    {
+     "metric": "conditions_to_cover",
+     "value": "664"
+    },
+    {
+     "metric": "coverage",
+     "value": "31.7",
+     "bestValue": false
+    },
+    {
+     "metric": "functions",
+     "value": "213"
+    },
+    {
+     "metric": "line_coverage",
+     "value": "38.3",
+     "bestValue": false
+    },
+    {
+     "metric": "lines_to_cover",
+     "value": "2262"
+    },
+    {
+     "metric": "ncloc",
+     "value": "4711"
+    },
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "uncovered_conditions",
+     "value": "602",
+     "bestValue": false
+    },
+    {
+     "metric": "uncovered_lines",
+     "value": "1396",
+     "bestValue": false
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:tests/team/whitebox/function_coverage.py",
+   "name": "function_coverage.py",
+   "qualifier": "UTS",
+   "path": "tests/team/whitebox/function_coverage.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:tests/team/api/generate_cases.py",
+   "name": "generate_cases.py",
+   "qualifier": "UTS",
+   "path": "tests/team/api/generate_cases.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:tests/team/api/openapi/make_constraint_demo.py",
+   "name": "make_constraint_demo.py",
+   "qualifier": "UTS",
+   "path": "tests/team/api/openapi/make_constraint_demo.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:tests/team/mutation/mutation_report.py",
+   "name": "mutation_report.py",
+   "qualifier": "UTS",
+   "path": "tests/team/mutation/mutation_report.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:tests/team/mutation/only_survivors.py",
+   "name": "only_survivors.py",
+   "qualifier": "UTS",
+   "path": "tests/team/mutation/only_survivors.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:upstream/weblate/weblate/auth/permissions.py",
+   "name": "permissions.py",
+   "qualifier": "FIL",
+   "path": "upstream/weblate/weblate/auth/permissions.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "branch_coverage",
+     "value": "31.7",
+     "bestValue": false
+    },
+    {
+     "metric": "cognitive_complexity",
+     "value": "373",
+     "bestValue": false
+    },
+    {
+     "metric": "complexity",
+     "value": "360"
+    },
+    {
+     "metric": "conditions_to_cover",
+     "value": "394"
+    },
+    {
+     "metric": "coverage",
+     "value": "37.8",
+     "bestValue": false
+    },
+    {
+     "metric": "functions",
+     "value": "61"
+    },
+    {
+     "metric": "line_coverage",
+     "value": "41.4",
+     "bestValue": false
+    },
+    {
+     "metric": "lines_to_cover",
+     "value": "667"
+    },
+    {
+     "metric": "ncloc",
+     "value": "1406"
+    },
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "uncovered_conditions",
+     "value": "269",
+     "bestValue": false
+    },
+    {
+     "metric": "uncovered_lines",
+     "value": "391",
+     "bestValue": false
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:upstream/weblate/weblate/api/serializers.py",
+   "name": "serializers.py",
+   "qualifier": "FIL",
+   "path": "upstream/weblate/weblate/api/serializers.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "branch_coverage",
+     "value": "2.2",
+     "bestValue": false
+    },
+    {
+     "metric": "code_smells",
+     "value": "1",
+     "bestValue": false
+    },
+    {
+     "metric": "cognitive_complexity",
+     "value": "733",
+     "bestValue": false
+    },
+    {
+     "metric": "complexity",
+     "value": "749"
+    },
+    {
+     "metric": "conditions_to_cover",
+     "value": "694"
+    },
+    {
+     "metric": "coverage",
+     "value": "35.0",
+     "bestValue": false
+    },
+    {
+     "metric": "functions",
+     "value": "207"
+    },
+    {
+     "metric": "line_coverage",
+     "value": "44.4",
+     "bestValue": false
+    },
+    {
+     "metric": "lines_to_cover",
+     "value": "2409"
+    },
+    {
+     "metric": "ncloc",
+     "value": "4720"
+    },
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_issues",
+     "value": "1",
+     "bestValue": false
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_index",
+     "value": "2",
+     "bestValue": false
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "uncovered_conditions",
+     "value": "679",
+     "bestValue": false
+    },
+    {
+     "metric": "uncovered_lines",
+     "value": "1339",
+     "bestValue": false
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:tests/team/sonar/sonar_report.py",
+   "name": "sonar_report.py",
+   "qualifier": "UTS",
+   "path": "tests/team/sonar/sonar_report.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:tests/team/whitebox/sqe_base.py",
+   "name": "sqe_base.py",
+   "qualifier": "UTS",
+   "path": "tests/team/whitebox/sqe_base.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:tests/team/mutation/sqe_cr_operators.py",
+   "name": "sqe_cr_operators.py",
+   "qualifier": "UTS",
+   "path": "tests/team/mutation/sqe_cr_operators.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:tests/team/whitebox/test_api_update.py",
+   "name": "test_api_update.py",
+   "qualifier": "UTS",
+   "path": "tests/team/whitebox/test_api_update.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:tests/team/whitebox/test_br01_length.py",
+   "name": "test_br01_length.py",
+   "qualifier": "UTS",
+   "path": "tests/team/whitebox/test_br01_length.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:tests/team/whitebox/test_call_paths.py",
+   "name": "test_call_paths.py",
+   "qualifier": "UTS",
+   "path": "tests/team/whitebox/test_call_paths.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:tests/team/whitebox/test_cfg_f15.py",
+   "name": "test_cfg_f15.py",
+   "qualifier": "UTS",
+   "path": "tests/team/whitebox/test_cfg_f15.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:tests/team/whitebox/test_dc02.py",
+   "name": "test_dc02.py",
+   "qualifier": "UTS",
+   "path": "tests/team/whitebox/test_dc02.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:tests/team/api/test_decision_tables.py",
+   "name": "test_decision_tables.py",
+   "qualifier": "UTS",
+   "path": "tests/team/api/test_decision_tables.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:tests/team/api/test_defect_candidates.py",
+   "name": "test_defect_candidates.py",
+   "qualifier": "UTS",
+   "path": "tests/team/api/test_defect_candidates.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:tests/team/whitebox/test_forms.py",
+   "name": "test_forms.py",
+   "qualifier": "UTS",
+   "path": "tests/team/whitebox/test_forms.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:tests/team/api/test_fr12_stale_editor.py",
+   "name": "test_fr12_stale_editor.py",
+   "qualifier": "UTS",
+   "path": "tests/team/api/test_fr12_stale_editor.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:tests/team/api/test_generated_cases.py",
+   "name": "test_generated_cases.py",
+   "qualifier": "UTS",
+   "path": "tests/team/api/test_generated_cases.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:tests/team/api/test_generator.py",
+   "name": "test_generator.py",
+   "qualifier": "UTS",
+   "path": "tests/team/api/test_generator.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:tests/team/whitebox/test_mcdc.py",
+   "name": "test_mcdc.py",
+   "qualifier": "UTS",
+   "path": "tests/team/whitebox/test_mcdc.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:tests/team/whitebox/test_mutation_equivalents.py",
+   "name": "test_mutation_equivalents.py",
+   "qualifier": "UTS",
+   "path": "tests/team/whitebox/test_mutation_equivalents.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:tests/team/whitebox/test_mutation_kills.py",
+   "name": "test_mutation_kills.py",
+   "qualifier": "UTS",
+   "path": "tests/team/whitebox/test_mutation_kills.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:tests/team/mutation/test_operators.py",
+   "name": "test_operators.py",
+   "qualifier": "UTS",
+   "path": "tests/team/mutation/test_operators.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:tests/team/whitebox/test_permissions.py",
+   "name": "test_permissions.py",
+   "qualifier": "UTS",
+   "path": "tests/team/whitebox/test_permissions.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:tests/team/whitebox/test_smoke.py",
+   "name": "test_smoke.py",
+   "qualifier": "UTS",
+   "path": "tests/team/whitebox/test_smoke.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:tests/team/api/test_state_transitions.py",
+   "name": "test_state_transitions.py",
+   "qualifier": "UTS",
+   "path": "tests/team/api/test_state_transitions.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:tests/team/whitebox/test_unit_save.py",
+   "name": "test_unit_save.py",
+   "qualifier": "UTS",
+   "path": "tests/team/whitebox/test_unit_save.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:tests/team/api/test_w1_translate.py",
+   "name": "test_w1_translate.py",
+   "qualifier": "UTS",
+   "path": "tests/team/api/test_w1_translate.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:tests/team/api/test_w2_review.py",
+   "name": "test_w2_review.py",
+   "qualifier": "UTS",
+   "path": "tests/team/api/test_w2_review.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:upstream/weblate/weblate/trans/models/translation.py",
+   "name": "translation.py",
+   "qualifier": "FIL",
+   "path": "upstream/weblate/weblate/trans/models/translation.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "branch_coverage",
+     "value": "10.4",
+     "bestValue": false
+    },
+    {
+     "metric": "cognitive_complexity",
+     "value": "768",
+     "bestValue": false
+    },
+    {
+     "metric": "complexity",
+     "value": "619"
+    },
+    {
+     "metric": "conditions_to_cover",
+     "value": "632"
+    },
+    {
+     "metric": "coverage",
+     "value": "23.5",
+     "bestValue": false
+    },
+    {
+     "metric": "duplicated_blocks",
+     "value": "2",
+     "bestValue": false
+    },
+    {
+     "metric": "duplicated_lines",
+     "value": "32",
+     "bestValue": false
+    },
+    {
+     "metric": "duplicated_lines_density",
+     "value": "0.8",
+     "bestValue": false
+    },
+    {
+     "metric": "functions",
+     "value": "156"
+    },
+    {
+     "metric": "line_coverage",
+     "value": "28.1",
+     "bestValue": false
+    },
+    {
+     "metric": "lines_to_cover",
+     "value": "1799"
+    },
+    {
+     "metric": "ncloc",
+     "value": "3211"
+    },
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "uncovered_conditions",
+     "value": "566",
+     "bestValue": false
+    },
+    {
+     "metric": "uncovered_lines",
+     "value": "1293",
+     "bestValue": false
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:upstream/weblate/weblate/trans/models/unit.py",
+   "name": "unit.py",
+   "qualifier": "FIL",
+   "path": "upstream/weblate/weblate/trans/models/unit.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "branch_coverage",
+     "value": "49.3",
+     "bestValue": false
+    },
+    {
+     "metric": "cognitive_complexity",
+     "value": "759",
+     "bestValue": false
+    },
+    {
+     "metric": "complexity",
+     "value": "755"
+    },
+    {
+     "metric": "conditions_to_cover",
+     "value": "696"
+    },
+    {
+     "metric": "coverage",
+     "value": "60.5",
+     "bestValue": false
+    },
+    {
+     "metric": "functions",
+     "value": "156"
+    },
+    {
+     "metric": "line_coverage",
+     "value": "65.3",
+     "bestValue": false
+    },
+    {
+     "metric": "lines_to_cover",
+     "value": "1629"
+    },
+    {
+     "metric": "ncloc",
+     "value": "3164"
+    },
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "3.0",
+     "bestValue": false
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_issues",
+     "value": "1",
+     "bestValue": false
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_issues",
+     "value": "1",
+     "bestValue": false
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "3.0",
+     "bestValue": false
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "uncovered_conditions",
+     "value": "353",
+     "bestValue": false
+    },
+    {
+     "metric": "uncovered_lines",
+     "value": "565",
+     "bestValue": false
+    },
+    {
+     "metric": "vulnerabilities",
+     "value": "1",
+     "bestValue": false
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:upstream/weblate/weblate/trans/validators.py",
+   "name": "validators.py",
+   "qualifier": "FIL",
+   "path": "upstream/weblate/weblate/trans/validators.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "branch_coverage",
+     "value": "39.6",
+     "bestValue": false
+    },
+    {
+     "metric": "cognitive_complexity",
+     "value": "39",
+     "bestValue": false
+    },
+    {
+     "metric": "complexity",
+     "value": "49"
+    },
+    {
+     "metric": "conditions_to_cover",
+     "value": "48"
+    },
+    {
+     "metric": "coverage",
+     "value": "58.8",
+     "bestValue": false
+    },
+    {
+     "metric": "functions",
+     "value": "17"
+    },
+    {
+     "metric": "line_coverage",
+     "value": "67.0",
+     "bestValue": false
+    },
+    {
+     "metric": "lines_to_cover",
+     "value": "112"
+    },
+    {
+     "metric": "ncloc",
+     "value": "169"
+    },
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "uncovered_conditions",
+     "value": "29",
+     "bestValue": false
+    },
+    {
+     "metric": "uncovered_lines",
+     "value": "37",
+     "bestValue": false
+    }
+   ]
+  },
+  {
+   "key": "sqe-weblate:upstream/weblate/weblate/api/views.py",
+   "name": "views.py",
+   "qualifier": "FIL",
+   "path": "upstream/weblate/weblate/api/views.py",
+   "language": "py",
+   "measures": [
+    {
+     "metric": "branch_coverage",
+     "value": "5.7",
+     "bestValue": false
+    },
+    {
+     "metric": "cognitive_complexity",
+     "value": "722",
+     "bestValue": false
+    },
+    {
+     "metric": "complexity",
+     "value": "693"
+    },
+    {
+     "metric": "conditions_to_cover",
+     "value": "718"
+    },
+    {
+     "metric": "coverage",
+     "value": "25.0",
+     "bestValue": false
+    },
+    {
+     "metric": "functions",
+     "value": "223"
+    },
+    {
+     "metric": "line_coverage",
+     "value": "30.1",
+     "bestValue": false
+    },
+    {
+     "metric": "lines_to_cover",
+     "value": "2685"
+    },
+    {
+     "metric": "ncloc",
+     "value": "5488"
+    },
+    {
+     "metric": "reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "security_review_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_maintainability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_reliability_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "software_quality_security_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "sqale_rating",
+     "value": "1.0",
+     "bestValue": true
+    },
+    {
+     "metric": "uncovered_conditions",
+     "value": "677",
+     "bestValue": false
+    },
+    {
+     "metric": "uncovered_lines",
+     "value": "1876",
+     "bestValue": false
+    }
+   ]
+  }
+ ]
+}

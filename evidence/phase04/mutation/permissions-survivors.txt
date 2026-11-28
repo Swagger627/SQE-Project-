@@ -1,0 +1,250 @@
+[job-id] 897084a67cfd4c0693536772e8e4a4c4
+/tmp/mut/weblate/auth/permissions.py sqe/DropPermissionCondition 29
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+=== DIFF ===
+--- mutation diff ---
+--- a//tmp/mut/weblate/auth/permissions.py
++++ b//tmp/mut/weblate/auth/permissions.py
+@@ -665,7 +665,7 @@
+         raise TypeError(msg)
+ 
+     # Email is needed for user to be able to edit
+-    if user.is_authenticated and not user.email:
++    if (not user.email):
+         return Denied(
+             gettext("Can not perform this operation without an e-mail address.")
+         )
+============
+[job-id] 2894617533fc46cd836f6d76de773605
+/tmp/mut/weblate/auth/permissions.py sqe/DropPermissionCondition 31
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+=== DIFF ===
+--- mutation diff ---
+--- a//tmp/mut/weblate/auth/permissions.py
++++ b//tmp/mut/weblate/auth/permissions.py
+@@ -670,7 +670,7 @@
+             gettext("Can not perform this operation without an e-mail address.")
+         )
+ 
+-    if project and not check_enforced_2fa(user, project):
++    if (not check_enforced_2fa(user, project)):
+         # This would later fail in check_permission, but we can give a nicer error
+         # message here when checking this specifically.
+         return Denied(
+============
+[job-id] 79935c2575e5440fba34cbc2df619e97
+/tmp/mut/weblate/auth/permissions.py sqe/DropPermissionCondition 36
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+=== DIFF ===
+--- mutation diff ---
+--- a//tmp/mut/weblate/auth/permissions.py
++++ b//tmp/mut/weblate/auth/permissions.py
+@@ -710,7 +710,7 @@
+         if not user.is_authenticated:
+             # Signing in might help, but user still might need additional privileges
+             return Denied(gettext("Sign in to save translations."))
+-        if component and component.restricted:
++        if (component.restricted):
+             if permission == "unit.review":
+                 return Denied(
+                     gettext(
+============
+[job-id] fde4098625e6440fa066dc89dea595a5
+/tmp/mut/weblate/auth/permissions.py sqe/DropPermissionCondition 44
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+=== DIFF ===
+--- mutation diff ---
+--- a//tmp/mut/weblate/auth/permissions.py
++++ b//tmp/mut/weblate/auth/permissions.py
+@@ -748,7 +748,7 @@
+         return direct_edit_permission
+ 
+     # Special checks for voting
+-    if is_vote and translation and not translation.suggestion_voting:
++    if is_vote and not translation.suggestion_voting:
+         return Denied(gettext("Suggestion voting is disabled."))
+     if (
+         not is_vote
+============
+[job-id] ee8efefa99f043d591422786582cc091
+/tmp/mut/weblate/auth/permissions.py sqe/DropPermissionCondition 46
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+=== DIFF ===
+--- mutation diff ---
+--- a//tmp/mut/weblate/auth/permissions.py
++++ b//tmp/mut/weblate/auth/permissions.py
+@@ -751,11 +751,7 @@
+     if is_vote and translation and not translation.suggestion_voting:
+         return Denied(gettext("Suggestion voting is disabled."))
+     if (
+-        not is_vote
+-        and translation
+-        and translation.suggestion_voting
+-        and translation.suggestion_autoaccept > 0
+-        and not check_permission(user, "unit.override", obj)
++        translation and translation.suggestion_voting and translation.suggestion_autoaccept > 0 and not check_permission(user, "unit.override", obj)
+     ):
+         return Denied(
+             gettext(
+============
+[job-id] a15b05eff6104096969f9803edf3f14b
+/tmp/mut/weblate/auth/permissions.py sqe/DropPermissionCondition 48
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+=== DIFF ===
+--- mutation diff ---
+--- a//tmp/mut/weblate/auth/permissions.py
++++ b//tmp/mut/weblate/auth/permissions.py
+@@ -751,11 +751,7 @@
+     if is_vote and translation and not translation.suggestion_voting:
+         return Denied(gettext("Suggestion voting is disabled."))
+     if (
+-        not is_vote
+-        and translation
+-        and translation.suggestion_voting
+-        and translation.suggestion_autoaccept > 0
+-        and not check_permission(user, "unit.override", obj)
++        not is_vote and translation and translation.suggestion_autoaccept > 0 and not check_permission(user, "unit.override", obj)
+     ):
+         return Denied(
+             gettext(
+============
+[job-id] 1a617cdfd4df4dd6b6d5932534f33fa3
+/tmp/mut/weblate/auth/permissions.py core/ReplaceComparisonOperator_Eq_GtE 9
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+=== DIFF ===
+--- mutation diff ---
+--- a//tmp/mut/weblate/auth/permissions.py
++++ b//tmp/mut/weblate/auth/permissions.py
+@@ -711,7 +711,7 @@
+             # Signing in might help, but user still might need additional privileges
+             return Denied(gettext("Sign in to save translations."))
+         if component and component.restricted:
+-            if permission == "unit.review":
++            if permission >= "unit.review":
+                 return Denied(
+                     gettext(
+                         "You do not have permission to approve translations in this restricted component."
+============
+[job-id] a3811a5542fd4d18b9dda03cef0b49af
+/tmp/mut/weblate/auth/permissions.py core/ReplaceComparisonOperator_Eq_GtE 10
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+=== DIFF ===
+--- mutation diff ---
+--- a//tmp/mut/weblate/auth/permissions.py
++++ b//tmp/mut/weblate/auth/permissions.py
+@@ -722,7 +722,7 @@
+                     "You do not have permission to save translations in this restricted component."
+                 )
+             )
+-        if permission == "unit.review":
++        if permission >= "unit.review":
+             return Denied(
+                 gettext("You do not have permission to approve translations.")
+             )
+============
+[job-id] 31e201ac043146758e73747a9ecbbac2
+/tmp/mut/weblate/auth/permissions.py core/ReplaceComparisonOperator_Gt_NotEq 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+=== DIFF ===
+--- mutation diff ---
+--- a//tmp/mut/weblate/auth/permissions.py
++++ b//tmp/mut/weblate/auth/permissions.py
+@@ -754,7 +754,7 @@
+         not is_vote
+         and translation
+         and translation.suggestion_voting
+-        and translation.suggestion_autoaccept > 0
++        and translation.suggestion_autoaccept != 0
+         and not check_permission(user, "unit.override", obj)
+     ):
+         return Denied(
+============
+[job-id] 54c78a9d551e4fec965675b3282474e9
+/tmp/mut/weblate/auth/permissions.py core/ReplaceComparisonOperator_Is_IsNot 2
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+=== DIFF ===
+--- mutation diff ---
+--- a//tmp/mut/weblate/auth/permissions.py
++++ b//tmp/mut/weblate/auth/permissions.py
+@@ -697,7 +697,7 @@
+             )
+ 
+     # Perform usual permission check
+-    if allow_limited_without_language is None:
++    if allow_limited_without_language is not None:
+         allow_limited_without_language = isinstance(
+             obj, (Translation, ProjectLanguage, CategoryLanguage)
+         )
+============
+[job-id] f13751d82e3b44759a76c0e4ef0d71a1
+/tmp/mut/weblate/auth/permissions.py core/AddNot 50
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+=== DIFF ===
+--- mutation diff ---
+--- a//tmp/mut/weblate/auth/permissions.py
++++ b//tmp/mut/weblate/auth/permissions.py
+@@ -697,7 +697,7 @@
+             )
+ 
+     # Perform usual permission check
+-    if allow_limited_without_language is None:
++    if not allow_limited_without_language is None:
+         allow_limited_without_language = isinstance(
+             obj, (Translation, ProjectLanguage, CategoryLanguage)
+         )
+============
+[job-id] aeac9bd78ace4ca2867390fabebeaa9e
+/tmp/mut/weblate/auth/permissions.py core/ReplaceTrueWithFalse 14
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+=== DIFF ===
+--- mutation diff ---
+--- a//tmp/mut/weblate/auth/permissions.py
++++ b//tmp/mut/weblate/auth/permissions.py
+@@ -845,7 +845,7 @@
+         if (
+             unit.approved
+             and obj.enable_review
+-            and not check_unit_review(user, "unit.review", obj, skip_enabled=True)
++            and not check_unit_review(user, "unit.review", obj, skip_enabled=False)
+         ):
+             return Denied(
+                 gettext(
+============
+[job-id] fb78eb1a2287480ba46347f0e582a1da
+/tmp/mut/weblate/auth/permissions.py core/NumberReplacer 2
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+=== DIFF ===
+--- mutation diff ---
+--- a//tmp/mut/weblate/auth/permissions.py
++++ b//tmp/mut/weblate/auth/permissions.py
+@@ -754,7 +754,7 @@
+         not is_vote
+         and translation
+         and translation.suggestion_voting
+-        and translation.suggestion_autoaccept > 0
++        and translation.suggestion_autoaccept > 1
+         and not check_permission(user, "unit.override", obj)
+     ):
+         return Denied(
+============
+[job-id] 7ea98fd8c54d431585306d86866391e2
+/tmp/mut/weblate/auth/permissions.py core/RemoveDecorator 4
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+=== DIFF ===
+--- mutation diff ---
+--- a//tmp/mut/weblate/auth/permissions.py
++++ b//tmp/mut/weblate/auth/permissions.py
+@@ -258,9 +258,6 @@
+     if permission == "glossary.upload":
+         return gettext("You do not have permission to upload glossary entries.")
+     return ""
+-
+-
+-@register_perm("meta:unit.direct_edit")
+ def check_direct_editing(
+     user: User,
+     permission: str,
+============
+total jobs: 2581
+complete: 2581 (100.00%)
+surviving mutants: 14 (0.54%)

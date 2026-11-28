@@ -7,7 +7,7 @@ The assignment's three required rule types are:
 - **decision with two or more Boolean conditions:** BR-02 and BR-03;
 - **change of state:** BR-03 and BR-04.
 
-Phase 01B results are **preliminary** (manual probes). **Phase 03:** every rule has passing formal API tests:
+Phase 01B results are **preliminary** (manual probes). **Phase 04:** every rule's functions are at 100% statement and branch coverage, with MCC/MC/DC for BR-02/BR-03 and mutation testing with CMO-1 (BR-01) and CMO-2 (BR-02/BR-03) (docs/white-box-testing.md). **Phase 03:** every rule has passing formal API tests:
 - BR-01: DT-04 and the generated BVA at N and H;
 - BR-02: DT-01;
 - BR-03: DT-02, W2-06/07, D06;

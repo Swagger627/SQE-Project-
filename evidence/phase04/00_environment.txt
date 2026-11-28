@@ -1,0 +1,34 @@
+﻿== date
+2026-11-28T13:56:12
+== identity (scripts/switch-student.ps1 1)
+Student        : 1
+Student name   : Faseeh
+GitHub account : Swagger627 (verified with gh api user)
+Git author     : Faseeh <faseehahmed39@gmail.com>
+Git push auth  : GitHub CLI credential helper -> Swagger627
+Repo access    : write access to Swagger627/SQE-Project-
+== git
+e56544a09d1eecd5a30ec1c12a1c08a6ab25d58c
+e56544a09d1eecd5a30ec1c12a1c08a6ab25d58c
+private
+== images
+
+sqe-weblate-test:2026.11.2 1.96GB
+postgres:<none> 434MB
+weblate/weblate:<none> 1.91GB
+sonarsource/sonar-scanner-cli:<none> 1.46GB
+sonarqube:<none> 2.55GB
+== test image tools
+3.14.10 {'pytest': '9.2.0', 'pytest-django': '4.14.0', 'coverage': '7.17.3', 'pytest-cov': '7.1.0', 'pytest-xdist': '3.8.0', 'hypothesis': '6.170.15', 'responses': '0.26.3', 'cosmic-ray': '8.9.0', 'parso': '0.8.7', 'Django': '6.0.10', 'djangorestframework': '3.18.3'}
+== cpu / memory / disk
+16
+RAM free 0.6 GB of 15.2 GB
+C: free 30.1 GB
+D: free 54.1 GB
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          20        6         11.25GB   3.567GB (31%)
+Containers      7         5         217.9MB   217.7MB (99%)
+Local Volumes   128       10        7.36GB    832.4MB (11%)
+Build Cache     17        0         513.9MB   2.382MB
+
+

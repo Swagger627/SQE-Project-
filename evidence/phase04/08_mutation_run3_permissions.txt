@@ -1,0 +1,4 @@
+﻿run-1 survivors: 14; matched in the new session: 14; skipped: 2567
+== permissions: survivors of permissions.sqlite only
+== permissions: exec on workers: 'http://sqe-mut-w1:9876', 'http://sqe-mut-w2:9876', 'http://sqe-mut-w3:9876', 'http://sqe-mut-w4:9876', 'http://sqe-mut-w5:9876', 'http://sqe-mut-w6:9876', 'http://sqe-mut-w7:9876', 'http://sqe-mut-w8:9876', 'http://sqe-mut-w9:9876', 'http://sqe-mut-w10:9876'
+permissions survival rate: 0.12

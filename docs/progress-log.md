@@ -49,19 +49,30 @@ Phase 01B probes do not change a status.
   - Phase 03 (API testing and test-data generation, owner Student 2): pinned test image, `test-api` command,
     `sqe_outsider`, 4 API test modules, focused OpenAPI spec, generator (77 cases), two-constraint demonstration,
     coverage inventory. Final run: **178 passed, 2 xfailed (DC-01), 0 failed** (`evidence/phase03/`).
-    Reviewed and approved by Student 2; committed locally under his identity (not pushed). Review run 7 repeated
+    Reviewed and approved by Student 2; committed and pushed under his identity (`e56544a`). Review run 7 repeated
     the result.
-- **Hours:** NOT RECORDED for Phases 01-03. The effort log in `estimation.md` has no logged sessions yet.
-- **Defects:** 1 reproduced defect candidate, **DC-01** (PUT cannot update a translation unit). Its GitHub Issue
-  awaits team triage. Observations OBS-01 and OBS-03 to OBS-11 await triage; OBS-02 is closed (not a weakness).
-- **GQM-01:** 0 / 12 FULLY VERIFIED (0%); 12 / 12 PARTIALLY TESTED (API level passed). **GQM-02:** not measurable
-  yet (KLOC denominator fixed with the white-box phase; DC-01 not yet confirmed by triage).
+  - Phase 04 (white-box, SonarQube, CFG, MCC/MC/DC, mutation; owner Student 1): white-box test environment
+    (`./scripts/whitebox.ps1`), 161 white-box tests passed + 1 strict xfail (DC-02); **100% statement (410/410)
+    and branch (268/268) coverage of the 22 in-scope functions**; CFG of F15 (V(G) 6, SonarQube 7, explained);
+    BR-03 MCC 8/8 and MC/DC pairs, BR-02 MCC 4/4; SonarQube gate OK (no new-code condition on a first analysis),
+    0 bugs, 1 vulnerability and 1 smell, both false positives; mutation score 98.5% (271/275), 100% without the 4
+    equivalent mutants; 22 survivors analysed, 18 killed by added tests (`evidence/phase04/`,
+    docs/white-box-testing.md). Reviewed by Student 1; final audit corrected the S14 classification; committed
+    locally (not pushed).
+- **Hours:** NOT RECORDED for Phases 01-04. The effort log in `estimation.md` has no logged sessions yet.
+- **Defects:** 2 reproduced defect candidates: **DC-01** (PUT cannot update a translation unit) and **DC-02**
+  (read-only strings lose their earlier state, found by white-box tests). Their GitHub Issues await team triage. Observations OBS-01, OBS-03 to OBS-13 await triage; OBS-02 is closed (not a weakness).
+- **GQM-01:** 0 / 12 FULLY VERIFIED (0%); 12 / 12 PARTIALLY TESTED (API level passed). **GQM-02:** denominator fixed in Phase 04:
+  the 22 in-scope functions span 985 lines (0.985 KLOC, `scripts/source_inventory.py`). Numerator: 0 confirmed defects
+  (DC-01 and DC-02 await triage), so 0 per KLOC today; 2.03 per KLOC if both are confirmed (DC-01 lies in F02's
+  source-property check, DC-02 in F09/F22).
   **GQM-03:** undefined (nothing closed).
 - **Risks changed:** first assessment (risk-register.md).
 - **Blockers:** the topic-change registration is still to be confirmed with the instructor (PJ-04).
 - **Control actions:** start the white-box test image first (PJ-01); Student 2 supports the API-level unit tests;
   record hours per session (PJ-05).
-- **Next:** Student 2 reviews Phase 03; triage DC-01; Phase 04 (white-box tests in the test image).
+- **Next:** Student 1 reviews Phase 04; triage DC-01 and DC-02; Phase 05 (Student 3: use cases, Playwright,
+  usability, accessibility); CI quality gate.
 
 ## 4. Defect triage policy
 

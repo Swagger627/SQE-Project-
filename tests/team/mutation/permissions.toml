@@ -1,0 +1,15 @@
+# Critical module (BR-02/BR-03): weblate/auth/permissions.py, functions F24 (246-248), F23 (263-296),
+# F19 (632-770), F17 (773-815), F18 (818-873). Disposable copy, see validators.toml.
+# Line filter: function bodies plus the @register_perm decorator lines (263, 773, 818). Signature lines are left
+# out: the module uses `from __future__ import annotations`, so mutating type hints cannot change behaviour.
+[cosmic-ray]
+module-path = "/tmp/mut/weblate/auth/permissions.py"
+timeout = 600.0
+excluded-modules = []
+test-command = "/app/venv/bin/python -m pytest -c tests/team/whitebox/pytest.ini -p no:cacheprovider -x -q tests/team/whitebox/test_mutation_kills.py tests/team/whitebox/test_permissions.py tests/team/whitebox/test_mcdc.py tests/team/whitebox/test_forms.py tests/team/whitebox/test_api_update.py"
+
+[cosmic-ray.distributor]
+name = "local"
+
+[cosmic-ray.filters.line-filter]
+lines = { "/tmp/mut/weblate/auth/permissions.py" = ["248", "263", "275-296", "646-770", "773", "788-815", "818", "833-873"] }

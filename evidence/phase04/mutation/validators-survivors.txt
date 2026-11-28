@@ -1,0 +1,139 @@
+[job-id] 351a94133b7d4cb2a3ac490c3db5a096
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Eq_Lt 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+=== DIFF ===
+--- mutation diff ---
+--- a//tmp/mut/weblate/trans/validators.py
++++ b//tmp/mut/weblate/trans/validators.py
+@@ -106,7 +106,7 @@
+     example to change the state, must keep working. Reusing stored text must
+     not grow the aggregate size, as an alternative can be repeated.
+     """
+-    if new_target == old_target:
++    if new_target < old_target:
+         return
+     is_multivalue = unit.translation.component.is_multivalue
+     # Checked first, the following checks scale with the number of alternatives
+============
+[job-id] 99a1e2061b32413fa599be2e3f076761
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Eq_LtE 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+=== DIFF ===
+--- mutation diff ---
+--- a//tmp/mut/weblate/trans/validators.py
++++ b//tmp/mut/weblate/trans/validators.py
+@@ -106,7 +106,7 @@
+     example to change the state, must keep working. Reusing stored text must
+     not grow the aggregate size, as an alternative can be repeated.
+     """
+-    if new_target == old_target:
++    if new_target <= old_target:
+         return
+     is_multivalue = unit.translation.component.is_multivalue
+     # Checked first, the following checks scale with the number of alternatives
+============
+[job-id] d1e057b1dd414884986354ce1d6123f6
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Eq_Is 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+=== DIFF ===
+--- mutation diff ---
+--- a//tmp/mut/weblate/trans/validators.py
++++ b//tmp/mut/weblate/trans/validators.py
+@@ -106,7 +106,7 @@
+     example to change the state, must keep working. Reusing stored text must
+     not grow the aggregate size, as an alternative can be repeated.
+     """
+-    if new_target == old_target:
++    if new_target is old_target:
+         return
+     is_multivalue = unit.translation.component.is_multivalue
+     # Checked first, the following checks scale with the number of alternatives
+============
+[job-id] 0cb84f526bfa45749f7be889720a7e2f
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_NotEq 3
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+=== DIFF ===
+--- mutation diff ---
+--- a//tmp/mut/weblate/trans/validators.py
++++ b//tmp/mut/weblate/trans/validators.py
+@@ -110,7 +110,7 @@
+         return
+     is_multivalue = unit.translation.component.is_multivalue
+     # Checked first, the following checks scale with the number of alternatives
+-    if len(new_target) > len(old_target):
++    if len(new_target) != len(old_target):
+         validate_multivalue_size(is_multivalue, new_target)
+     stored = {normalize_stored_newlines(text) for text in old_target}
+     added = [
+============
+[job-id] d97b4f69457847aaa83c52991ebdff43
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_NotEq 4
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+=== DIFF ===
+--- mutation diff ---
+--- a//tmp/mut/weblate/trans/validators.py
++++ b//tmp/mut/weblate/trans/validators.py
+@@ -116,7 +116,7 @@
+     added = [
+         text for text in new_target if normalize_stored_newlines(text) not in stored
+     ]
+-    if added or sum(len(normalize_stored_newlines(text)) for text in new_target) > sum(
++    if added or sum(len(normalize_stored_newlines(text)) for text in new_target) != sum(
+         len(normalize_stored_newlines(text)) for text in old_target
+     ):
+         validate_multivalue_size(is_multivalue, new_target)
+============
+[job-id] a591b0f4cba549b3b1004517dfffc0eb
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_Lt 3
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+=== DIFF ===
+--- mutation diff ---
+--- a//tmp/mut/weblate/trans/validators.py
++++ b//tmp/mut/weblate/trans/validators.py
+@@ -110,7 +110,7 @@
+         return
+     is_multivalue = unit.translation.component.is_multivalue
+     # Checked first, the following checks scale with the number of alternatives
+-    if len(new_target) > len(old_target):
++    if len(new_target) < len(old_target):
+         validate_multivalue_size(is_multivalue, new_target)
+     stored = {normalize_stored_newlines(text) for text in old_target}
+     added = [
+============
+[job-id] 4624a4187b11495da8195b6f34b954ab
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_IsNot 3
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+=== DIFF ===
+--- mutation diff ---
+--- a//tmp/mut/weblate/trans/validators.py
++++ b//tmp/mut/weblate/trans/validators.py
+@@ -110,7 +110,7 @@
+         return
+     is_multivalue = unit.translation.component.is_multivalue
+     # Checked first, the following checks scale with the number of alternatives
+-    if len(new_target) > len(old_target):
++    if len(new_target) is not len(old_target):
+         validate_multivalue_size(is_multivalue, new_target)
+     stored = {normalize_stored_newlines(text) for text in old_target}
+     added = [
+============
+[job-id] e007ce30ac62483f92a33b643abd374d
+/tmp/mut/weblate/trans/validators.py core/AddNot 3
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+=== DIFF ===
+--- mutation diff ---
+--- a//tmp/mut/weblate/trans/validators.py
++++ b//tmp/mut/weblate/trans/validators.py
+@@ -79,7 +79,7 @@
+     With allow_stored, text already stored in the unit is accepted, matching
+     the validation when storing the translation.
+     """
+-    if add_alternative:
++    if not add_alternative:
+         target = [*target, ""]
+     if allow_stored:
+         validate_translation_text_change(unit, target, unit.get_target_plurals())
+============
+total jobs: 310
+complete: 310 (100.00%)
+surviving mutants: 8 (2.58%)

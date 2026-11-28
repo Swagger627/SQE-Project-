@@ -1,0 +1,14 @@
+# BR-01 module: weblate/trans/validators.py, functions F16 (49-55), F13 (58-66), F14 (69-90), F15 (98-125).
+# Line filter: function bodies (signatures hold only postponed annotations, see permissions.toml).
+# The path is a disposable copy made by run_mutation.sh inside the container; upstream/ is mounted read-only.
+[cosmic-ray]
+module-path = "/tmp/mut/weblate/trans/validators.py"
+timeout = 600.0
+excluded-modules = []
+test-command = "/app/venv/bin/python -m pytest -c tests/team/whitebox/pytest.ini -p no:cacheprovider -x -q tests/team/whitebox/test_mutation_kills.py tests/team/whitebox/test_br01_length.py tests/team/whitebox/test_unit_save.py tests/team/whitebox/test_forms.py tests/team/whitebox/test_api_update.py"
+
+[cosmic-ray.distributor]
+name = "local"
+
+[cosmic-ray.filters.line-filter]
+lines = { "/tmp/mut/weblate/trans/validators.py" = ["51-55", "62-66", "82-90", "109-125"] }

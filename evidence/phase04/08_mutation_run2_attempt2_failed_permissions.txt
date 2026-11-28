@@ -1,0 +1,8 @@
+﻿run-1 survivors: 14; matched in the new session: 8; skipped: 2440
+docker : not every survivor was found in the new session
+At D:\SQE project\scripts\whitebox.ps1:56 char:5
++     docker @dockerArgs
++     ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (not every survi...the new session:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

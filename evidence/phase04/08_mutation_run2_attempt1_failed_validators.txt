@@ -1,0 +1,7 @@
+﻿docker : Could not find module path /tmp/mut/weblate/trans/validators.py
+At D:\SQE project\scripts\whitebox.ps1:56 char:5
++     docker @dockerArgs
++     ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Could not find ...s/validators.py:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

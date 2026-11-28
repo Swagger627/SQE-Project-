@@ -1,0 +1,4 @@
+﻿run-1 survivors: 8; matched in the new session: 8; skipped: 302
+== validators: survivors of validators.sqlite only
+== validators: exec on workers: 'http://sqe-mut-w1:9876', 'http://sqe-mut-w2:9876', 'http://sqe-mut-w3:9876', 'http://sqe-mut-w4:9876', 'http://sqe-mut-w5:9876', 'http://sqe-mut-w6:9876', 'http://sqe-mut-w7:9876', 'http://sqe-mut-w8:9876'
+validators survival rate: 0.32

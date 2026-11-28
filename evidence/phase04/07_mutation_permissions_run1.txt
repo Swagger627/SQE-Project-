@@ -1,0 +1,10 @@
+﻿== operator self-test
+.....                                                                    [100%]
+5 passed in 21.97s
+== operators known to Cosmic Ray
+total operators: 215
+sqe/HardLimitConfusion
+sqe/DropPermissionCondition
+== permissions: init
+== permissions: baseline (tests must pass on the unmutated copy)
+== permissions: exec

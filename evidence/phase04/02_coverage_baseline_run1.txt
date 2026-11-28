@@ -1,0 +1,211 @@
+﻿============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0
+django: version: 6.0.10, settings: weblate.settings_test (from env)
+rootdir: /work/tests/team/whitebox
+configfile: pytest.ini
+plugins: anyio-4.16.0, django-4.14.0, xdist-3.8.0, hypothesis-6.170.15, cov-7.1.0
+collected 136 items
+
+tests/team/whitebox/test_api_update.py .............                     [  9%]
+tests/team/whitebox/test_br01_length.py ...........................      [ 29%]
+tests/team/whitebox/test_forms.py ................                       [ 41%]
+tests/team/whitebox/test_mcdc.py ..............                          [ 51%]
+tests/team/whitebox/test_permissions.py ..............................   [ 73%]
+tests/team/whitebox/test_smoke.py .                                      [ 74%]
+tests/team/whitebox/test_unit_save.py .................................. [ 99%]
+.                                                                        [100%]
+
+=============================== warnings summary ===============================
+../app/venv/lib/python3.14/site-packages/openid/oidutil.py:105
+  /app/venv/lib/python3.14/site-packages/openid/oidutil.py:105: DeprecationWarning: defusedxml.cElementTree is deprecated, import from defusedxml.ElementTree instead.
+    ElementTree = __import__(mod_name, None, None, ['unused'])
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+________ F02ApiUnitUpdate.test_approved_unit_protected_from_translator _________
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:249 Forbidden: /api/units/1/
+___________ F02ApiUnitUpdate.test_extra_flags_permission_and_effect ____________
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:249 Forbidden: /api/units/1/
+____________ F02ApiUnitUpdate.test_limit_lowered_by_submitted_flags ____________
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:249 Bad Request: /api/units/1/
+_____________________ F02ApiUnitUpdate.test_read_only_unit _____________________
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:249 Forbidden: /api/units/1/
+__________ F02ApiUnitUpdate.test_rule_rejections_leave_unit_unchanged __________
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:249 Bad Request: /api/units/1/
+WARNING  django.request:log.py:249 Bad Request: /api/units/1/
+WARNING  django.request:log.py:249 Bad Request: /api/units/1/
+WARNING  django.request:log.py:249 Bad Request: /api/units/1/
+WARNING  django.request:log.py:249 Bad Request: /api/units/1/
+WARNING  django.request:log.py:249 Bad Request: /api/units/1/
+WARNING  django.request:log.py:249 Bad Request: /api/units/1/
+WARNING  django.request:log.py:249 Bad Request: /api/units/1/
+________ F02ApiUnitUpdate.test_source_properties_only_on_source_strings ________
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:249 Forbidden: /api/units/1/
+WARNING  django.request:log.py:249 Forbidden: /api/units/13/
+_______________ F02ApiUnitUpdate.test_unit_removed_during_update _______________
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:249 Not Found: /api/units/1/
+--------------- generated xml file: /work/out/whitebox/junit.xml ---------------
+=========================== short test summary info ============================
+PASSED tests/team/whitebox/test_api_update.py::F02ApiUnitUpdate::test_approved_unit_protected_from_translator
+PASSED tests/team/whitebox/test_api_update.py::F02ApiUnitUpdate::test_edit_denied_branch_reports_reason
+PASSED tests/team/whitebox/test_api_update.py::F02ApiUnitUpdate::test_extra_flags_permission_and_effect
+PASSED tests/team/whitebox/test_api_update.py::F02ApiUnitUpdate::test_extra_flags_with_translation
+PASSED tests/team/whitebox/test_api_update.py::F02ApiUnitUpdate::test_limit_lowered_by_submitted_flags
+PASSED tests/team/whitebox/test_api_update.py::F02ApiUnitUpdate::test_no_translation_fields
+PASSED tests/team/whitebox/test_api_update.py::F02ApiUnitUpdate::test_non_empty_state_with_empty_target_branch
+PASSED tests/team/whitebox/test_api_update.py::F02ApiUnitUpdate::test_read_only_unit
+PASSED tests/team/whitebox/test_api_update.py::F02ApiUnitUpdate::test_rule_rejections_leave_unit_unchanged
+PASSED tests/team/whitebox/test_api_update.py::F02ApiUnitUpdate::test_source_explanation_and_labels
+PASSED tests/team/whitebox/test_api_update.py::F02ApiUnitUpdate::test_source_properties_only_on_source_strings
+PASSED tests/team/whitebox/test_api_update.py::F02ApiUnitUpdate::test_translate_and_approve
+PASSED tests/team/whitebox/test_api_update.py::F02ApiUnitUpdate::test_unit_removed_during_update
+PASSED tests/team/whitebox/test_br01_length.py::F12GetMaxLength::test_flag_defines_n
+PASSED tests/team/whitebox/test_br01_length.py::F12GetMaxLength::test_setting_off_uses_fallback
+PASSED tests/team/whitebox/test_br01_length.py::F12GetMaxLength::test_source_unit_is_not_limited
+PASSED tests/team/whitebox/test_br01_length.py::F12GetMaxLength::test_source_unit_with_intermediate_file_is_limited_by_source_length
+PASSED tests/team/whitebox/test_br01_length.py::F12GetMaxLength::test_translation_limited_by_source_length
+PASSED tests/team/whitebox/test_br01_length.py::F12GetMaxLength::test_unsaved_unit_uses_fallback
+PASSED tests/team/whitebox/test_br01_length.py::F13HardLimit::test_h_follows_n
+PASSED tests/team/whitebox/test_br01_length.py::F13HardLimit::test_value_error_uses_default
+PASSED tests/team/whitebox/test_br01_length.py::F14ValidateLength::test_add_alternative_appends_empty_text
+PASSED tests/team/whitebox/test_br01_length.py::F14ValidateLength::test_allow_stored_delegates_to_change_validation
+PASSED tests/team/whitebox/test_br01_length.py::F14ValidateLength::test_bva_hard_limit
+PASSED tests/team/whitebox/test_br01_length.py::F15ValidateChange::test_growth_without_new_text_checks_multivalue_size
+PASSED tests/team/whitebox/test_br01_length.py::F15ValidateChange::test_identical_text_is_not_validated
+PASSED tests/team/whitebox/test_br01_length.py::F15ValidateChange::test_more_alternatives_checked_first
+PASSED tests/team/whitebox/test_br01_length.py::F15ValidateChange::test_new_text_bva
+PASSED tests/team/whitebox/test_br01_length.py::F15ValidateChange::test_reused_stored_text_is_accepted_even_above_h
+PASSED tests/team/whitebox/test_br01_length.py::F15ValidateChange::test_stored_crlf_text_counts_as_stored
+PASSED tests/team/whitebox/test_br01_length.py::F16MultivalueSize::test_count_bva
+PASSED tests/team/whitebox/test_br01_length.py::F16MultivalueSize::test_not_multivalue_is_never_limited
+PASSED tests/team/whitebox/test_br01_length.py::F16MultivalueSize::test_total_length_bva
+PASSED tests/team/whitebox/test_br01_length.py::F21MaxLengthCheck::test_any_plural_form_can_fail
+PASSED tests/team/whitebox/test_br01_length.py::F21MaxLengthCheck::test_check_bva
+PASSED tests/team/whitebox/test_br01_length.py::F03F04Serializer::test_blank_target_allowed_only_for_state_0
+PASSED tests/team/whitebox/test_br01_length.py::F03F04Serializer::test_hard_limit_reported_as_field_error
+PASSED tests/team/whitebox/test_br01_length.py::F03F04Serializer::test_non_dict_body_is_rejected
+PASSED tests/team/whitebox/test_br01_length.py::F03F04Serializer::test_validate_target_uses_stored_text_rules
+PASSED tests/team/whitebox/test_br01_length.py::F03F04Serializer::test_validate_target_without_instance_skips_length
+PASSED tests/team/whitebox/test_forms.py::F07FormInit::test_bound_form_accepts_empty_state
+PASSED tests/team/whitebox/test_forms.py::F07FormInit::test_glossary_explanation_labels
+PASSED tests/team/whitebox/test_forms.py::F07FormInit::test_read_only_unit
+PASSED tests/team/whitebox/test_forms.py::F07FormInit::test_state_dependent_choices
+PASSED tests/team/whitebox/test_forms.py::F07FormInit::test_translator_sees_fuzzy_checkbox_reviewer_sees_review_radios
+PASSED tests/team/whitebox/test_forms.py::F07FormInit::test_user_without_edit_permission
+PASSED tests/team/whitebox/test_forms.py::F08FormClean::test_fuzzy_keeps_existing_fuzzy_state
+PASSED tests/team/whitebox/test_forms.py::F08FormClean::test_length_limits
+PASSED tests/team/whitebox/test_forms.py::F08FormClean::test_missing_required_field_stops_early
+PASSED tests/team/whitebox/test_forms.py::F08FormClean::test_repeated_edit_by_same_author_allowed
+PASSED tests/team/whitebox/test_forms.py::F08FormClean::test_reviewer_choices
+PASSED tests/team/whitebox/test_forms.py::F08FormClean::test_source_changed_meanwhile
+PASSED tests/team/whitebox/test_forms.py::F08FormClean::test_stale_review_state_refused_but_not_for_suggestions
+PASSED tests/team/whitebox/test_forms.py::F08FormClean::test_translation_changed_meanwhile_by_someone_else
+PASSED tests/team/whitebox/test_forms.py::F08FormClean::test_translator_cannot_choose_approved
+PASSED tests/team/whitebox/test_forms.py::F08FormClean::test_translator_save_states
+PASSED tests/team/whitebox/test_mcdc.py::BR03MCC::test_mcc_R1
+PASSED tests/team/whitebox/test_mcdc.py::BR03MCC::test_mcc_R2
+PASSED tests/team/whitebox/test_mcdc.py::BR03MCC::test_mcc_R3
+PASSED tests/team/whitebox/test_mcdc.py::BR03MCC::test_mcc_R4
+PASSED tests/team/whitebox/test_mcdc.py::BR03MCC::test_mcc_R5
+PASSED tests/team/whitebox/test_mcdc.py::BR03MCC::test_mcc_R6
+PASSED tests/team/whitebox/test_mcdc.py::BR03MCC::test_mcc_R7
+PASSED tests/team/whitebox/test_mcdc.py::BR03MCC::test_mcc_R8
+PASSED tests/team/whitebox/test_mcdc.py::BR03MCDC::test_pair_C1
+PASSED tests/team/whitebox/test_mcdc.py::BR03MCDC::test_pair_C2
+PASSED tests/team/whitebox/test_mcdc.py::BR03MCDC::test_pair_C3
+PASSED tests/team/whitebox/test_mcdc.py::BR02MCCAndMCDC::test_mcc_all_combinations
+PASSED tests/team/whitebox/test_mcdc.py::BR02MCCAndMCDC::test_mcdc_pairs
+PASSED tests/team/whitebox/test_mcdc.py::F20EnableReviewMCC::test_combinations
+PASSED tests/team/whitebox/test_permissions.py::F24Enforced2FA::test_truth_table
+PASSED tests/team/whitebox/test_permissions.py::F20EnableReview::test_source_translation_uses_source_review
+PASSED tests/team/whitebox/test_permissions.py::F20EnableReview::test_translation_review_flag
+PASSED tests/team/whitebox/test_permissions.py::F20EnableReview::test_workflow_setting_ignored_when_project_review_is_off
+PASSED tests/team/whitebox/test_permissions.py::F20EnableReview::test_workflow_setting_overrides_when_project_review_is_on
+PASSED tests/team/whitebox/test_permissions.py::F23DirectEditing::test_not_a_translation_object
+PASSED tests/team/whitebox/test_permissions.py::F23DirectEditing::test_restricted_language
+PASSED tests/team/whitebox/test_permissions.py::F23DirectEditing::test_unrestricted_language
+PASSED tests/team/whitebox/test_permissions.py::F19CheckCanEdit::test_contributor_agreement
+PASSED tests/team/whitebox/test_permissions.py::F19CheckCanEdit::test_direct_edit_restriction
+PASSED tests/team/whitebox/test_permissions.py::F19CheckCanEdit::test_email_required
+PASSED tests/team/whitebox/test_permissions.py::F19CheckCanEdit::test_enforced_2fa
+PASSED tests/team/whitebox/test_permissions.py::F19CheckCanEdit::test_explicit_limited_language_argument
+PASSED tests/team/whitebox/test_permissions.py::F19CheckCanEdit::test_locked_component
+PASSED tests/team/whitebox/test_permissions.py::F19CheckCanEdit::test_object_types
+PASSED tests/team/whitebox/test_permissions.py::F19CheckCanEdit::test_permission_denials
+PASSED tests/team/whitebox/test_permissions.py::F19CheckCanEdit::test_restricted_component_denials
+PASSED tests/team/whitebox/test_permissions.py::F19CheckCanEdit::test_suggestion_voting
+PASSED tests/team/whitebox/test_permissions.py::F19CheckCanEdit::test_template_translation_needs_template_permission
+PASSED tests/team/whitebox/test_permissions.py::F19CheckCanEdit::test_unpaid_project
+PASSED tests/team/whitebox/test_permissions.py::F17CheckUnitReview::test_container_objects
+PASSED tests/team/whitebox/test_permissions.py::F17CheckUnitReview::test_read_only_translation
+PASSED tests/team/whitebox/test_permissions.py::F17CheckUnitReview::test_review_turned_off
+PASSED tests/team/whitebox/test_permissions.py::F17CheckUnitReview::test_skip_enabled_goes_to_edit_gate
+PASSED tests/team/whitebox/test_permissions.py::F17CheckUnitReview::test_unit_and_translation
+PASSED tests/team/whitebox/test_permissions.py::F17CheckUnitReview::test_workspace
+PASSED tests/team/whitebox/test_permissions.py::F18CheckEditApproved::test_containers_and_workspace
+PASSED tests/team/whitebox/test_permissions.py::F18CheckEditApproved::test_glossary_component_uses_glossary_permission
+PASSED tests/team/whitebox/test_permissions.py::F18CheckEditApproved::test_read_only_translation
+PASSED tests/team/whitebox/test_permissions.py::F18CheckEditApproved::test_read_only_unit_messages
+PASSED tests/team/whitebox/test_smoke.py::SmokeTest::test_translate_saves_unit
+PASSED tests/team/whitebox/test_unit_save.py::F25AdjustPlurals::test_explicit_plural_count
+PASSED tests/team/whitebox/test_unit_save.py::F25AdjustPlurals::test_non_plural_unit_keeps_one_form
+PASSED tests/team/whitebox/test_unit_save.py::F25AdjustPlurals::test_plural_unit_pads_and_trims_to_language_plurals
+PASSED tests/team/whitebox/test_unit_save.py::F11ValidateReviewState::test_changed_state_is_refused_with_review_labels
+PASSED tests/team/whitebox/test_unit_save.py::F11ValidateReviewState::test_labels_without_review
+PASSED tests/team/whitebox/test_unit_save.py::F11ValidateReviewState::test_same_state_passes
+PASSED tests/team/whitebox/test_unit_save.py::F10PrepareTranslationUpdate::test_disk_identity_refreshes_source
+PASSED tests/team/whitebox/test_unit_save.py::F10PrepareTranslationUpdate::test_lock_and_defaults
+PASSED tests/team/whitebox/test_unit_save.py::F10PrepareTranslationUpdate::test_stale_expected_state
+PASSED tests/team/whitebox/test_unit_save.py::F10PrepareTranslationUpdate::test_translation_parent_conflicts
+PASSED tests/team/whitebox/test_unit_save.py::F10PrepareTranslationUpdate::test_without_lock_uses_the_instance
+PASSED tests/team/whitebox/test_unit_save.py::F09Translate::test_add_alternative
+PASSED tests/team/whitebox/test_unit_save.py::F09Translate::test_automatic_translation_flag
+PASSED tests/team/whitebox/test_unit_save.py::F09Translate::test_control_characters_removed
+PASSED tests/team/whitebox/test_unit_save.py::F09Translate::test_empty_text_stores_empty_state
+PASSED tests/team/whitebox/test_unit_save.py::F09Translate::test_enforced_check_guard_for_missing_pending_change
+PASSED tests/team/whitebox/test_unit_save.py::F09Translate::test_enforced_check_in_batch_update_defers_pending_change
+PASSED tests/team/whitebox/test_unit_save.py::F09Translate::test_enforced_check_on_unchanged_text_stores_pending_change
+PASSED tests/team/whitebox/test_unit_save.py::F09Translate::test_enforced_check_reverts_to_needs_rewriting
+PASSED tests/team/whitebox/test_unit_save.py::F09Translate::test_hard_limit_and_skipping_validation
+PASSED tests/team/whitebox/test_unit_save.py::F09Translate::test_multivalue_drops_empty_alternatives
+PASSED tests/team/whitebox/test_unit_save.py::F09Translate::test_plural_list_is_adjusted
+PASSED tests/team/whitebox/test_unit_save.py::F09Translate::test_read_only_state_original_state
+PASSED tests/team/whitebox/test_unit_save.py::F09Translate::test_simple_string_saved_with_autofix
+PASSED tests/team/whitebox/test_unit_save.py::F09Translate::test_tbx_terms_are_reconciled
+PASSED tests/team/whitebox/test_unit_save.py::F22SaveBackend::test_details_saved_with_tbx_terms
+PASSED tests/team/whitebox/test_unit_save.py::F22SaveBackend::test_each_compared_field_counts_as_a_change
+PASSED tests/team/whitebox/test_unit_save.py::F22SaveBackend::test_identical_save_returns_false_and_records_nothing
+PASSED tests/team/whitebox/test_unit_save.py::F22SaveBackend::test_source_unit_edit_updates_source
+PASSED tests/team/whitebox/test_unit_save.py::F22SaveBackend::test_source_unit_with_intermediate_keeps_source
+PASSED tests/team/whitebox/test_unit_save.py::F22SaveBackend::test_state_normalisation
+PASSED tests/team/whitebox/test_unit_save.py::RepoSaveTests::test_dos_line_endings
+PASSED tests/team/whitebox/test_unit_save.py::RepoSaveTests::test_propagation_counts_as_change
+PASSED tests/team/whitebox/test_unit_save.py::RepoSaveTests::test_propagation_to_another_component
+PASSED tests/team/whitebox/test_unit_save.py::RepoSaveTests::test_template_edit_updates_source_units
+================== 136 passed, 1 warning in 127.76s (0:02:07) ==================
+Name                                                   Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------------------------------------
+upstream/weblate/weblate/api/serializers.py             2409   1339    694      7  35.0%   160-164, 168-174, 187-188, 289-290, 293-305, 308-316, 321-329, 334, 337-379, 382-425, 437-440, 443-450, 476-487, 491, 498, 506, 510, 514, 556-566, 572-575, 590-591, 598-602, 608-625, 647-653, 658-661, 671-672, 687-693, 726, 732-741, 744-747, 750-753, 756-768, 771-774, 777-781, 825-826, 850-863, 878-890, 911-915, 995-1001, 1004-1014, 1019-1044, 1053-1065, 1068-1100, 1103-1127, 1135-1159, 1162-1166, 1197-1206, 1283-1291, 1294-1312, 1352, 1355, 1358-1362, 1367-1372, 1375-1381, 1386-1391, 1394-1400, 1423-1426, 1429-1434, 1437-1444, 1449-1453, 1499-1513, 1516-1529, 1532-1546, 1635-1653, 1656-1761, 1764-1777, 1780-1783, 1929, 1932, 1935, 1938, 1941-1942, 1945, 1948, 1951, 1954, 1957, 1960, 1963, 1966, 1969-1976, 1979-1986, 1989-1997, 2002-2009, 2020-2076, 2085-2167, 2172-2174, 2179-2182, 2196, 2200-2202, 2345, 2348, 2351, 2354, 2357-2358, 2361, 2364, 2367, 2370, 2373, 2376, 2379, 2382, 2501, 2503, 2506, 2510, 2514, 2519-2524, 2531-2546, 2550-2554, 2559-2571, 2578-2581, 2590-2598, 2601-2608, 2612-2645, 2651-2713, 2716, 2719, 2724-2793, 2798-2809, 2812-2849, 2854-2873, 2884-2887, 2892-2894, 2909-2923, 2928-2929, 2932-2959, 2963-3049, 3052-3068, 3071-3081, 3101-3117, 3120-3125, 3174-3193, 3280, 3283, 3340-3407, 3447-3449, 3452-3466, 3505-3533, 3711-3756, 3772-3773, 3805-3809, 3838-3851, 3854-3875, 3921-3957, 3960-3975, 3978, 3991, 3996, 4048-4051, 4054-4061, 4081-4087, 4090-4100, 4106, 4131-4138, 4275->4277, 4287, 4290-4296, 4304-4306, 4320-4322, 4436, 4439, 4442, 4445, 4448-4449, 4452, 4455, 4458, 4461, 4464, 4467, 4470, 4473, 4476-4483, 4492-4494, 4500-4507, 4510-4516, 4519-4527, 4530-4541, 4616-4637, 4662-4672, 4692-4698, 4741-4764, 4768-4773, 4781-4815, 4818-4819, 4822-4823, 4827-4876, 4879-4944, 5034-5038, 5073-5078, 5084-5086, 5093-5162, 5165-5171, 5174-5180, 5204, 5225-5230, 5352-5404
+upstream/weblate/weblate/api/views.py                   2685   1876    718      3  25.0%   494-531, 537-540, 561-564, 630-653, 658, 662, 666, 676-693, 707-710, 720-733, 739-756, 772, 794-831, 840-850, 858-902, 929-1035, 1050-1079, 1105-1113, 1131-1141, 1171-1190, 1200, 1203, 1206-1210, 1304-1319, 1322-1332, 1335-1341, 1350-1352, 1355-1357, 1361-1368, 1371-1426, 1430-1440, 1444-1447, 1464-1469, 1473-1475, 1479-1480, 1483-1484, 1491-1494, 1497-1499, 1514-1560, 1574-1590, 1618-1654, 1668-1672, 1686-1707, 1730, 1733-1747, 1768-1776, 1781-1785, 1790-1791, 1795-1796, 1799-1806, 1809-1810, 1813-1814, 1818-1819, 1824-1848, 1858-1869, 1877-1903, 1920-1935, 1943-1966, 1977-1990, 1997-2022, 2039-2053, 2061-2091, 2104-2119, 2125-2146, 2154-2166, 2185, 2188-2191, 2199-2200, 2204-2205, 2209-2210, 2214-2217, 2223-2229, 2233-2244, 2248-2268, 2298-2325, 2330-2349, 2352-2360, 2381-2382, 2385-2418, 2431-2432, 2435-2446, 2481, 2522-2575, 2578-2590, 2593, 2598-2603, 2630, 2653-2708, 2717-2724, 2738-2742, 2756-2766, 2781-2787, 2796-2808, 2823-2843, 2853-2866, 2881-2899, 2913-2928, 2933-2943, 2947-2996, 2999-3013, 3017-3048, 3052-3055, 3059-3064, 3101-3119, 3168-3186, 3213-3230, 3252-3263, 3284-3296, 3314-3326, 3350-3364, 3378-3387, 3433, 3441-3445, 3449-3459, 3483, 3499-3510, 3519-3529, 3544-3554, 3574-3683, 3688-3698, 3713-3722, 3731-3743, 3752-3759, 3763-3769, 3772-3794, 3811-3823, 3832-3842, 3865-3879, 3904-3906, 3909-3921, 3924-3925, 3928-3966, 3970-3978, 3981-3990, 3993-3995, 3998-4018, 4021-4029, 4039-4043, 4052-4057, 4113-4137, 4154, 4164-4175, 4201, 4206-4227, 4295-4418, 4442-4446, 4455-4465, 4480-4547, 4560-4618, 4626-4649, 4661-4665, 4693-4695, 4698-4699, 4703-4704, 4708-4709, 4713-4714, 4728-4732, 4736-4743, 4774, 4790-4792, 4794, 4804-4821, 4947-4966, 4973-4986, 5005-5048, 5062-5084, 5099-5129, 5148-5181, 5196, 5211-5226, 5240-5247, 5252-5277, 5287-5302, 5323, 5346-5360, 5368-5387, 5395-5405, 5409-5450, 5454-5457, 5461-5464, 5479-5481, 5484, 5502, 5505-5506, 5523-5526, 5536-5537, 5541-5542, 5546-5547, 5551-5552, 5560-5589, 5602-5611, 5649-5651, 5656-5657, 5661-5662, 5666-5671, 5675-5681, 5684-5691, 5705-5709, 5718-5768, 5774, 5792-5842, 5853-5871, 5884-5890, 5914-5967, 5995-6018, 6021-6025, 6028-6031, 6034-6040, 6048, 6056, 6064, 6078-6144, 6152-6167, 6184-6195, 6225-6248, 6251, 6254-6268, 6272-6274, 6278-6280, 6299-6324
+upstream/weblate/weblate/auth/permissions.py             667    393    394     15  37.4%   114-119, 125, 170, 181-227, 241-243, 255, 257, 259, 308, 315, 329, 340, 353, 392, 412-413, 420-457, 464-498, 506, 518-526, 537-576, 591, 600, 617-619, 626-628, 879-891, 898-924, 931-955, 962-975, 982-1012, 1027-1048, 1060-1062, 1071-1092, 1096, 1104, 1112, 1119, 1135-1147, 1155, 1167-1199, 1206-1222, 1231-1240, 1246-1251, 1258-1265, 1285-1319, 1327-1339, 1350-1363, 1372-1381, 1387-1390, 1399-1410, 1421-1422, 1433-1435, 1463-1495, 1502-1514, 1523, 1530, 1537-1541, 1549-1580, 1595-1622, 1631, 1635, 1643-1668
+upstream/weblate/weblate/checks/chars.py                 417    144    146     33  57.9%   58-60, 67-79, 98-109, 112-114, 117-123, 128-130, 169, 186-190, 224, 228, 231, 247, 256, 266-270, 283, 287, 292, 305-308, 313, 319, 324, 328, 330, 340, 343, 345, 361, 365-367, 372-374, 380, 382, 399, 403-405, 408-410, 413, 419, 421, 423, 425, 444, 451, 458, 460, 462, 494, 502, 550, 552, 556, 601-602, 617, 641, 663, 667-717, 720-728, 742-746
+upstream/weblate/weblate/trans/forms.py                 2262   1441    664      5  29.5%   186-189, 199-200, 218-245, 252-270, 298, 321-339, 343-347, 353-355, 368, 371-372, 381->383, 390-397, 424-450, 453-490, 494-530, 534-620, 626->636, 636->641, 663, 674-676, 680-702, 930-939, 955-961, 998-1001, 1009, 1013-1014, 1041-1045, 1048-1054, 1064-1066, 1072-1094, 1099-1107, 1121-1123, 1145-1155, 1184, 1187-1189, 1192-1218, 1221, 1230-1234, 1250-1251, 1254-1287, 1296-1308, 1382-1406, 1412-1516, 1525-1558, 1594-1602, 1624-1627, 1641-1644, 1647, 1657-1658, 1664-1665, 1669, 1674, 1677-1679, 1691-1714, 1717-1718, 1730-1734, 1741-1745, 1765-1785, 1788, 1791-1807, 1810-1818, 1842, 1845-1850, 1855-1874, 1877-1879, 1882-1893, 1908-1909, 1912-1918, 1926-1929, 1966-1978, 1981-1994, 2024-2027, 2080-2084, 2088-2109, 2212-2216, 2237-2240, 2243-2250, 2258-2261, 2273-2276, 2283-2287, 2295-2301, 2306-2319, 2322-2330, 2337-2364, 2371-2386, 2389-2392, 2395-2398, 2402-2408, 2417-2420, 2423-2426, 2431-2433, 2436-2440, 2460-2472, 2477-2487, 2513-2521, 2536-2538, 2543-2545, 2550-2552, 2559-2568, 2576-2581, 2600-2608, 2703-2869, 2872, 2875-2879, 2882-2895, 2898-2912, 2915-2932, 3009-3048, 3085-3088, 3091-3102, 3105-3145, 3148-3157, 3162-3183, 3206-3209, 3220-3224, 3233-3234, 3237-3251, 3254-3278, 3286-3291, 3314-3321, 3324-3335, 3351-3352, 3374-3375, 3400-3401, 3431-3434, 3441-3488, 3491-3493, 3517-3526, 3529-3539, 3544-3568, 3571, 3580-3593, 3596-3599, 3620-3622, 3626-3634, 3660-3684, 3689-3697, 3712-3714, 3733-3735, 3749-3750, 3753-3758, 3812-3817, 3860-3861, 3934-4026, 4029-4148, 4172-4204, 4212-4226, 4229-4231, 4271-4277, 4310-4315, 4321-4338, 4349-4353, 4372-4376, 4379, 4382-4387, 4390, 4393-4398, 4417-4444, 4465-4468, 4490-4494, 4509-4512, 4537, 4540-4542, 4545-4552, 4555-4559, 4564-4565, 4579-4611, 4626-4639, 4715-4795, 4807, 4850-4869, 4873-4876, 4891-4902, 4905, 4908-4909, 4925-4930, 4951-4952, 4964-4968, 4989-4990, 5040-5042, 5045-5055, 5085-5107, 5110, 5125, 5128-5132, 5153-5174, 5177-5182, 5185-5203, 5217-5218, 5221-5238, 5241-5247, 5258-5260, 5279-5304, 5316-5319, 5322-5333, 5337, 5340, 5343-5368, 5411-5451, 5471-5479, 5482-5487
+upstream/weblate/weblate/trans/models/translation.py    1799   1295    632     33  23.4%   160, 163-165, 169-177, 198-199, 232-235, 249-251, 255-324, 337-347, 365, 369-374, 379-384, 387, 401, 463, 485, 503, 520, 552, 555, 558-560, 576, 581-597, 607, 611, 619, 624, 635, 641-647, 667-677, 704, 710-711, 723-724, 744-749, 754-765, 767-789, 793-794, 797-799, 803-810, 842, 854-865, 876, 890-906, 920->922, 934-939, 943-955, 960-961, 970-978, 986, 992-994, 1030-1032, 1046, 1049, 1057, 1060, 1063, 1066, 1070, 1074, 1082, 1091-1131, 1134-1138, 1145-1177, 1183-1191, 1201-1209, 1219-1227, 1234, 1237, 1250, 1260, 1272, 1278-1282, 1287-1289, 1304-1306, 1310-1337, 1341-1463, 1468-1484, 1489-1501, 1536-1569, 1573, 1576, 1581-1590, 1599-1611, 1616-1632, 1638-1654, 1659-1665, 1671-1685, 1690-1691, 1695, 1698, 1701, 1705-1709, 1729-1782, 1793-1823, 1834-2029, 2036, 2055-2056, 2071-2083, 2087-2095, 2113, 2130, 2136, 2143-2151, 2164-2176, 2182-2186, 2190, 2205-2215, 2218-2226, 2229-2230, 2235, 2262-2280, 2283-2289, 2308-2403, 2415-2461, 2464->2466, 2477-2507, 2513-2547, 2565-2646, 2657-2715, 2724-2797, 2800-2811, 2824-2915, 2935-2987, 2990-2995, 3000, 3016, 3021-3022, 3027-3038, 3046, 3049, 3053, 3057, 3063-3127, 3137-3162, 3165-3171, 3226-3248, 3269-3519, 3522, 3537-3630, 3641-3673, 3676-3698, 3710-3722, 3728-3761, 3770-3780, 3789, 3807-3856, 3867, 3871, 3881, 3884, 3905-3910, 3913, 3916, 3919
+upstream/weblate/weblate/trans/models/unit.py           1629    599    696    105  58.4%   146-155, 159, 174-175, 186, 198-255, 264-270, 273-277, 381-382, 401, 406, 458, 482-487, 493, 503, 517, 576, 602-603, 608->610, 633->635, 636, 659-660, 666, 672-741, 744-751, 754-756, 762, 766, 770, 778-810, 813, 819, 823, 830-835, 859-860, 868-869, 875-885, 1062-1069, 1106->exit, 1192->1195, 1204, 1221-1223, 1245, 1249-1255, 1266-1289, 1300->1302, 1305, 1322, 1329, 1376, 1387-1388, 1397->exit, 1410-1412, 1426-1431, 1458-1460, 1464-1468, 1472-1474, 1491->exit, 1497-1498, 1502, 1514-1516, 1520-1525, 1529-1532, 1537-1545, 1548-1551, 1564, 1569, 1576, 1580, 1587-1591, 1601, 1629, 1671-1672, 1677-1688, 1710-1757, 1769->1785, 1780-1784, 1798-1799, 1808, 1852-1853, 1915-1940, 1976, 1985, 2005-2013, 2018->2020, 2022->2025, 2034-2051, 2057->2060, 2061, 2070->2073, 2076-2089, 2092, 2100, 2112->2126, 2126->exit, 2147-2150, 2156-2157, 2161, 2165-2167, 2174-2179, 2212, 2216-2218, 2229-2261, 2266, 2278-2286, 2289, 2295, 2298, 2307-2311, 2315-2320, 2323, 2332-2335, 2353-2357, 2410-2423, 2430-2445, 2475, 2479-2491, 2499, 2501, 2505, 2559->2562, 2735->2744, 2758-2769, 2770->exit, 2777-2789, 2809-2812, 2819-2821, 2824-2828, 2849, 2853-2868, 2902, 2909, 2923-2924, 2929, 2947, 2951-2954, 2959->2961, 2984, 2989, 2994-3000, 3011, 3018-3020, 3038-3039, 3056-3057, 3105, 3118-3126, 3134->3142, 3169-3183, 3187-3200, 3208-3210, 3443-3444, 3464, 3482-3494, 3503, 3517-3528, 3532-3568, 3624, 3655-3656, 3662, 3666-3676, 3680-3681, 3687-3783, 3787-3791, 3797-3844, 3858, 3860, 3866, 3869->3881, 3879, 3894, 3926, 3934-3936, 3940-3941
+upstream/weblate/weblate/trans/validators.py             112     40     48      1  55.6%   133-134, 140-147, 153, 171-172, 179-180, 192-193, 199-207, 211-226, 231-238, 247-256
+upstream/weblate/weblate/trans/views/edit.py            1058    869    390      0  13.1%   170, 187-188, 195-196, 205-357, 362-370, 381, 386, 391-394, 399-402, 407-412, 419-425, 437-448, 453-458, 470-500, 504, 508, 512, 516-517, 525, 531, 535-551, 557, 561-563, 571-579, 583-591, 597-617, 623, 639, 646-648, 654-685, 691-724, 743-759, 763-767, 773-801, 812-833, 837-858, 872-888, 902, 921-963, 968-1058, 1066-1088, 1095-1127, 1133-1155, 1162-1200, 1208-1250, 1257-1260, 1267-1294, 1299-1315, 1320, 1331-1351, 1361-1440, 1446-1533, 1615-1737, 1745-1768, 1776-1791, 1799-1812, 1820-1895, 1902-1905, 1913-1934, 1960-1973, 1994-2055, 2060-2076, 2087-2090, 2108-2114, 2138-2153, 2167-2178, 2190-2216, 2222-2244, 2257-2274
+--------------------------------------------------------------------------------------------------
+TOTAL                                                  13038   7996   4382    202  32.9%
+
+| Scope | Statements | Stmt % | Branches | Branch % |
+|---|---|---|---|---|
+| **22 in-scope functions (100% gate)** | 410/410 | **100.0** | 268/268 | **100.0** |
+| 5 excluded functions (measured only) | 27/88 | 30.7 | 20/56 | 35.7 |
+| Whole Weblate package (for comparison; tests target only W1/W2) | 33822/134241 | 25.2 | 2449/33176 | 7.4 |

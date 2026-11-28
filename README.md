@@ -47,6 +47,10 @@ Requires Docker Desktop and Python 3.12+ (standard library only).
 ./scripts/weblate.ps1 test-api # run the API tests (pytest in the pinned test image)
 python tests/team/api/generate_cases.py   # regenerate EP/BVA cases from the focused OpenAPI spec
 ./scripts/weblate.ps1 down     # stop (data is kept)
+./scripts/whitebox.ps1 test   # white-box tests with statement + branch coverage (docs/white-box-testing.md)
+./scripts/whitebox.ps1 mutate -PytestArgs permissions -Workers 8   # Cosmic Ray mutation run (validators | permissions)
+./scripts/whitebox.ps1 sonar  # SonarQube Community analysis of the W1/W2 modules
+./scripts/whitebox.ps1 down   # remove the throwaway test database and SonarQube
 ./scripts/switch-student.ps1 2 # select the student doing the work (1, 2 or 3; docs/environment.md section 9)
 python scripts/verify_upstream.py --online   # check upstream/weblate is unmodified
 ```
@@ -62,7 +66,10 @@ committed. More detail: [docs/environment.md](docs/environment.md).
 | `deploy/weblate/` | Docker Compose file and settings template for the local stack |
 | `docker/test/` | Test image (the pinned Weblate image plus pinned test tools) |
 | `tests/team/api/` | API tests, focused OpenAPI spec, generator, generated cases, constraint demo, coverage report |
-| `scripts/` | `weblate.ps1` (wrapper), `switch-student.ps1` (selects the student's GitHub account and Git author), `sqe_fixture.py` (seed/verify/reset), `verify_upstream.py`, `source_inventory.py` (function inventory), `check_docs.py` (document consistency checks) |
+| `tests/team/whitebox/` | White-box tests of the 22 in-scope functions (Weblate's own test fixtures), MCC/MC/DC, CFG basis paths, call-path check, function-level coverage report |
+| `tests/team/mutation/` | Cosmic Ray configurations, the two custom operators (CMO-1, CMO-2) and their self-test, run scripts, mutation report |
+| `tests/team/sonar/` | SonarQube run script and result export |
+| `scripts/` | `weblate.ps1` (wrapper), `whitebox.ps1` (white-box tests, mutation, SonarQube), `switch-student.ps1` (selects the student's GitHub account and Git author), `sqe_fixture.py` (seed/verify/reset), `verify_upstream.py`, `source_inventory.py` (function inventory), `check_docs.py` (document consistency checks) |
 | `docs/` | Project documentation |
 | `evidence/` | Saved outputs of each phase |
 | `local/` | Git-ignored: secrets, accounts, scratch |

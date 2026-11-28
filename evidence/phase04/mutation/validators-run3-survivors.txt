@@ -1,0 +1,20 @@
+[job-id] 1961d93053864a3cbca256f5501bc64c
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Eq_Is 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+=== DIFF ===
+--- mutation diff ---
+--- a//tmp/mut/weblate/trans/validators.py
++++ b//tmp/mut/weblate/trans/validators.py
+@@ -106,7 +106,7 @@
+     example to change the state, must keep working. Reusing stored text must
+     not grow the aggregate size, as an alternative can be repeated.
+     """
+-    if new_target == old_target:
++    if new_target is old_target:
+         return
+     is_multivalue = unit.translation.component.is_multivalue
+     # Checked first, the following checks scale with the number of alternatives
+============
+total jobs: 310
+complete: 310 (100.00%)
+surviving mutants: 1 (0.32%)

@@ -1,0 +1,144 @@
+[
+ {
+  "key": "82824497-d269-482f-b139-5289951fec0e",
+  "rule": "python:S3516",
+  "severity": "BLOCKER",
+  "component": "sqe-weblate:upstream/weblate/weblate/api/serializers.py",
+  "project": "sqe-weblate",
+  "line": 4289,
+  "hash": "62ac57dd32c6302630e54dadf967279e",
+  "textRange": {
+   "startLine": 4289,
+   "endLine": 4289,
+   "startOffset": 8,
+   "endOffset": 16
+  },
+  "flows": [
+   {
+    "locations": [
+     {
+      "component": "sqe-weblate:upstream/weblate/weblate/api/serializers.py",
+      "textRange": {
+       "startLine": 4296,
+       "endLine": 4296,
+       "startOffset": 8,
+       "endOffset": 20
+      },
+      "msg": "returned value",
+      "msgFormattings": []
+     }
+    ]
+   },
+   {
+    "locations": [
+     {
+      "component": "sqe-weblate:upstream/weblate/weblate/api/serializers.py",
+      "textRange": {
+       "startLine": 4294,
+       "endLine": 4294,
+       "startOffset": 12,
+       "endOffset": 24
+      },
+      "msg": "returned value",
+      "msgFormattings": []
+     }
+    ]
+   }
+  ],
+  "status": "OPEN",
+  "message": "Refactor this method to not always return the same value.",
+  "effort": "2min",
+  "debt": "2min",
+  "author": "",
+  "tags": [
+   "design",
+   "confusing"
+  ],
+  "creationDate": "2026-11-28T09:40:35+0000",
+  "updateDate": "2026-11-28T09:40:35+0000",
+  "type": "CODE_SMELL",
+  "scope": "MAIN",
+  "quickFixAvailable": false,
+  "messageFormattings": [],
+  "codeVariants": [],
+  "cleanCodeAttribute": "LOGICAL",
+  "cleanCodeAttributeCategory": "INTENTIONAL",
+  "impacts": [
+   {
+    "softwareQuality": "MAINTAINABILITY",
+    "severity": "BLOCKER"
+   }
+  ],
+  "issueStatus": "OPEN",
+  "prioritizedRule": false,
+  "fromSonarQubeUpdate": false,
+  "internalTags": [],
+  "linkedTicketStatus": "NOT_LINKED"
+ },
+ {
+  "key": "1f1b95a3-2c4a-48f8-8a0b-b5904fcd1376",
+  "rule": "python:S2077",
+  "severity": "MAJOR",
+  "component": "sqe-weblate:upstream/weblate/weblate/trans/models/unit.py",
+  "project": "sqe-weblate",
+  "line": 252,
+  "hash": "508a36ce9575c18069d9f8fc35c8b750",
+  "textRange": {
+   "startLine": 252,
+   "endLine": 252,
+   "startOffset": 12,
+   "endOffset": 39
+  },
+  "flows": [
+   {
+    "locations": [
+     {
+      "component": "sqe-weblate:upstream/weblate/weblate/trans/models/unit.py",
+      "textRange": {
+       "startLine": 234,
+       "endLine": 240,
+       "startOffset": 14,
+       "endOffset": 9
+      },
+      "msgFormattings": []
+     }
+    ]
+   }
+  ],
+  "status": "OPEN",
+  "message": "Make sure that formatting this SQL query is safe here.",
+  "effort": "20min",
+  "debt": "20min",
+  "author": "",
+  "tags": [
+   "cwe",
+   "bad-practice",
+   "former-hotspot",
+   "sql"
+  ],
+  "creationDate": "2026-11-28T09:40:35+0000",
+  "updateDate": "2026-11-28T09:40:35+0000",
+  "type": "VULNERABILITY",
+  "scope": "MAIN",
+  "quickFixAvailable": false,
+  "messageFormattings": [],
+  "codeVariants": [],
+  "cleanCodeAttribute": "COMPLETE",
+  "cleanCodeAttributeCategory": "INTENTIONAL",
+  "impacts": [
+   {
+    "softwareQuality": "SECURITY",
+    "severity": "MEDIUM"
+   },
+   {
+    "softwareQuality": "MAINTAINABILITY",
+    "severity": "LOW"
+   }
+  ],
+  "issueStatus": "OPEN",
+  "prioritizedRule": false,
+  "fromSonarQubeUpdate": false,
+  "internalTags": [],
+  "linkedTicketStatus": "NOT_LINKED"
+ }
+]

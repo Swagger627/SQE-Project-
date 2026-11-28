@@ -1,0 +1,37 @@
+[job-id] 8e102ff358314400b58f99add66b9dba
+/tmp/mut/weblate/auth/permissions.py sqe/DropPermissionCondition 31
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+=== DIFF ===
+--- mutation diff ---
+--- a//tmp/mut/weblate/auth/permissions.py
++++ b//tmp/mut/weblate/auth/permissions.py
+@@ -670,7 +670,7 @@
+             gettext("Can not perform this operation without an e-mail address.")
+         )
+ 
+-    if project and not check_enforced_2fa(user, project):
++    if (not check_enforced_2fa(user, project)):
+         # This would later fail in check_permission, but we can give a nicer error
+         # message here when checking this specifically.
+         return Denied(
+============
+[job-id] 5138efbfad014054b4d91a47824b19db
+/tmp/mut/weblate/auth/permissions.py core/ReplaceComparisonOperator_Gt_NotEq 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+=== DIFF ===
+--- mutation diff ---
+--- a//tmp/mut/weblate/auth/permissions.py
++++ b//tmp/mut/weblate/auth/permissions.py
+@@ -754,7 +754,7 @@
+         not is_vote
+         and translation
+         and translation.suggestion_voting
+-        and translation.suggestion_autoaccept > 0
++        and translation.suggestion_autoaccept != 0
+         and not check_permission(user, "unit.override", obj)
+     ):
+         return Denied(
+============
+total jobs: 2581
+complete: 2581 (100.00%)
+surviving mutants: 2 (0.08%)

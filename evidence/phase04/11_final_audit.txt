@@ -1,0 +1,25 @@
+== date
+2026-11-28T13:58:00+05:00
+== upstream
+files: manifest 2693, on disk 2693; missing 0, extra 0, modified 0
+online check against GitHub WeblateOrg/weblate@3562388: manifest matches (2693 files)
+PASS
+== documents
+checked: 18 risks, 16 estimates, 12 FRs, 4 BRs, 13 observations, 27 functions, 14 documents
+ALL DOCUMENT CHECKS PASS
+== fixture
+FIXTURE AT BASELINE
+== secrets and AI mentions
+files scanned: 187; current secret values checked: 9; hits: 0; token-shaped strings: 0; AI tool names outside docs/ai-use-log.md (non-evidence): 0
+local/ ignored: local/sqe-accounts.env
+== repository
+e56544a09d1eecd5a30ec1c12a1c08a6ab25d58c
+e56544a09d1eecd5a30ec1c12a1c08a6ab25d58c
+private
+17
+== docker
+6
+sqe-unit-db
+sqe-weblate-weblate-1
+sqe-weblate-database-1
+sqe-weblate-cache-1

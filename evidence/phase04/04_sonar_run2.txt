@@ -1,0 +1,49 @@
+﻿SonarQube is up: 26.10.0.133078
+== analysis: sqe-weblate (Sonar way profile and gate; application + test code; coverage imported)
+07:54:04.188 INFO  Starting rules execution
+07:54:08.076 INFO  Finished step rules execution in 3885ms
+07:54:08.078 INFO  Sensor Cobertura Sensor for Python coverage [python]
+07:54:20.815 INFO  Parsing report '/work/out/whitebox/coverage.xml'
+07:54:25.660 INFO  Sensor Cobertura Sensor for Python coverage [python] (done) | time=17581ms
+07:54:39.873 INFO  ------------- Check Quality Gate status
+07:54:49.944 INFO  QUALITY GATE STATUS: PASSED - View details on http://sqe-sonarqube:9000/dashboard?id=sqe-weblate
+07:54:50.060 INFO  EXECUTION SUCCESS
+== analysis: sqe-weblate-complexity (function complexity only)
+07:55:13.393 INFO  Starting rules execution
+07:55:16.541 INFO  Finished step rules execution in 3147ms
+07:55:43.410 INFO  ANALYSIS SUCCESSFUL, you can find the results at: http://sqe-sonarqube:9000/dashboard?id=sqe-weblate-complexity
+07:55:43.511 INFO  EXECUTION SUCCESS
+python : Traceback (most recent call last):
+At D:\SQE project\tests\team\sonar\run_sonar.ps1:93 char:5
++     python -I -B (Join-Path $repo 'tests/team/sonar/sonar_report.py') ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "D:\SQE project\tests\team\sonar\sonar_report.py", line 139, in <module>
+    main(sys.argv[1])
+    ~~~~^^^^^^^^^^^^^
+  File "D:\SQE project\tests\team\sonar\sonar_report.py", line 78, in main
+    hotspots = paged('/api/hotspots/search', 'hotspots', projectKey='sqe-weblate')
+  File "D:\SQE project\tests\team\sonar\sonar_report.py", line 42, in paged
+    data = get(path, p=page, ps=500, **params)
+  File "D:\SQE project\tests\team\sonar\sonar_report.py", line 36, in get
+    return json.load(urllib.request.urlopen(req, timeout=120))
+                     ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\fasee\AppData\Local\Programs\Python\Python313\Lib\urllib\request.py", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\fasee\AppData\Local\Programs\Python\Python313\Lib\urllib\request.py", line 495, in open
+    response = meth(req, response)
+  File "C:\Users\fasee\AppData\Local\Programs\Python\Python313\Lib\urllib\request.py", line 604, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "C:\Users\fasee\AppData\Local\Programs\Python\Python313\Lib\urllib\request.py", line 533, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\fasee\AppData\Local\Programs\Python\Python313\Lib\urllib\request.py", line 466, in _call_chain
+    result = func(*args)
+  File "C:\Users\fasee\AppData\Local\Programs\Python\Python313\Lib\urllib\request.py", line 613, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 400: 
+run token revoked

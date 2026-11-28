@@ -1,0 +1,16 @@
+# Statement + branch coverage of the pinned Weblate package (all of it is measured, so the selected-scope figure
+# from function_coverage.py can be compared with overall Weblate coverage). Nothing in the selected functions is
+# excluded: no pragmas are added to upstream/ and no lines are omitted.
+[run]
+branch = True
+source = /work/upstream/weblate/weblate
+omit =
+    */weblate/settings*.py
+    */weblate/*/tests/*
+    */weblate/*/migrations/*
+
+[report]
+precision = 1
+
+[html]
+title = Weblate 2026.11.2 white-box coverage (SQE Phase 04)

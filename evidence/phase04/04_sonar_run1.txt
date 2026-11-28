@@ -1,0 +1,11 @@
+﻿SonarQube is up: 26.10.0.133078
+admin password replaced (stored in local/sonar.env)
+run token revoked
+Invoke-RestMethod : The remote server returned an error: (400) Bad Request.
+At D:\SQE project\tests\team\sonar\run_sonar.ps1:28 char:5
++     Invoke-RestMethod -Method $Method -Uri "$base$Path" -Headers @{ A ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (System.Net.HttpWebRequest:HttpWebRequest) [Invoke-RestMethod], WebExc 
+   eption
+    + FullyQualifiedErrorId : WebCmdletWebResponseException,Microsoft.PowerShell.Commands.InvokeRestMethodCommand
+ 

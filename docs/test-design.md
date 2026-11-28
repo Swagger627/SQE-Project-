@@ -3,8 +3,12 @@
 **Status after Phase 03 (API level):** §1 DT-01 to DT-04, §3 transitions, and the §4/§5 inventories executed and
 passed through the API (`tests/team/api/`; results `evidence/phase03/08_api_coverage.md`, run 6: 178 passed, 2
 xfailed for DC-01). Test-ID mapping: API-DT0x-n = `test_api_dt0x_*[Rn…]` (DT-03 by cell, e.g. `[10-text]`);
-API-ST-Txx/Dxx = `test_api_st_allowed[Txx]` / `test_api_st_disallowed[Dxx]`. Unit-level (UT-*), MCC/MC/DC and
-Playwright items below remain PLANNED.
+API-ST-Txx/Dxx = `test_api_st_allowed[Txx]` / `test_api_st_disallowed[Dxx]`. Playwright items below remain PLANNED.
+
+**Status after Phase 04 (unit level, white-box):** §2 MCC and MC/DC executed against the real source and passed
+(BR-03: all 8 combinations and the pairs C1 R2↔R6, C2 R2↔R4, C3 R2↔R1; BR-02: 4 combinations and both pairs; F20: 6
+combinations), `tests/team/whitebox/test_mcdc.py`. The planned UT-* IDs map to the white-box test classes listed
+in traceability.md (for example UT-BR03-1…8 = `BR03MCC::test_mcc_R1…R8`). Results: docs/white-box-testing.md.
 
 Design artifacts for Phases 03-05. Nothing here is an executed test unless it says *preliminary*, which means
 a Phase 01B probe (`evidence/phase01b/`), not a formal test. States are written by code: 0 Empty, 10 Needs

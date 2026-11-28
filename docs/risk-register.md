@@ -95,3 +95,16 @@ the risk is closed only by an exit criterion ([release-criteria.md](release-crit
 | PR-06 | W1-05, W2-08: repeated saves and approvals add no change entry and no unit | - |
 | PR-08 | FR-12 control and stale-editor tests at HTTP level: stale save refused, reviewer's state kept | Playwright two-context flow; unit tests F10, F11 |
 | PJ-02, PJ-03 | Throttling (HTTP 429) appeared after about 5,000 admin requests in an hour (OBS-11). Mitigated by lighter restores and an admin-only limit override | CI needs the same override, or fewer setup requests |
+
+## 6. Status after Phase 04 (unit level, white-box; scores unchanged until all levels have run)
+
+| ID | Unit-level evidence (`evidence/phase04/`, docs/white-box-testing.md) | Still open |
+|---|---|---|
+| PR-01 | BR-02 MCC 4/4 and MC/DC pairs on F17; F20 6 combinations; CMO-2 mutants in F17/F19 killed | Playwright access checks |
+| PR-02 | BR-03 MCC 8/8 and MC/DC pairs C1/C2/C3 on F18; all F18 mutants killed (S20 after an added test) | Playwright UC-05 including a forced POST |
+| PR-03 | F02/F03/F22/F25 at 100% branch coverage, including the OBS-01 branch; OBS-12 found (misleading message, still refused); DC-02 found (read-only state handling) | Triage of DC-02 and OBS-12 |
+| PR-04 | F12-F16, F21 at 100% branch coverage, BVA at N and H; CMO-1 mutants (H→N, H→N+100) killed; all killable `validators.py` survivors killed | Playwright UC-06 |
+| PR-08 | F10, F11 and the F08 stale checks at 100% branch coverage | Playwright two-context flow |
+| PJ-01 | **Mitigated:** all 22 functions at 100% statement and branch coverage, without exclusions or pragmas | - |
+| PJ-02 | Weblate (1.2-1.9 GB), SonarQube (2.6 GB) and up to 10 mutation workers ran on the laptop. Under that load the Phase 03 API run timed out (run 2); it passed on an idle machine. SonarQube was stopped when not needed. | Run heavy tools one at a time, as planned |
+| PJ-03 | Measured: about 1 mutant per minute sequentially (a full run of 275 would take about 4.5 hours); on 10 local workers, 113 mutants took about 10 minutes. Too long for every PR on hosted CI | CI design: mutation of changed business-rule functions only, or a scheduled full run |

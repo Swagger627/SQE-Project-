@@ -1,2 +1,4 @@
 # Keep the imported upstream source byte-identical to the pinned commit (no line-ending conversion)
 upstream/weblate/** -text
+# Shell scripts run inside Linux containers: always LF, whatever core.autocrlf says
+*.sh text eol=lf

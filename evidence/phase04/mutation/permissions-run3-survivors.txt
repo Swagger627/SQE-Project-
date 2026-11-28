@@ -1,0 +1,58 @@
+[job-id] cf03256208a8426f8ebe4b386335da63
+/tmp/mut/weblate/auth/permissions.py sqe/DropPermissionCondition 31
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+=== DIFF ===
+--- mutation diff ---
+--- a//tmp/mut/weblate/auth/permissions.py
++++ b//tmp/mut/weblate/auth/permissions.py
+@@ -670,7 +670,7 @@
+             gettext("Can not perform this operation without an e-mail address.")
+         )
+ 
+-    if project and not check_enforced_2fa(user, project):
++    if (not check_enforced_2fa(user, project)):
+         # This would later fail in check_permission, but we can give a nicer error
+         # message here when checking this specifically.
+         return Denied(
+============
+[job-id] 26f95d2e4939468ebce9628b655dcf3b
+/tmp/mut/weblate/auth/permissions.py sqe/DropPermissionCondition 48
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+=== DIFF ===
+--- mutation diff ---
+--- a//tmp/mut/weblate/auth/permissions.py
++++ b//tmp/mut/weblate/auth/permissions.py
+@@ -751,11 +751,7 @@
+     if is_vote and translation and not translation.suggestion_voting:
+         return Denied(gettext("Suggestion voting is disabled."))
+     if (
+-        not is_vote
+-        and translation
+-        and translation.suggestion_voting
+-        and translation.suggestion_autoaccept > 0
+-        and not check_permission(user, "unit.override", obj)
++        not is_vote and translation and translation.suggestion_autoaccept > 0 and not check_permission(user, "unit.override", obj)
+     ):
+         return Denied(
+             gettext(
+============
+[job-id] f51a9586a2ad499da959dee2736ef0d0
+/tmp/mut/weblate/auth/permissions.py core/ReplaceComparisonOperator_Gt_NotEq 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+=== DIFF ===
+--- mutation diff ---
+--- a//tmp/mut/weblate/auth/permissions.py
++++ b//tmp/mut/weblate/auth/permissions.py
+@@ -754,7 +754,7 @@
+         not is_vote
+         and translation
+         and translation.suggestion_voting
+-        and translation.suggestion_autoaccept > 0
++        and translation.suggestion_autoaccept != 0
+         and not check_permission(user, "unit.override", obj)
+     ):
+         return Denied(
+============
+total jobs: 2581
+complete: 2581 (100.00%)
+surviving mutants: 3 (0.12%)

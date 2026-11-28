@@ -1,0 +1,2 @@
+[cosmic_ray.operator_providers]
+sqe = sqe_cr_operators:OperatorProvider

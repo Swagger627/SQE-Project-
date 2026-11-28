@@ -1,0 +1,933 @@
+[job-id] 5ebdffadb0d44700912026930e80e247
+/tmp/mut/weblate/trans/validators.py sqe/HardLimitConfusion 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] bc5586d01f514e28b8480449001dd177
+/tmp/mut/weblate/trans/validators.py sqe/HardLimitConfusion 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] f2946ab33db2455aa9cbfffd9a1efaa6
+/tmp/mut/weblate/trans/validators.py sqe/HardLimitConfusion 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 301f57256b1f4c3c824d2ac8bf06d74e
+/tmp/mut/weblate/trans/validators.py sqe/HardLimitConfusion 3
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] a17c192fb38841e19f756f59864eca6d
+/tmp/mut/weblate/trans/validators.py sqe/DropPermissionCondition 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 9e5fbff8ad174853a4466febd2b03319
+/tmp/mut/weblate/trans/validators.py sqe/DropPermissionCondition 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 23cf24e23b864577a88d0c74a0fa4e7d
+/tmp/mut/weblate/trans/validators.py sqe/DropPermissionCondition 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 326538a1b64a425cac43d4e8fdea644c
+/tmp/mut/weblate/trans/validators.py sqe/DropPermissionCondition 3
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 0e683626c80747559d7ad79653b78dfb
+/tmp/mut/weblate/trans/validators.py sqe/DropPermissionCondition 4
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] b150266b39d24a869f1452cb1de6ffd4
+/tmp/mut/weblate/trans/validators.py sqe/DropPermissionCondition 5
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 8cacb91e86df4a328ff91b669f62a65e
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Add_Sub 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 3f9410c80f634ffd82543915cfac1ff4
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Add_Sub 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 16519e72b35c42a987b794094d72f441
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Add_Mul 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 203b1ffed1994e68a23a1fcef3099a67
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Add_Mul 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 4c3e959dc61245d79eb8c354480d4e29
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Add_Div 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] dae086f301a9435b8e581e863bd474dd
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Add_Div 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 96e94026ad204009bdc0cd761896142b
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Add_FloorDiv 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] d87d9ecefb1b4151a351c478984f8fa8
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Add_FloorDiv 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 9353109cef4643e18c1755690be2e78b
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Add_Mod 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 54ad3f5c805b42c084aaf263e6e2dc52
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Add_Mod 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 60325ba78e034c4e9ff2715a64020be6
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Add_Pow 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 6025fb4d15514c0da81cb097c8a8d827
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Add_Pow 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] ea60dfa05cf14a9c88511d50f0176bbe
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Add_RShift 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 0540ee89162b4745a66fb6aba182bc16
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Add_RShift 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 8551d62747924a0f84b59f3db83c3bcf
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Add_LShift 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 29eadda522c942e381169e7d807704bd
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Add_LShift 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 72e5c01e7c484845b2986f4af7b5827a
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Add_BitOr 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 4b9ca6929f514ee494565d7a942e1591
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Add_BitOr 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 54640979251643c99d052499f78098ab
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Add_BitAnd 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 20f2776591494e07bd8d085467c577b4
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Add_BitAnd 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] c20bcc0aa19a4ddd86991736c2e77919
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Add_BitXor 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 6dfe90bed2e142a8920e7e3fd9327dd2
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Add_BitXor 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 678f906abaeb496887286db467d16627
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mul_Add 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] c50ec7be4e8c425eb77056e33ce3a83e
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mul_Add 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 9b4a50a6fb974051a35e4d90b44bf586
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mul_Add 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] fa7e503f42384829ba32ffe0ffae04ab
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mul_Sub 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 3042382e78fd41c59f2b33f810b9a706
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mul_Sub 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 380e075e26154375b137b09bdf4a98c1
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mul_Sub 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 76a1bd5bc45c447ab8aae13feafdd3f2
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mul_Div 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] af5279f86ad845fc80b8f72093f07c2f
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mul_Div 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 81ef47a7abbc4fceaf373dfe97088c11
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mul_Div 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 3af172a085644a14b0ed4fe1be805178
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mul_FloorDiv 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 1c33e7b5c02d4f88976b966e5f069f0c
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mul_FloorDiv 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 6dc14077d22d4141ab3414e7c1790e3f
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mul_FloorDiv 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 8dd6cb0b4338420fab865958a5d93f5c
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mul_Mod 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 0e2779c602af471cb233c486a74b8944
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mul_Mod 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 24702a7f555e435084485ad5e8d7a744
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mul_Mod 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 72bf3898116d47648be1e0a117783707
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mul_Pow 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 585325e85ea84735b1783ee31b0c8b10
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mul_Pow 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] d01cc45eac5843398e0c4f2922006596
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mul_Pow 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 4f5f2cf2e28a467c930259ec68548df8
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mul_RShift 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 2f5910f61e1048d18e7e92ce376a3ca7
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mul_RShift 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 4e663bc881284ac99f9c9c150274f013
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mul_RShift 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 7cc856118cd94789bb2bb8d1103a0559
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mul_LShift 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 4d0cdb7f0b5f43ad9034c9119f34ca3e
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mul_LShift 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] e9d2223f07934de095eb3d7345806cd2
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mul_LShift 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 03834108056642398f107d04f6f612fb
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mul_BitOr 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] a95cce85f91548c2b34de59b7c9c8d06
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mul_BitOr 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 6bd73e6eef614b4fa2f8e0829b1e7eda
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mul_BitOr 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 70878d91cbc2492fa1358d86c91246f0
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mul_BitAnd 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 90b274e678274f6ab78b6c07bc83be10
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mul_BitAnd 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 13399f2959f34bbd92db2cf82b7c6b62
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mul_BitAnd 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] f4f41ac4f28d4f9890afdb050ce7d009
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mul_BitXor 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 151d4315527f4b14a35fba2b518c3256
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mul_BitXor 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 081bdd87d2824429849b0dcf3e710895
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mul_BitXor 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 93e06ed56c6c49768140ce8f6048f9d0
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_Add 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 826096acd71f4899be7e5d415c163d71
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_Add 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 677d1c3b763c4fc78e65fcd71ccd936c
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_Add 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 0c0b54a4ab87497bb5e45bde03e88f2e
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_Add 3
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] b695c28f85c5439caf6eaea200fb6421
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_Sub 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 51b4277f377243458c49ce1f752a3c70
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_Sub 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 01be14ea842c46108c14b622ef8162b0
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_Sub 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] b6353e2fcf244e35aa3b5fdd3d1ed061
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_Sub 3
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 57b088321b4c47f1a1ea956a344a7eed
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_Mul 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 18e960d46ec947ed94bba21e73a4cd1a
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_Mul 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] f5d2282624ff4bf8adc6f20dc35ff9c2
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_Mul 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 0f8aabe8cb07461392aa56d052330487
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_Mul 3
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 8db37106e51846e497ab6fb81a5ea48d
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_Div 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] de446bbf1863425fb927b29e5980fa99
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_Div 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] fef9e7147c234f1aad1f140c7778622f
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_Div 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 23d59eb7d48b4b6490c2b2979643ad29
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_Div 3
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 45cd812fa7064db6bb5ffae517b61795
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_FloorDiv 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] eca7d249ffdc4be9a0533a44076f128a
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_FloorDiv 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 9d2fcdea41e04b9c9dbcd8d3e9bc71f1
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_FloorDiv 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 82b23ef145d34fb893f0a1b8387a732c
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_FloorDiv 3
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 52802782500c4b1d865f7dd810f096f3
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_Pow 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] d4ff5c4ee24545ae861f65f16b9c5505
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_Pow 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 65b55337c7fb4312a5e2145754a4aa52
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_Pow 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 8adce772481b450e9318a857c4211e5d
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_Pow 3
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 23b9eb45fc6544d9ac1b3f33fa2034d6
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_RShift 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] c316e8638d0541eab78f6e7322da5f02
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_RShift 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] db929d812acc47f0b245b2660508b6ca
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_RShift 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 68a7c4156fc544f3b32709a81dff0c7f
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_RShift 3
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] fc4e7e3801414d268232921979f13a8e
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_LShift 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 8bc4b5fd90a14cae9111f0909bb1a46e
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_LShift 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] de18315c84184926aa83039005d701b3
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_LShift 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 3c06d587432f4a8f815a4afc7ea68b59
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_LShift 3
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] eb548b8b0eab41fba9984db3e66b7b90
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_BitOr 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] d7a30838941d440cb6cdeb4184eb2106
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_BitOr 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 24a60d969ff04204adb9a906b3b22757
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_BitOr 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 95a6a44553204d0ab09fc62fc21d77d8
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_BitOr 3
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] d0aff1d66eef4a1d8269a90798783f4d
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_BitAnd 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 9b03c23f11274c209f604a28ae0a881c
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_BitAnd 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 9383aee95d1841f49cf0f0372dadf4bc
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_BitAnd 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] bbda54495fca4b02bbd3a6ed40dbc915
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_BitAnd 3
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 527c2592f3cc48719f4b40102f7638c4
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_BitXor 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] ac1fc240962f4de08caea9e8786e46ec
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_BitXor 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 08601a1166464eb6adf2421d982f0191
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_BitXor 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 7e7e1551c9854ad0ae82bf58a3907ac8
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_Mod_BitXor 3
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 5c64cfa67dcf46e9afbc8add0871fc8b
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_Add 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 897189c82c334d7ab5026405f7a0307d
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_Add 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] cd411a00b1974c1d88a07ca8442a63e6
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_Add 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 21fb2cc75e19452bb685793bd1e428b2
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_Add 3
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 9f06664729fd48ed92ea25a9956f0478
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_Add 4
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 1fa73895fc8e4320b4e4723f0ffa7cc4
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_Add 5
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] ef096fa62f9647db89a50107a468c7c0
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_Sub 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 7887b270f54c4327be85e09df3fa4120
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_Sub 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] a96a4df938184d898a214a18743df0d1
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_Sub 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 5eba2ac64bd8436c83b078cb1a31e506
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_Sub 3
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 6e4164ddd33f417e90ca2dcea45c6887
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_Sub 4
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] d5761cc91b254136bc026c4707eb7c84
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_Sub 5
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] ca74e29614e141268b3da7c05afcd2e1
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_Mul 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] dce1d8f96ae0490c9b5f79cdab3247f8
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_Mul 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] a614edaf158a45668878c4434b61313c
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_Mul 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 3175927c38714d8d8cb817d634dae19a
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_Mul 3
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] a5d82de512c043b190a18e32597324ac
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_Mul 4
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 134c4852c02f4945bb705ba5ce89cbaa
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_Mul 5
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 5eef3421549443c487afbf8c974a9e3b
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_Div 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 68a26099a0514b388c5fffec60f6bbc0
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_Div 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 26d9aa2252c7423390650af80539f1e9
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_Div 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 222c4266dce44c1ebd9b43c598d82101
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_Div 3
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 381fe66f781c4f90b172dab95026f2f0
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_Div 4
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 9db750fb437b4286aedd377716980d70
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_Div 5
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] f4c9706489aa4c8abaf63970a8f41717
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_FloorDiv 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] ae9e8dcfafd94c41839a82e9d226fa4e
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_FloorDiv 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 5bcec6d136ca4bd3857ab06def50da54
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_FloorDiv 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 1140a2bdb4844c078c9b7489c1c2696c
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_FloorDiv 3
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 2cea9fe987864c349a6bd875ca4f5c3a
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_FloorDiv 4
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] e38150f915664eb789bf823bdd2f91bd
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_FloorDiv 5
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 762ebe888c7f4ef8877175128a624ca5
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_Mod 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 9215c5fedd6d43f8ae8a7e4995b4e244
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_Mod 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 87f1a57255c54d0bae1838099a9020f7
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_Mod 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 8f5ab5c1a5054ea493b158ebc8cfecb8
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_Mod 3
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] fb60837da7cd4f56b52e96428df8cd84
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_Mod 4
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] db40f57466694a59ada622eddbaf3849
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_Mod 5
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] b0bb91aaeec8434bb01d9195ba80ea6a
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_Pow 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] fafc096096334246a8e9763bec7175d7
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_Pow 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 89faa38d750441e581d80761b882af76
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_Pow 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 17eab5ab77f44e728db742cff21bb881
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_Pow 3
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 2fb79fdcefa34ebfbe17f49107cd2815
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_Pow 4
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 01d9a6c0297a4afca3567f4dc183d877
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_Pow 5
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 5aa0de43151446db8121e1892814fee8
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_RShift 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] cdae63612ed74edeac5a0acde2001bf5
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_RShift 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 7868fcd371704ba8a37386dacba92eaf
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_RShift 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] f1ccecba896641858fc44025aa38700e
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_RShift 3
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 16bab6e0eb704ce4ac1b0473ea2587ec
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_RShift 4
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] cdba7703aa7c4c02b39e230248ad686f
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_RShift 5
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 2a7430dc5f1748b99ced773c94eec059
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_LShift 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 1d3b553179d340d2ac7c7721caf45d50
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_LShift 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 708216e4028d4e2b9f756a3bb5df824c
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_LShift 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 6974abfff9c6427bbce2dd15133f6a67
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_LShift 3
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 25e500abd0f54c36b94b1c08d6982a45
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_LShift 4
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 770c66cb431346d3abe66aad2ca20e1a
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_LShift 5
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 8e04c04a5d4246d7aaedbdcdfd5c30cc
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_BitAnd 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 9408fe601e674a49894da30b6f6ad0f0
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_BitAnd 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 95215cf0ecf9414c98b13756851fce6f
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_BitAnd 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 5f7aaca4054245e7b6c9247dee72b99e
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_BitAnd 3
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 9a19eb6381ec4685b81550fadabe6dfa
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_BitAnd 4
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] dde6e43ebdac4e05aa619063eea34b85
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_BitAnd 5
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] a0737b15369f4e6296089e60886e5cf5
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_BitXor 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 86705eb7be124059b34173b67080c75d
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_BitXor 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 3ba18851e51c4ac99922d27242c8dbb0
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_BitXor 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] c2bd76c89f0c4405b2316e49bd728e5b
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_BitXor 3
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 7bb101c22fc345bd8961444bfb219d55
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_BitXor 4
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 9c84671c489a466c9421a64680e91608
+/tmp/mut/weblate/trans/validators.py core/ReplaceBinaryOperator_BitOr_BitXor 5
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] ca4d9705a35443ebbb3783ec76bf3a38
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Eq_NotEq 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] e840019fac604eca97d5d5a3bc0d5f49
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Eq_NotEq 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 051a36f2a2354d259e7433d1382d2e11
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Eq_Lt 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 3bfd6be3ba0f44c88aab2e8f5b0cbf62
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Eq_Lt 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] a771b9ad9b774dea872a2e50c104760d
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Eq_LtE 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] ce5ed6d4be8a4471918ce6005a896bd8
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Eq_LtE 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 51a8bf3f59854954a9b369dbfc269eb5
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Eq_Gt 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 37525da975b7488d94e299490e6d6900
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Eq_Gt 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] bb842ec164c74d90bdb4b7b274aae072
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Eq_GtE 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 2cffca4ec9484438b5375de042a0cba3
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Eq_GtE 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 1961d93053864a3cbca256f5501bc64c
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Eq_Is 0
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.SURVIVED
+[job-id] b0a43855039e4194b8c1dad6b9d3bb97
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Eq_IsNot 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] dabedb4cab1c43a3b64f07c88bd4ed3d
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_Eq 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 70530d25b18149c98b4e7f8965a69d30
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_Eq 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 5a8cf24ca36043c99b2c45ab530f6f7f
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_Eq 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 38c5e84c14c6488eba09a1414ffd9847
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_Eq 3
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 3fb3967453a749ca90f320a5c8b3d08a
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_Eq 4
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 88b00be7b2d742ebaaf47158785bcaf5
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_Eq 5
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 888284c827924d81993b71700a5d8fa8
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_Eq 6
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 18d6410ebaad4bd5b32a72f4482b689a
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_Eq 7
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] b6963c4b097f442386ec9d93ac327b9a
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_NotEq 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] e910ed053b8d45e2bca5eadd2e53ff56
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_NotEq 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 94e9ca9c5f724a94a7983680da67e4f9
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_NotEq 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 0b4e7ede7e11426c84162574baf77308
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_NotEq 3
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 7a505f849c174ab29943e378e775b2cc
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_NotEq 4
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 4afa5f4294254d6e9005ed3b56257dda
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_NotEq 5
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] a1b2a5e3645b4c40b68eead0fb82ebb0
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_NotEq 6
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 214603633e0f4290ba31ad9fbc612a97
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_NotEq 7
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 70fa9cb82e9a4f778d349172d37c9f29
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_Lt 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 98037f0e8879498dabe34d216acd8a46
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_Lt 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 6b337dd633cc4ebfb9b9b245a2741995
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_Lt 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] f0e36d3ec43b49eb85cbaf5e2dafff39
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_Lt 3
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 1a2984098b9d4054a5a7e6ca64fba057
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_Lt 4
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 5dcf61ad314241bab32c22f20a4dc4f2
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_Lt 5
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 5ba19a0a5e49491686a9181acb682e71
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_Lt 6
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 2e8de831fc2144d887772df21ec8e7d8
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_Lt 7
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 558b730c18f148bb83c38d56c4d7c3d3
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_LtE 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] e85955c62e77498982ec992a22e2402c
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_LtE 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 8f549284deac4a81a52f5b942082be56
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_LtE 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 7273d760ae0445b8a6426570b53a2a44
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_LtE 3
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 24970161c2f244edb4d86f06bfe8688e
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_LtE 4
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 12b28357ce09441582558bf361be38a3
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_LtE 5
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 89d7e711de1b4f2a8ab8d3b80ff558f2
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_LtE 6
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 9171b75d4f2a4316972de9751ad41b58
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_LtE 7
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 117e01c0dc034d168abeb653a2b2638b
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_GtE 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 206d8ee64d0448759288d3bdcf250804
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_GtE 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 1f9eb83337674f58b5b35d40c8369ae3
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_GtE 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 06fab737ea024e0fbb8e4b3795255b35
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_GtE 3
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] f9ba3cecbe014edfba31ff9dfc6e4156
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_GtE 4
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 3bcb0e4bb54b4cb197bb28a11de281dc
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_GtE 5
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] e55e6c7b6c92432e990ef384eea7496c
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_GtE 6
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 6c5fd1da650145938d78a6fd9768b866
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_GtE 7
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 53ebc54311484397bd477e5fcb855cb6
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_Is 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 0298a7b695d540cf8289e87ee73aafe5
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_Is 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] cca4aa79e4e04e3c9d457d48d8c8d7ff
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_Is 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 059ec96ac54744e88089c869b9fa62b4
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_Is 3
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 6cc93135b32d4e9e8c40ad3cad68f9f6
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_Is 4
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 09e9c0e561ba4a1496a2e58ce258430b
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_Is 5
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] e281c592e9ae4c5e93fa064d2e6d6e07
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_Is 6
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] bc0023e05ad442b188806803e5e580c5
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_Is 7
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 8daa253aa7ab4d68b0962dcb4866f2ba
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_IsNot 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 447a1e24225a448cb4528983a932090c
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_IsNot 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] e98397cdc02e4fb293a00ed9b3c91689
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_IsNot 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 7cbbc3c9938b40d792d0b594bcad2e10
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_IsNot 3
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 5693dd9b78e04ecaa97fa4692b15559a
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_IsNot 4
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] b45c51eb12b64813bbdc0709a48dee30
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_IsNot 5
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] d9955aab5be049bea1302180344cc240
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_IsNot 6
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 6bc5d090aef740fea5155d94b9360999
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_Gt_IsNot 7
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 83706272497545418defc12ea54d6295
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_IsNot_Is 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 8e2c7a87e4ba4543bde651c75fd402d2
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_IsNot_Is 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] e41191a476494a899f0c94d35679d330
+/tmp/mut/weblate/trans/validators.py core/ReplaceComparisonOperator_IsNot_Is 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 20281a8b01a24005801dbad89742cdd7
+/tmp/mut/weblate/trans/validators.py core/ReplaceUnaryOperator_Delete_Not 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 508218daa04248f48657a8fd4ceac313
+/tmp/mut/weblate/trans/validators.py core/ReplaceUnaryOperator_Delete_Not 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 1e570c3e017445299db915e8809cde55
+/tmp/mut/weblate/trans/validators.py core/ReplaceUnaryOperator_Delete_Not 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 1d9d7de80b954312baaea23b4786cca1
+/tmp/mut/weblate/trans/validators.py core/ReplaceUnaryOperator_Delete_Not 3
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] f766f41399114a64b6435b0d4113747b
+/tmp/mut/weblate/trans/validators.py core/ReplaceUnaryOperator_Delete_Not 4
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 96db4b34c3184f4d827ee44911fd37bf
+/tmp/mut/weblate/trans/validators.py core/ReplaceUnaryOperator_Delete_Not 5
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 3aa3aea2c8cf469baaf6161710e7f22e
+/tmp/mut/weblate/trans/validators.py core/AddNot 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 06abab6c4add42ddb22874697e42101c
+/tmp/mut/weblate/trans/validators.py core/AddNot 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 8b0fc4296d8f408eb993d52027021996
+/tmp/mut/weblate/trans/validators.py core/AddNot 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 6404961ed22f437f8386581defbf6c88
+/tmp/mut/weblate/trans/validators.py core/AddNot 3
+worker outcome: WorkerOutcome.NORMAL, test outcome: TestOutcome.KILLED
+[job-id] 0a969b4967ef41faa5262ba69c368525
+/tmp/mut/weblate/trans/validators.py core/AddNot 4
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 0ef80c36754844b8a02f87e2a7f0e8ed
+/tmp/mut/weblate/trans/validators.py core/AddNot 5
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] b69f3ab94e4f4736b9ec8b76a41aa8cf
+/tmp/mut/weblate/trans/validators.py core/AddNot 6
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] bbb5faf2a56c447b9b9178a209ee4921
+/tmp/mut/weblate/trans/validators.py core/AddNot 7
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 17cd335d21294522b06d9508b9d421c7
+/tmp/mut/weblate/trans/validators.py core/AddNot 8
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] dd3036e32f044d739a20fc6f7a060c71
+/tmp/mut/weblate/trans/validators.py core/AddNot 9
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 80ab77b9c56046a5b76858017e977be7
+/tmp/mut/weblate/trans/validators.py core/AddNot 10
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 279753e86fac43deb93bddde1e649417
+/tmp/mut/weblate/trans/validators.py core/AddNot 11
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 16af77ad213148ea87a783e12ccd5a5d
+/tmp/mut/weblate/trans/validators.py core/AddNot 12
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 4204b3d058f64ffc8be80e2c777f8d9a
+/tmp/mut/weblate/trans/validators.py core/AddNot 13
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 2ef38d68456044e8a5ffe05b56151e87
+/tmp/mut/weblate/trans/validators.py core/AddNot 14
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 01ac68da8aa64b4394da9b3116d82662
+/tmp/mut/weblate/trans/validators.py core/AddNot 15
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] eeec1a8fb42c499cab12ec039675a0b8
+/tmp/mut/weblate/trans/validators.py core/AddNot 16
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] e969abf4879a4140af7a115c8b4004a1
+/tmp/mut/weblate/trans/validators.py core/AddNot 17
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 7d290ce3e0c14628b954fd10be341e6f
+/tmp/mut/weblate/trans/validators.py core/AddNot 18
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] afec6f401401471c8e3d71b71394a3de
+/tmp/mut/weblate/trans/validators.py core/AddNot 19
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 070fb3f62ad7407fa94d361fb7f63fa3
+/tmp/mut/weblate/trans/validators.py core/AddNot 20
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] e35fb973652f458abbc1f219f2cc938a
+/tmp/mut/weblate/trans/validators.py core/ReplaceTrueWithFalse 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 30e99f418be84ece8231aeec65c5eb5f
+/tmp/mut/weblate/trans/validators.py core/ReplaceFalseWithTrue 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] c5d4e4f098034ddead5128043685ad78
+/tmp/mut/weblate/trans/validators.py core/ReplaceFalseWithTrue 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 61667969b3944e13bcd4e6f0f99e71bc
+/tmp/mut/weblate/trans/validators.py core/ReplaceFalseWithTrue 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] daa3541a2eb848199bc52e55241f236d
+/tmp/mut/weblate/trans/validators.py core/ReplaceFalseWithTrue 3
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] c53ac6fd45a44fd7bffecdbcdc224516
+/tmp/mut/weblate/trans/validators.py core/ReplaceFalseWithTrue 4
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 816abb2650fc44249d9b6a8271924844
+/tmp/mut/weblate/trans/validators.py core/ReplaceAndWithOr 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] fd124f269e6742a19444240e07aec477
+/tmp/mut/weblate/trans/validators.py core/ReplaceAndWithOr 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 0a61f3925f644e2f9a046537512bf835
+/tmp/mut/weblate/trans/validators.py core/ReplaceAndWithOr 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 1ad2b6ca1923422db80c75b369590e1a
+/tmp/mut/weblate/trans/validators.py core/ReplaceOrWithAnd 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 3efdbf5058d345239a1d4432d6d27ea4
+/tmp/mut/weblate/trans/validators.py core/ReplaceOrWithAnd 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 8d2a53a8e119494480b73bdcee3900ef
+/tmp/mut/weblate/trans/validators.py core/ReplaceOrWithAnd 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] e58ad0f5567f4c288e6b22feff55bc10
+/tmp/mut/weblate/trans/validators.py core/ExceptionReplacer 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 5c011bef0b7945ac94ce2677fd9609e8
+/tmp/mut/weblate/trans/validators.py core/ExceptionReplacer 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 2b5c12178c3f43719e09bc95f73b326d
+/tmp/mut/weblate/trans/validators.py core/ExceptionReplacer 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 47eeb4f9cf914808a69be27527a52cb9
+/tmp/mut/weblate/trans/validators.py core/ExceptionReplacer 3
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 1effc2c392f34aac834e869757a4e0bb
+/tmp/mut/weblate/trans/validators.py core/NumberReplacer 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] acb810f4a30a458dbe7c4e461aeff6b3
+/tmp/mut/weblate/trans/validators.py core/NumberReplacer 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 7f6bcd99873f4f6db77f0b3cb41c67ea
+/tmp/mut/weblate/trans/validators.py core/NumberReplacer 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] a704e2947913461fb93d60db7e7d71ed
+/tmp/mut/weblate/trans/validators.py core/NumberReplacer 3
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] cd527dc2cae4409ca1e7e703b5ebd0c8
+/tmp/mut/weblate/trans/validators.py core/NumberReplacer 4
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] d656eda6d5024e4793147c93a8ac427c
+/tmp/mut/weblate/trans/validators.py core/NumberReplacer 5
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 353875791b92470b8fe5557f72adeb13
+/tmp/mut/weblate/trans/validators.py core/NumberReplacer 6
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] b9d436ebe8bf4edaa14c3d69532641f6
+/tmp/mut/weblate/trans/validators.py core/NumberReplacer 7
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 5b0c5dc801724fe5884e450bab861861
+/tmp/mut/weblate/trans/validators.py core/NumberReplacer 8
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 8cd1186e5c16489ba4590c805b0ca1f3
+/tmp/mut/weblate/trans/validators.py core/NumberReplacer 9
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 0d685b64d9da4e609d636aee5f0b43d8
+/tmp/mut/weblate/trans/validators.py core/NumberReplacer 10
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 316e21252dd4443cafb42d54aa60d65f
+/tmp/mut/weblate/trans/validators.py core/NumberReplacer 11
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 14c6920e01674bf0be0dde3db2da49c4
+/tmp/mut/weblate/trans/validators.py core/NumberReplacer 12
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 73b5a0d448e24eee9d5c1d2de109bd69
+/tmp/mut/weblate/trans/validators.py core/NumberReplacer 13
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 19dbe1d3d007439b9aa4cd7438a527ed
+/tmp/mut/weblate/trans/validators.py core/NumberReplacer 14
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 2637ea273c7a48d4a1af9b28e93af6be
+/tmp/mut/weblate/trans/validators.py core/NumberReplacer 15
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] d8190bb599eb449181d7de797646b0d4
+/tmp/mut/weblate/trans/validators.py core/NumberReplacer 16
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] ba3e99d902ce4b698202ddd8521ad122
+/tmp/mut/weblate/trans/validators.py core/NumberReplacer 17
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 4b8d5b828a594c49b18673ff741323e4
+/tmp/mut/weblate/trans/validators.py core/ZeroIterationForLoop 0
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 6a155741bb804ae18330be409cd79c51
+/tmp/mut/weblate/trans/validators.py core/ZeroIterationForLoop 1
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+[job-id] 54f4e748cc6f452682a8b1c6946d6fed
+/tmp/mut/weblate/trans/validators.py core/ZeroIterationForLoop 2
+worker outcome: WorkerOutcome.SKIPPED, test outcome: None
+total jobs: 310
+complete: 310 (100.00%)
+surviving mutants: 1 (0.32%)

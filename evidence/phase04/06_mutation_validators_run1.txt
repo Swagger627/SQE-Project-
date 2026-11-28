@@ -1,0 +1,12 @@
+﻿== operator self-test
+.....                                                                    [100%]
+5 passed in 20.89s
+== operators known to Cosmic Ray
+total operators: 215
+sqe/HardLimitConfusion
+sqe/DropPermissionCondition
+== validators: init
+== validators: baseline (tests must pass on the unmutated copy)
+== validators: exec
+validators survival rate: 2.58
+copy restored after every mutant: identical to upstream

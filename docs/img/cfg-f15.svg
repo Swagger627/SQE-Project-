@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 980" width="800" height="980" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <title>CFG of F15 validate_translation_text_change (weblate/trans/validators.py L98-125)</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+  </defs>
+  <rect width="800" height="980" fill="#fff"/>
+  <text x="20" y="28" font-size="15" font-weight="bold">F15 validate_translation_text_change — control-flow graph</text>
+  <text x="20" y="48" font-size="12">Diamonds = decision nodes, rectangles = statement blocks. T/F = condition outcome. Dashed = implicit exception (not counted in V(G)).</text>
+
+  <!-- entry -->
+  <line x1="380" y1="62" x2="380" y2="84" stroke="#000" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="390" y="75" font-size="11">entry</text>
+
+  <!-- B1 -->
+  <polygon points="380,86 520,126 380,166 240,126" fill="#fff" stroke="#000" stroke-width="1.6"/>
+  <text x="380" y="121" text-anchor="middle" font-weight="bold">B1 · L109 (D1)</text>
+  <text x="380" y="138" text-anchor="middle">new_target == old_target ?</text>
+
+  <!-- B2 -->
+  <rect x="580" y="106" width="150" height="40" fill="#fff" stroke="#000" stroke-width="1.6"/>
+  <text x="655" y="124" text-anchor="middle" font-weight="bold">B2 · L110</text>
+  <text x="655" y="139" text-anchor="middle">return</text>
+  <line x1="520" y1="126" x2="578" y2="126" stroke="#000" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="540" y="118" font-weight="bold">T</text>
+
+  <!-- B3 -->
+  <polygon points="380,206 540,246 380,286 220,246" fill="#fff" stroke="#000" stroke-width="1.6"/>
+  <text x="380" y="241" text-anchor="middle" font-weight="bold">B3 · L111-113 (D2)</text>
+  <text x="380" y="258" text-anchor="middle">len(new) &gt; len(old) ?</text>
+  <line x1="380" y1="166" x2="380" y2="204" stroke="#000" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="388" y="190" font-weight="bold">F</text>
+
+  <!-- B4 -->
+  <rect x="560" y="296" width="190" height="42" fill="#fff" stroke="#000" stroke-width="1.6"/>
+  <text x="655" y="314" text-anchor="middle" font-weight="bold">B4 · L114</text>
+  <text x="655" y="330" text-anchor="middle">validate_multivalue_size()</text>
+  <polyline points="540,246 655,246 655,294" fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="600" y="240" font-weight="bold">T</text>
+
+  <!-- B5 -->
+  <polygon points="380,370 520,410 380,450 240,410" fill="#fff" stroke="#000" stroke-width="1.6"/>
+  <text x="380" y="398" text-anchor="middle" font-weight="bold">B5 · L115-119 (D3a)</text>
+  <text x="380" y="414" text-anchor="middle">stored, added computed;</text>
+  <text x="380" y="430" text-anchor="middle">added non-empty ?</text>
+  <line x1="380" y1="286" x2="380" y2="368" stroke="#000" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="388" y="330" font-weight="bold">F</text>
+  <polyline points="655,338 655,410 522,410" fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#a)"/>
+
+  <!-- B6 -->
+  <polygon points="190,480 340,520 190,560 40,520" fill="#fff" stroke="#000" stroke-width="1.6"/>
+  <text x="190" y="515" text-anchor="middle" font-weight="bold">B6 · L119-121 (D3b)</text>
+  <text x="190" y="532" text-anchor="middle">sum(new) &gt; sum(old) ?</text>
+  <polyline points="240,410 190,410 190,478" fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="200" y="440" font-weight="bold">F</text>
+
+  <!-- B7 -->
+  <rect x="285" y="600" width="190" height="42" fill="#fff" stroke="#000" stroke-width="1.6"/>
+  <text x="380" y="618" text-anchor="middle" font-weight="bold">B7 · L122</text>
+  <text x="380" y="634" text-anchor="middle">validate_multivalue_size()</text>
+  <line x1="380" y1="450" x2="380" y2="598" stroke="#000" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="388" y="480" font-weight="bold">T</text>
+  <polyline points="340,520 360,520 360,598" fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="346" y="512" font-weight="bold">T</text>
+
+  <!-- B8 -->
+  <polygon points="380,690 540,730 380,770 220,730" fill="#fff" stroke="#000" stroke-width="1.6"/>
+  <text x="380" y="725" text-anchor="middle" font-weight="bold">B8 · L123-124 (D4)</text>
+  <text x="380" y="742" text-anchor="middle">any(len(text) &gt; H for added) ?</text>
+  <line x1="380" y1="642" x2="380" y2="688" stroke="#000" stroke-width="1.4" marker-end="url(#a)"/>
+  <polyline points="190,560 190,730 218,730" fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="198" y="600" font-weight="bold">F</text>
+
+  <!-- B9 -->
+  <rect x="580" y="800" width="170" height="42" fill="#fff" stroke="#000" stroke-width="1.6"/>
+  <text x="665" y="818" text-anchor="middle" font-weight="bold">B9 · L125</text>
+  <text x="665" y="834" text-anchor="middle">raise TooLongError</text>
+  <polyline points="540,730 665,730 665,798" fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="600" y="722" font-weight="bold">T</text>
+
+  <!-- exit -->
+  <circle cx="380" cy="910" r="26" fill="#fff" stroke="#000" stroke-width="2"/>
+  <circle cx="380" cy="910" r="20" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="380" y="914" text-anchor="middle" font-weight="bold">Exit</text>
+  <line x1="380" y1="770" x2="380" y2="882" stroke="#000" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="388" y="800" font-weight="bold">F</text>
+  <polyline points="665,842 665,910 408,910" fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#a)"/>
+  <polyline points="730,126 775,126 775,940 380,940 380,938" fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#a)"/>
+
+  <!-- implicit exceptions (shown, not counted) -->
+  <polyline points="750,317 765,317 765,930" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="5,4"/>
+  <polyline points="475,621 765,621" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="5,4"/>
+  <text x="600" y="612" font-size="11">exception (size limit)</text>
+
+  <text x="20" y="965" font-size="12">N = 10 (B1-B9, Exit), E = 14, P = 1  →  V(G) = E − N + 2P = 14 − 10 + 2 = 6 = decisions (D1, D2, D3a, D3b, D4) + 1</text>
+</svg>

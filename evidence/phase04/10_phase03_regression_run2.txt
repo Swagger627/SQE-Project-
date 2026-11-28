@@ -1,0 +1,344 @@
+﻿============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work/tests/team/api
+configfile: pytest.ini
+plugins: anyio-4.16.0, xdist-3.8.0, hypothesis-6.170.15, cov-7.1.0
+collected 180 items
+
+tests/team/api/test_decision_tables.py ................................. [ 18%]
+.                                                                        [ 18%]
+tests/team/api/test_defect_candidates.py ..xx                            [ 21%]
+tests/team/api/test_fr12_stale_editor.py ..                              [ 22%]
+tests/team/api/test_generated_cases.py ................................. [ 40%]
+............................................                             [ 65%]
+tests/team/api/test_generator.py ......                                  [ 68%]
+tests/team/api/test_state_transitions.py .............F.........         [ 81%]
+tests/team/api/test_w1_translate.py ...................                  [ 91%]
+tests/team/api/test_w2_review.py ...............E                        [100%]
+
+==================================== ERRORS ====================================
+_____ ERROR at teardown of test_api_w2_08_repeated_approval_is_idempotent ______
+
+admin_api = <sqe_fixture.Api object at 0x780946cf6e40>
+
+    @pytest.fixture(scope='session')
+    def session_baseline(admin_api):
+        """Full restore and baseline check before and after the whole session (also writes pending changes to the PO file)."""
+        fx.restore_api(admin_api, [])
+        problems = fx.at_baseline(fx.state(admin_api))
+        assert not problems, f'fixture not at baseline before the tests: {problems}'
+        yield
+>       fx.restore_api(admin_api, [])
+
+tests/team/api/conftest.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/sqe_fixture.py:300: in restore_api
+    reset_units(a, log)
+scripts/sqe_fixture.py:289: in reset_units
+    a.call('POST', component_path() + 'repository/', body={'operation': 'commit'}, expect=200)
+scripts/sqe_fixture.py:108: in call
+    with urllib.request.urlopen(req, timeout=120) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/urllib/request.py:187: in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/urllib/request.py:487: in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/urllib/request.py:504: in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+/opt/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/urllib/request.py:464: in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+/opt/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/urllib/request.py:1362: in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/urllib/request.py:1337: in do_open
+    r = h.getresponse()
+        ^^^^^^^^^^^^^^^
+/opt/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/http/client.py:1478: in getresponse
+    response.begin()
+/opt/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/http/client.py:343: in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+/opt/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/http/client.py:304: in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.SocketIO object at 0x780946ee6c80>
+b = <memory at 0x780946e97ac0>
+
+    def readinto(self, b):
+        """Read up to len(b) bytes into the writable buffer *b* and return
+        the number of bytes read.  If the socket is non-blocking and no bytes
+        are available, None is returned.
+    
+        If *b* is non-empty, a 0 return value indicates that the connection
+        was shutdown at the other end.
+        """
+        self._checkClosed()
+        self._checkReadable()
+        if self._timeout_occurred:
+            raise OSError("cannot read from timed out object")
+        try:
+>           return self._sock.recv_into(b)
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+E           TimeoutError: timed out
+
+/opt/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/socket.py:729: TimeoutError
+=================================== FAILURES ===================================
+___________________________ test_api_st_allowed[T14] ___________________________
+
+roles = {'translator': <conftest.Client object at 0x780946cf5d30>, 'reviewer': <conftest.Client object at 0x780946a107d0>, 'outsider': <conftest.Client object at 0x780946a10f50>, 'anonymous': <conftest.Client object at 0x780946cc36f0>, ...}
+fixture = <conftest.Fixture object at 0x780946b1eb70>
+observe = <built-in method append of list object at 0x780946b63a40>, tid = 'T14'
+start_state = 30, role = 'reviewer', target = '', requested = 0, stored = 0
+kind = 'role'
+
+    @pytest.mark.parametrize('tid, start_state, role, target, requested, stored, kind', ALLOWED, ids=[t[0] for t in ALLOWED])
+    def test_api_st_allowed(roles, fixture, observe, tid, start_state, role, target, requested, stored, kind):
+>       start(fixture, start_state)
+
+tests/team/api/test_state_transitions.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/team/api/test_state_transitions.py:54: in start
+    fixture.set_state('Welcome', *START[state])
+tests/team/api/conftest.py:117: in set_state
+    self.a.call('PATCH', f'/api/units/{self.ids[src]}/', body={'target': [target], 'state': state}, expect=200)
+scripts/sqe_fixture.py:108: in call
+    with urllib.request.urlopen(req, timeout=120) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/urllib/request.py:187: in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/urllib/request.py:487: in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/urllib/request.py:504: in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+/opt/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/urllib/request.py:464: in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+/opt/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/urllib/request.py:1362: in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/urllib/request.py:1337: in do_open
+    r = h.getresponse()
+        ^^^^^^^^^^^^^^^
+/opt/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/http/client.py:1478: in getresponse
+    response.begin()
+/opt/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/http/client.py:343: in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+/opt/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/http/client.py:304: in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.SocketIO object at 0x780946ee5300>
+b = <memory at 0x780946e97580>
+
+    def readinto(self, b):
+        """Read up to len(b) bytes into the writable buffer *b* and return
+        the number of bytes read.  If the socket is non-blocking and no bytes
+        are available, None is returned.
+    
+        If *b* is non-empty, a 0 return value indicates that the connection
+        was shutdown at the other end.
+        """
+        self._checkClosed()
+        self._checkReadable()
+        if self._timeout_occurred:
+            raise OSError("cannot read from timed out object")
+        try:
+>           return self._sock.recv_into(b)
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+E           TimeoutError: timed out
+
+/opt/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/socket.py:729: TimeoutError
+==================================== PASSES ====================================
+----------------- generated xml file: /work/out/api/junit.xml ------------------
+=========================== short test summary info ============================
+PASSED tests/team/api/test_decision_tables.py::test_api_dt01_approval[R1-True-reviewer-200-None]
+PASSED tests/team/api/test_decision_tables.py::test_api_dt01_approval[R2-True-translator-400-state: You do not have permission to approve translations.]
+PASSED tests/team/api/test_decision_tables.py::test_api_dt01_approval[R3-False-reviewer-400-state: Translation reviews are turned off.]
+PASSED tests/team/api/test_decision_tables.py::test_api_dt01_approval[R4-False-translator-400-state: Translation reviews are turned off.]
+PASSED tests/team/api/test_decision_tables.py::test_api_dt02_edit_approved[R1-True-True-reviewer-True]
+PASSED tests/team/api/test_decision_tables.py::test_api_dt02_edit_approved[R2-True-True-translator-False]
+PASSED tests/team/api/test_decision_tables.py::test_api_dt02_edit_approved[R3-True-False-reviewer-True]
+PASSED tests/team/api/test_decision_tables.py::test_api_dt02_edit_approved[R4-True-False-translator-True]
+PASSED tests/team/api/test_decision_tables.py::test_api_dt02_edit_approved[R5-False-True-reviewer-True]
+PASSED tests/team/api/test_decision_tables.py::test_api_dt02_edit_approved[R6-False-True-translator-True]
+PASSED tests/team/api/test_decision_tables.py::test_api_dt02_edit_approved[R7-False-False-reviewer-True]
+PASSED tests/team/api/test_decision_tables.py::test_api_dt02_edit_approved[R8-False-False-translator-True]
+PASSED tests/team/api/test_decision_tables.py::test_api_dt03_text_state[missing-empty]
+PASSED tests/team/api/test_decision_tables.py::test_api_dt03_text_state[missing-text]
+PASSED tests/team/api/test_decision_tables.py::test_api_dt03_text_state[0-empty]
+PASSED tests/team/api/test_decision_tables.py::test_api_dt03_text_state[0-text]
+PASSED tests/team/api/test_decision_tables.py::test_api_dt03_text_state[10-empty]
+PASSED tests/team/api/test_decision_tables.py::test_api_dt03_text_state[10-text]
+PASSED tests/team/api/test_decision_tables.py::test_api_dt03_text_state[11-empty]
+PASSED tests/team/api/test_decision_tables.py::test_api_dt03_text_state[11-text]
+PASSED tests/team/api/test_decision_tables.py::test_api_dt03_text_state[12-empty]
+PASSED tests/team/api/test_decision_tables.py::test_api_dt03_text_state[12-text]
+PASSED tests/team/api/test_decision_tables.py::test_api_dt03_text_state[20-empty]
+PASSED tests/team/api/test_decision_tables.py::test_api_dt03_text_state[20-text]
+PASSED tests/team/api/test_decision_tables.py::test_api_dt03_text_state[30-empty]
+PASSED tests/team/api/test_decision_tables.py::test_api_dt03_text_state[30-text]
+PASSED tests/team/api/test_decision_tables.py::test_api_dt03_text_state[100-empty]
+PASSED tests/team/api/test_decision_tables.py::test_api_dt03_text_state[100-text]
+PASSED tests/team/api/test_decision_tables.py::test_api_dt03_text_state[5-empty]
+PASSED tests/team/api/test_decision_tables.py::test_api_dt03_text_state[5-text]
+PASSED tests/team/api/test_decision_tables.py::test_api_dt04_length[R1-20-True-200-20-False]
+PASSED tests/team/api/test_decision_tables.py::test_api_dt04_length[R2-21-True-200-11-True]
+PASSED tests/team/api/test_decision_tables.py::test_api_dt04_length[R3-21-False-200-20-True]
+PASSED tests/team/api/test_decision_tables.py::test_api_dt04_length[R4-1201-True-400-None-None]
+PASSED tests/team/api/test_defect_candidates.py::test_api_dc01_put_refusal_changes_nothing[without-labels]
+PASSED tests/team/api/test_defect_candidates.py::test_api_dc01_put_refusal_changes_nothing[with-empty-labels]
+PASSED tests/team/api/test_fr12_stale_editor.py::test_api_fr12_01_editor_save_control
+PASSED tests/team/api/test_fr12_stale_editor.py::test_api_fr12_02_stale_editor_refused
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:request.all:EP:baseline]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:path.id:EP:valid-reference]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:path.id:EP:invalid-nonexistent]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:path.id:EP:invalid-wrong-type]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.target:EP:omitted]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.target:EP:null]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.target:EP:wrong-type]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.target:BVA:item-count=0]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.target:BVA:item-count=1]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.target:BVA:item-count=2]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.target[0]:BVA:length-minLength-below=0]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.target[0]:BVA:length-minLength-at=1]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.target[0]:BVA:length-minLength-above=2]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.target[0]:BVA:length-check-below=19]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.target[0]:BVA:length-check-at=20]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.target[0]:BVA:length-check-above=21]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.target[0]:BVA:length-hard-below=1199]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.target[0]:BVA:length-hard-at=1200]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.target[0]:BVA:length-hard-above=1201]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.target[0]:EP:valid-representative]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.target[0]:EP:lenient-integer-item]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.state:EP:enum-0]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.state:EP:enum-10]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.state:EP:enum-11]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.state:EP:enum-12]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.state:EP:enum-20]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.state:EP:enum-30]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.state:EP:enum-100]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.state:EP:omitted]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.state:EP:null]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.state:EP:wrong-type]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.state:EP:not-in-enum]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.state:EP:lenient-numeric-string]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.explanation:EP:omitted]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.explanation:EP:provided-valid]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.explanation:EP:null]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.labels:EP:omitted]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.labels:EP:provided-valid]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.labels:EP:null]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.extra_flags:EP:omitted]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.extra_flags:EP:provided-valid]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_patch:body.extra_flags:EP:null]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_get:request.all:EP:baseline]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_get:path.id:EP:valid-reference]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_get:path.id:EP:invalid-nonexistent]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[unit_get:path.id:EP:invalid-wrong-type]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[units_list:request.all:EP:baseline]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[units_list:path.project:EP:valid-reference]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[units_list:path.project:EP:invalid-nonexistent]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[units_list:path.component:EP:valid-reference]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[units_list:path.component:EP:invalid-nonexistent]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[units_list:path.language:EP:valid-reference]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[units_list:path.language:EP:invalid-nonexistent]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[units_list:query.page:EP:omitted]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[units_list:query.page:BVA:min-below+max-below=0]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[units_list:query.page:BVA:min-at+max-at=1]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[units_list:query.page:BVA:min-above+max-above=2]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[units_list:query.page:EP:wrong-type]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[units_list:query.page_size:EP:omitted]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[units_list:query.page_size:BVA:min-below=0]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[units_list:query.page_size:BVA:min-at=1]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[units_list:query.page_size:BVA:min-above=2]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[units_list:query.page_size:BVA:max-below=999]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[units_list:query.page_size:BVA:max-at=1000]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[units_list:query.page_size:BVA:max-above=1001]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[units_list:query.page_size:EP:wrong-type]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[units_list:query.q:EP:omitted]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[units_list:query.q:EP:valid-state-filter-match]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[units_list:query.q:EP:valid-state-filter-no-match]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[units_list:query.q:EP:invalid-query-syntax]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[translation_get:request.all:EP:baseline]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[translation_get:path.project:EP:valid-reference]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[translation_get:path.project:EP:invalid-nonexistent]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[translation_get:path.component:EP:valid-reference]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[translation_get:path.component:EP:invalid-nonexistent]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[translation_get:path.language:EP:valid-reference]
+PASSED tests/team/api/test_generated_cases.py::test_generated_case[translation_get:path.language:EP:invalid-nonexistent]
+PASSED tests/team/api/test_generator.py::test_gen01_committed_cases_are_current
+PASSED tests/team/api/test_generator.py::test_gen02_one_input_changed_per_case
+PASSED tests/team/api/test_generator.py::test_gen03_no_undefined_body_keys
+PASSED tests/team/api/test_generator.py::test_gen04_hard_limit_follows_check_limit
+PASSED tests/team/api/test_generator.py::test_gen05_no_numeric_bva_for_categorical_inputs
+PASSED tests/team/api/test_generator.py::test_gen06_every_case_has_a_requirement
+PASSED tests/team/api/test_state_transitions.py::test_api_st_allowed[T01]
+PASSED tests/team/api/test_state_transitions.py::test_api_st_allowed[T02]
+PASSED tests/team/api/test_state_transitions.py::test_api_st_allowed[T03]
+PASSED tests/team/api/test_state_transitions.py::test_api_st_allowed[T04]
+PASSED tests/team/api/test_state_transitions.py::test_api_st_allowed[T05]
+PASSED tests/team/api/test_state_transitions.py::test_api_st_allowed[T06]
+PASSED tests/team/api/test_state_transitions.py::test_api_st_allowed[T07]
+PASSED tests/team/api/test_state_transitions.py::test_api_st_allowed[T08]
+PASSED tests/team/api/test_state_transitions.py::test_api_st_allowed[T09]
+PASSED tests/team/api/test_state_transitions.py::test_api_st_allowed[T10]
+PASSED tests/team/api/test_state_transitions.py::test_api_st_allowed[T11]
+PASSED tests/team/api/test_state_transitions.py::test_api_st_allowed[T12]
+PASSED tests/team/api/test_state_transitions.py::test_api_st_allowed[T13]
+PASSED tests/team/api/test_state_transitions.py::test_api_st_disallowed[D01]
+PASSED tests/team/api/test_state_transitions.py::test_api_st_disallowed[D02]
+PASSED tests/team/api/test_state_transitions.py::test_api_st_disallowed[D03]
+PASSED tests/team/api/test_state_transitions.py::test_api_st_disallowed[D04]
+PASSED tests/team/api/test_state_transitions.py::test_api_st_disallowed[D05]
+PASSED tests/team/api/test_state_transitions.py::test_api_st_disallowed[D06]
+PASSED tests/team/api/test_state_transitions.py::test_api_st_disallowed[D07]
+PASSED tests/team/api/test_state_transitions.py::test_api_st_disallowed[D08]
+PASSED tests/team/api/test_state_transitions.py::test_api_st_disallowed[D09]
+PASSED tests/team/api/test_w1_translate.py::test_api_w1_01_valid_translation_saved
+PASSED tests/team/api/test_w1_translate.py::test_api_w1_02_over_check_limit_saved_as_needs_rewriting
+PASSED tests/team/api/test_w1_translate.py::test_api_w1_03_over_hard_limit_refused_unchanged
+PASSED tests/team/api/test_w1_translate.py::test_api_w1_04_text_state_mismatch_refused[text-with-state-0]
+PASSED tests/team/api/test_w1_translate.py::test_api_w1_04_text_state_mismatch_refused[empty-with-state-20]
+PASSED tests/team/api/test_w1_translate.py::test_api_w1_04_text_state_mismatch_refused[state-11]
+PASSED tests/team/api/test_w1_translate.py::test_api_w1_04_text_state_mismatch_refused[state-12]
+PASSED tests/team/api/test_w1_translate.py::test_api_w1_04_text_state_mismatch_refused[state-100]
+PASSED tests/team/api/test_w1_translate.py::test_api_w1_05_repeated_identical_save_is_idempotent
+PASSED tests/team/api/test_w1_translate.py::test_api_w1_06_no_access_without_rights[anonymous-write]
+PASSED tests/team/api/test_w1_translate.py::test_api_w1_06_no_access_without_rights[anonymous-read]
+PASSED tests/team/api/test_w1_translate.py::test_api_w1_06_no_access_without_rights[outsider-write]
+PASSED tests/team/api/test_w1_translate.py::test_api_w1_06_no_access_without_rights[outsider-read]
+PASSED tests/team/api/test_w1_translate.py::test_api_w1_07_invalid_unit_id_not_found[GET-999999999]
+PASSED tests/team/api/test_w1_translate.py::test_api_w1_07_invalid_unit_id_not_found[GET-abc]
+PASSED tests/team/api/test_w1_translate.py::test_api_w1_07_invalid_unit_id_not_found[GET-0]
+PASSED tests/team/api/test_w1_translate.py::test_api_w1_07_invalid_unit_id_not_found[PATCH-999999999]
+PASSED tests/team/api/test_w1_translate.py::test_api_w1_07_invalid_unit_id_not_found[PATCH-abc]
+PASSED tests/team/api/test_w1_translate.py::test_api_w1_07_invalid_unit_id_not_found[PATCH-0]
+PASSED tests/team/api/test_w2_review.py::test_api_w2_01_reviewer_reads_w1_unit
+PASSED tests/team/api/test_w2_review.py::test_api_w2_02_reviewer_approves
+PASSED tests/team/api/test_w2_review.py::test_api_w2_03_translator_approval_refused
+PASSED tests/team/api/test_w2_review.py::test_api_w2_04_approval_with_review_off_refused
+PASSED tests/team/api/test_w2_review.py::test_api_w2_05_send_back_then_correct
+PASSED tests/team/api/test_w2_review.py::test_api_w2_06_translator_cannot_change_approved[new-text-keep-approved]
+PASSED tests/team/api/test_w2_review.py::test_api_w2_06_translator_cannot_change_approved[new-text-unapprove]
+PASSED tests/team/api/test_w2_review.py::test_api_w2_06_translator_cannot_change_approved[state-only-20]
+PASSED tests/team/api/test_w2_review.py::test_api_w2_06_translator_cannot_change_approved[state-only-10]
+PASSED tests/team/api/test_w2_review.py::test_api_w2_06_translator_cannot_change_approved[clear]
+PASSED tests/team/api/test_w2_review.py::test_api_w2_07_reviewer_may_change_approved[edit-keep-approved]
+PASSED tests/team/api/test_w2_review.py::test_api_w2_07_reviewer_may_change_approved[unapprove]
+PASSED tests/team/api/test_w2_review.py::test_api_w2_07_reviewer_may_change_approved[send-back]
+PASSED tests/team/api/test_w2_review.py::test_api_w2_07_reviewer_may_change_approved[clear]
+PASSED tests/team/api/test_w2_review.py::test_api_w2_08_repeated_approval_is_idempotent
+XFAIL tests/team/api/test_defect_candidates.py::test_api_dc01_put_full_update_of_translation_unit[without-labels] - DC-01: PUT full update cannot succeed on a translation unit (labels required by the serializer, refused by the view)
+XFAIL tests/team/api/test_defect_candidates.py::test_api_dc01_put_full_update_of_translation_unit[with-empty-labels] - DC-01: PUT full update cannot succeed on a translation unit (labels required by the serializer, refused by the view)
+ERROR tests/team/api/test_w2_review.py::test_api_w2_08_repeated_approval_is_idempotent
+FAILED tests/team/api/test_state_transitions.py::test_api_st_allowed[T14] - T...
+======== 1 failed, 177 passed, 2 xfailed, 1 error in 399.70s (0:06:39) =========

@@ -1,0 +1,29 @@
+﻿SonarQube is up: 26.10.0.133078
+== analysis: sqe-weblate (Sonar way profile and gate; application + test code; coverage imported)
+07:59:18.561 INFO  Starting rules execution
+07:59:22.323 INFO  Finished step rules execution in 3761ms
+07:59:22.327 INFO  Sensor Cobertura Sensor for Python coverage [python]
+07:59:35.030 INFO  Parsing report '/work/out/whitebox/coverage.xml'
+07:59:39.957 INFO  Sensor Cobertura Sensor for Python coverage [python] (done) | time=17630ms
+07:59:54.404 INFO  ------------- Check Quality Gate status
+07:59:59.458 INFO  QUALITY GATE STATUS: PASSED - View details on http://sqe-sonarqube:9000/dashboard?id=sqe-weblate
+07:59:59.573 INFO  EXECUTION SUCCESS
+== analysis: sqe-weblate-complexity (function complexity only)
+08:00:23.851 INFO  Starting rules execution
+08:00:27.894 INFO  Finished step rules execution in 4037ms
+08:00:54.640 INFO  ANALYSIS SUCCESSFUL, you can find the results at: http://sqe-sonarqube:9000/dashboard?id=sqe-weblate-complexity
+08:00:54.735 INFO  EXECUTION SUCCESS
+# SonarQube results (project sqe-weblate)
+
+Quality gate (Sonar way, unchanged): **OK**
+
+| Condition | Metric | Operator | Threshold | Actual | Status |
+|---|---|---|---|---|---|
+|  | new_duplicated_lines_density | GT | 3 | 0.0 | OK |
+|  | new_violations | GT | 0 | 0 | OK |
+
+## Project measures (application modules + test code)
+
+| Metric | Value |
+issues: 2, hotspots: 0, function complexity values: 5
+run token revoked

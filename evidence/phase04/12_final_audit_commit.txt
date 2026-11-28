@@ -1,0 +1,47 @@
+== date
+2026-11-28T14:49:03+05:00
+== upstream
+files: manifest 2693, on disk 2693; missing 0, extra 0, modified 0
+online check against GitHub WeblateOrg/weblate@3562388: manifest matches (2693 files)
+PASS
+== documents
+checked: 18 risks, 16 estimates, 12 FRs, 4 BRs, 13 observations, 27 functions, 14 documents
+ALL DOCUMENT CHECKS PASS
+== fixture
+FIXTURE AT BASELINE
+== docker (no unrelated resource removed)
+minikube
+rahbar-chroma-real
+sqe-weblate_postgres-data
+sqe-weblate_redis-data
+sqe-weblate_weblate-cache
+sqe-weblate_weblate-data
+sqe-unit-db Up 30 minutes
+sqe-weblate-weblate-1 Up 13 hours (healthy)
+sqe-weblate-database-1 Up 13 hours
+sqe-weblate-cache-1 Up 14 hours
+minikube Exited (255) 7 days ago
+rahbar-chroma-real Exited (143) 3 weeks ago
+chromadb/chroma:1.0.12
+cpverify-frontend:latest
+kicbase/stable:v0.0.51
+postgres:<none>
+rahbar-api:2d25894
+rahbar-api:5.2
+rahbar-api:dev
+rahbar-api:sec
+rahbar-indexer:dev
+rahbar-indexer:pre43
+rahbar-indexer:sec
+rahbar-ui:2d25894
+rahbar-ui:dev
+rahbar-ui:sec
+redis:7.4.12-alpine3.21
+sonarqube:<none>
+sonarsource/sonar-scanner-cli:<none>
+sqe-weblate-test:2026.11.2
+valkey/valkey:<none>
+weblate/weblate:<none>
+== disk
+C:              261G  231G   31G  89% /c
+D:              215G  161G   55G  75% /d
