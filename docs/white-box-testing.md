@@ -129,6 +129,21 @@ Two defensive branches needed fault injection, which the tests state:
 Coverage counts lines and branches, not conditions: condition-level testing is in section 5, and section 7 shows how
 strong the assertions are.
 
+**Screenshots (evidence reproduction, 2026-11-28).** The full white-box suite was run again live in a terminal for
+the report screenshots, with the same result as the final run: **161 passed, 1 xfailed** and 410/410 statements,
+268/268 branches over the 22 functions (output kept in `evidence/phase04/screenshots/p04-01-whitebox-run.txt`).
+
+![White-box test run](../evidence/phase04/screenshots/p04-01-whitebox-run.png)
+
+*Figure 3.1. `./scripts/whitebox.ps1 test` in Windows Terminal: end of the coverage report (9 modules), the
+per-scope table (22 in-scope functions 100% / 100%) and the pytest summary of the same run.*
+
+![Coverage HTML report](../evidence/phase04/screenshots/p04-03-coverage-html.png)
+
+*Figure 3.2. coverage.py HTML report of the final run (`evidence/phase04/09_coverage_html/index.html`), opened in
+Microsoft Edge: whole-module figures for the 9 modules (34.7% overall, because the tests target the W1/W2 functions
+only; the per-function figures are in section 3.1).*
+
 ### 3.2 Terminal report for the 9 modules (whole modules; final run)
 
 ```
@@ -189,6 +204,9 @@ Target (Phase 02 choice): **F15 `validate_translation_text_change`**, `S/trans/v
 the hard limit for changed text). The function was re-read in the pinned source before the analysis.
 
 ![CFG of F15](img/cfg-f15.svg)
+
+*Figure 4.1. Control-flow graph of F15, drawn from the pinned source (`docs/img/cfg-f15.svg`; a full-screen
+capture of it is `evidence/phase04/screenshots/p04-04-cfg-f15.png`).*
 
 | Block | Lines | Content | Successors |
 |---|---|---|---|
@@ -288,6 +306,12 @@ Executed in `BR02MCCAndMCDC::test_mcc_all_combinations`; MC/DC pairs A: (T,T) â†
 `::test_mcdc_pairs` (both passed). F20 `enable_review` (project review Ã— workflow setting none/on/off, 6
 combinations) is executed in `F20EnableReviewMCC::test_combinations`.
 
+![MCC and MC/DC run](../evidence/phase04/screenshots/p04-02-mcdc-run.png)
+
+*Figure 5.1. The MCC and MC/DC tests run live (`./scripts/whitebox.ps1 quick -PytestArgs '-k mcdc -rA'`): every
+BR-03 combination R1-R8, the three BR-03 MC/DC pairs, BR-02 MCC and pairs, and F20 passed (14 passed, 10 subtests
+passed).*
+
 ## 6. SonarQube static analysis
 
 **Setup** (`tests/team/sonar/run_sonar.ps1`; evidence `04_sonar_final2.txt` and `sonar/`):
@@ -302,13 +326,24 @@ combinations) is executed in `F20EnableReviewMCC::test_combinations`.
 - **Dashboard access:** anonymous read access is enabled on this local server only, so the screenshots below could
   be taken without signing in. This changes no profile, gate or result.
 
-![SonarQube overview](img/sonar-overview.jpg)
+**Report screenshots (reproduction, 2026-11-28).** Figures 6.1-6.4 are full-screen captures of a re-analysis with
+the same server, profiles, gate and sources, made for the report (the original in-app captures of the final
+analysis are kept as `docs/img/sonar-*.jpg`). Two things differed and are recorded:
+- The first re-analysis also scanned `tests/team/browser/node_modules/` (third-party packages installed for the
+  Phase 05 browser tests, git-ignored) and reported 24 extra issues in a Lighthouse locale file. That is not project
+  code: the runner now excludes `**/node_modules/**`, and the second re-analysis gives the same **2 open issues** as
+  the final analysis (`evidence/phase04/sonar_evidence/`).
+- Because it is not the project's first analysis, the gate now evaluates its new-code condition "new code has 0
+  issues" (actual 0, OK). The other figures are unchanged.
 
-*Figure 6.1. Project overview after the final analysis (SonarQube 26.10, MQR mode, overall code).*
+![SonarQube overview](../evidence/phase04/screenshots/p04-06-sonar-overview.png)
+
+*Figure 6.1. Project summary, overall code (SonarQube Community Build 26.10, MQR mode): gate Passed, Security 1 open
+issue (C, the S2077 false positive), Reliability 0 (A), Maintainability 2 (A), coverage 34.7%, duplication 0.1%.*
 
 | Measure | Value | What it shows |
 |---|---|---|
-| Quality gate | **Passed / OK, with no condition evaluated** | "Sonar way" has only conditions on new code (Figure 6.3). On a first analysis nothing is new code, so "Passed" says nothing about the quality of the existing code. It is reported for completeness, not as evidence of quality, and the gate was not changed. |
+| Quality gate | **Passed / OK, with no condition evaluated** | "Sonar way" has only conditions on new code (Figure 6.3). On a first analysis nothing is new code, so "Passed" says nothing about the quality of the existing code. It is reported for completeness, not as evidence of quality, and the gate was not changed. In the report re-analysis (a second analysis) the new-code condition is evaluated: 0 new issues, OK. |
 | Reliability (bugs) | 0 issues, rating **A** | No reliability rule fired in the 9 modules |
 | Security (vulnerabilities) | 1 issue, rating **C** | S2077, a false positive for W1/W2 (below), lowers the rating to C |
 | Security hotspots | 0, review rating A | Nothing to review |
@@ -318,7 +353,7 @@ combinations) is executed in `F20EnableReviewMCC::test_combinations`.
 | Cognitive complexity | 4,552 | Similar to cyclomatic complexity |
 | Coverage (whole 9 modules) | 34.7% (lines 40.5%, conditions 17.5%) | The tests target the W1/W2 functions only. SonarQube does not report coverage per function, so the gate-relevant figure is the per-function 100% in section 3. |
 
-![SonarQube issues](img/sonar-issues.jpg)
+![SonarQube issues](../evidence/phase04/screenshots/p04-07-sonar-issues.png)
 
 *Figure 6.2. All open issues of the project: 2, both in application code.*
 
@@ -329,11 +364,11 @@ combinations) is executed in `F20EnableReviewMCC::test_combinations`.
 
 Neither finding lies inside one of the 27 inventoried functions, and the test code had no issues with this profile.
 
-![SonarQube quality gate](img/sonar-quality-gate.jpg)
+![SonarQube quality gate](../evidence/phase04/screenshots/p04-08-sonar-gate.png)
 
 *Figure 6.3. The default gate "Sonar way": every condition is a condition on new code.*
 
-![SonarQube complexity of F15](img/sonar-f15-complexity.jpg)
+![SonarQube complexity of F15](../evidence/phase04/screenshots/p04-09-sonar-f15-complexity.png)
 
 *Figure 6.4. SonarQube's cyclomatic complexity of F15 (`validate_translation_text_change`, L98) is 7 (section 4).*
 
@@ -408,6 +443,13 @@ result. Tests were only added between runs, never weakened, so mutants killed in
 - Initial score (run 1) = 253 / 275 = **92.0%**: `validators` 83/91 = 91.2%, `permissions` 170/184 = 92.4%.
 - Custom operators in run 1: CMO-1 killed 2/2. CMO-2 killed 25/31 (2/2 in `validators`, 23/29 in
   `permissions`). Of its 6 survivors (S09-S14), 4 were killed later; S10 and S14 are equivalent.
+
+![Final mutation score](../evidence/phase04/screenshots/p04-05-mutation-final.png)
+
+*Figure 7.1. `tests/team/mutation/final_score.ps1` computes the final score from the saved Cosmic Ray summaries of
+run 1 and run 3 (no new mutation run): 253 + 18 = 271 of 275 killed, 98.5%, and 100% with the four equivalent
+mutants excluded. The script lists the run-3 survivors with run 3's own numbering S01-S04, which are S03, S10, S14
+and S17 of the run-1 numbering used in section 7.3.*
 
 Per-operator tables are in `evidence/phase04/mutation/mutation_run1_summary.md`. Run 2 and run 3 re-ran only the
 run-1 survivors, matched by operator, occurrence and position (`tests/team/mutation/only_survivors.py`).

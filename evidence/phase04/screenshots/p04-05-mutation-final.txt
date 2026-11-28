@@ -1,0 +1,12 @@
+Run 1 (all mutants)                : executed 275, killed 253, survived 22  -> 92.0%
+Run 3 (the run-1 survivors, final) : executed 22, killed 18, survived 4
+
+Run-3 survivors (all four classified as equivalent):
+  S01 `validators-run3` line 109, `core/ReplaceComparisonOperator_Eq_Is` (occurrence 0), function F15 validate_translation_text_change
+  S02 `permissions-run3` line 673, `sqe/DropPermissionCondition` (occurrence 31), function F19 check_can_edit
+  S03 `permissions-run3` line 756, `sqe/DropPermissionCondition` (occurrence 48), function F19 check_can_edit
+  S04 `permissions-run3` line 757, `core/ReplaceComparisonOperator_Gt_NotEq` (occurrence 0), function F19 check_can_edit
+
+Killed in total                    : 253 + 18 = 271 of 275
+Mutation score (all executed)      : 271 / 275 = 98.5%
+Mutation score (equivalents excl.) : 271 / (275 - 4) = 100.0%

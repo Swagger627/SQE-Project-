@@ -64,6 +64,12 @@ Phase 01B probes do not change a status.
     accessibility and usability), each with read-back postconditions; 2 usability tasks and a keyboard test;
     axe-core and Lighthouse before/after one fix of the editor (link-name 6→0, Lighthouse accessibility 88→91);
     OBS-14 to OBS-16 (docs/browser-testing.md).
+  - Report evidence (2026-11-28): real full-screen screenshots of Phases 03 and 04, taken from live re-runs (API suite
+    178 passed + 2 xfailed; white-box 161 passed + 1 xfailed, 100% / 100%; MC/DC 14 passed; generator and
+    constraint demo reproduced; SonarQube re-analysis 2 open issues) and embedded as captioned figures
+    (test-design.md §5.1, white-box-testing.md); Phase 05 screenshots retaken square (desktop run 5, 38/38). Two
+    harness fixes came out of it: a longer timeout for the fixture's repository commit, and SonarQube excluding
+    `node_modules`.
 - **Hours:** NOT RECORDED for Phases 01-05. The effort log in `estimation.md` has no logged sessions yet.
 - **Defects:** 2 reproduced defect candidates: **DC-01** (PUT cannot update a translation unit) and **DC-02**
   (read-only strings lose their earlier state, found by white-box tests). Their GitHub Issues await team triage. Observations OBS-01, OBS-03 to OBS-16 await triage; OBS-02 is closed (not a weakness).

@@ -1,0 +1,24 @@
+..............                                                 [100%]
+==================================== PASSES ====================================
+___________________ BR02MCCAndMCDC.test_mcc_all_combinations ___________________
+----------------------------- Captured stdout call -----------------------------
+uuuu
+_____________________ F20EnableReviewMCC.test_combinations _____________________
+----------------------------- Captured stdout call -----------------------------
+uuuuuu
+=========================== short test summary info ============================
+PASSED tests/team/whitebox/test_mcdc.py::BR03MCC::test_mcc_R1
+PASSED tests/team/whitebox/test_mcdc.py::BR03MCC::test_mcc_R2
+PASSED tests/team/whitebox/test_mcdc.py::BR03MCC::test_mcc_R3
+PASSED tests/team/whitebox/test_mcdc.py::BR03MCC::test_mcc_R4
+PASSED tests/team/whitebox/test_mcdc.py::BR03MCC::test_mcc_R5
+PASSED tests/team/whitebox/test_mcdc.py::BR03MCC::test_mcc_R6
+PASSED tests/team/whitebox/test_mcdc.py::BR03MCC::test_mcc_R7
+PASSED tests/team/whitebox/test_mcdc.py::BR03MCC::test_mcc_R8
+PASSED tests/team/whitebox/test_mcdc.py::BR03MCDC::test_pair_C1
+PASSED tests/team/whitebox/test_mcdc.py::BR03MCDC::test_pair_C2
+PASSED tests/team/whitebox/test_mcdc.py::BR03MCDC::test_pair_C3
+PASSED tests/team/whitebox/test_mcdc.py::BR02MCCAndMCDC::test_mcc_all_combinations
+PASSED tests/team/whitebox/test_mcdc.py::BR02MCCAndMCDC::test_mcdc_pairs
+PASSED tests/team/whitebox/test_mcdc.py::F20EnableReviewMCC::test_combinations
+14 passed, 148 deselected, 10 subtests passed in 20.19s

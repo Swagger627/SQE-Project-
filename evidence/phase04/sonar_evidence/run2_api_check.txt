@@ -1,0 +1,7 @@
+# Open issues of project sqe-weblate after evidence run 2 (api/issues/search, 2026-11-28T13:03:28Z)
+open issues: 2
+  python:S3516 upstream/weblate/weblate/api/serializers.py:4289 - Refactor this method to not always return the same value.
+  python:S2077 upstream/weblate/weblate/trans/models/unit.py:252 - Make sure that formatting this SQL query is safe here.
+# Quality gate status
+status: OK
+  new_violations GT 0 actual 0 OK

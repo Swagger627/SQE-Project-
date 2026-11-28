@@ -84,7 +84,9 @@ try {
     Set-Content -Path $scanEnv -Value "SONAR_HOST_URL=http://sqe-sonarqube:9000`nSONAR_TOKEN=$token" -Encoding ascii
     $common = @('run', '--rm', '--network', 'sqe-sonar', '--env-file', $scanEnv, '-v', "${repo}:/work:ro", '-w', '/work', $scanner,
         '-Dsonar.projectBaseDir=/work', '-Dsonar.working.directory=/tmp/scannerwork', '-Dsonar.python.version=3.14',
-        '-Dsonar.scm.disabled=true', "-Dsonar.sources=$($modules -join ',')", '-Dsonar.qualitygate.wait=true')
+        '-Dsonar.scm.disabled=true', "-Dsonar.sources=$($modules -join ',')", '-Dsonar.qualitygate.wait=true',
+        # third-party packages installed for the Phase 05 browser tests (git-ignored) are not project code
+        '-Dsonar.exclusions=**/node_modules/**', '-Dsonar.test.exclusions=**/node_modules/**')
     "== analysis: sqe-weblate (Sonar way profile and gate; application + test code; coverage imported)"
     docker @($common + @('-Dsonar.projectKey=sqe-weblate', '-Dsonar.tests=tests/team',
         '-Dsonar.python.coverage.reportPaths=out/whitebox/coverage.xml')) 2>&1 | Select-String -Pattern 'ANALYSIS SUCCESSFUL|QUALITY GATE|EXECUTION|ERROR|WARN.*coverage|Sensor Cobertura|Parsing report' | ForEach-Object { "$_" }
