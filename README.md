@@ -51,6 +51,8 @@ python tests/team/api/generate_cases.py   # regenerate EP/BVA cases from the foc
 ./scripts/whitebox.ps1 mutate -PytestArgs permissions -Workers 8   # Cosmic Ray mutation run (validators | permissions)
 ./scripts/whitebox.ps1 sonar  # SonarQube Community analysis of the W1/W2 modules
 ./scripts/whitebox.ps1 down   # remove the throwaway test database and SonarQube
+./scripts/browser.ps1 test -Desktop   # Playwright use cases, usability, accessibility on the real desktop (screenshots)
+./scripts/browser.ps1 lighthouse      # Lighthouse audits of the W1/W2 screens
 ./scripts/switch-student.ps1 2 # select the student doing the work (1, 2 or 3; docs/environment.md section 9)
 python scripts/verify_upstream.py --online   # check upstream/weblate is unmodified
 ```
@@ -69,7 +71,9 @@ committed. More detail: [docs/environment.md](docs/environment.md).
 | `tests/team/whitebox/` | White-box tests of the 22 in-scope functions (Weblate's own test fixtures), MCC/MC/DC, CFG basis paths, call-path check, function-level coverage report |
 | `tests/team/mutation/` | Cosmic Ray configurations, the two custom operators (CMO-1, CMO-2) and their self-test, run scripts, mutation report |
 | `tests/team/sonar/` | SonarQube run script and result export |
-| `scripts/` | `weblate.ps1` (wrapper), `whitebox.ps1` (white-box tests, mutation, SonarQube), `switch-student.ps1` (selects the student's GitHub account and Git author), `sqe_fixture.py` (seed/verify/reset), `verify_upstream.py`, `source_inventory.py` (function inventory), `check_docs.py` (document consistency checks) |
+| `tests/team/browser/` | Playwright use-case flows (UC-01 to UC-06), usability tasks, axe-core audits, Lighthouse runner |
+| `deploy/weblate/a11y-fix/` | The documented accessibility fix (template override, diffs) used for the before/after measurement |
+| `scripts/` | `weblate.ps1` (wrapper), `whitebox.ps1` (white-box tests, mutation, SonarQube), `browser.ps1` (Playwright, Lighthouse), `capture-screen.ps1` (full-screen evidence screenshots), `switch-student.ps1` (selects the student's GitHub account and Git author), `sqe_fixture.py` (seed/verify/reset), `verify_upstream.py`, `source_inventory.py` (function inventory), `check_docs.py` (document consistency checks) |
 | `docs/` | Project documentation |
 | `evidence/` | Saved outputs of each phase |
 | `local/` | Git-ignored: secrets, accounts, scratch |

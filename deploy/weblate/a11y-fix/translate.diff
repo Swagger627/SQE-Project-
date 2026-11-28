@@ -1,0 +1,10 @@
+--- upstream/weblate/weblate/templates/translate.html
++++ deploy/weblate/a11y-fix/templates/translate.html
+@@ -1088,6 +1088,7 @@
+     <a href="{% url 'js-translate' unit_id=unit.id service="__service__" %}"
+        class="hidden"
+        id="js-translate"
++       aria-label="{% translate "Machine translation services" %}"
+        data-services="{{ machinery_services }}"></a>
+ 
+     <form method="post" action="{% url 'edit_context' pk=unit.pk %}">

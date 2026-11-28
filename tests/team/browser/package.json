@@ -1,0 +1,17 @@
+{
+  "name": "sqe-weblate-browser-tests",
+  "private": true,
+  "description": "Phase 05 browser tests: Playwright use-case flows, usability, axe-core and Lighthouse (Weblate 2026.11.2)",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "1.65.1",
+    "lighthouse": "13.6.0"
+  },
+  "overrides": {
+    "axe-core": "4.14.0"
+  }
+}

@@ -1,0 +1,10 @@
+--- upstream/weblate/weblate/templates/snippets/embed-units.html
++++ deploy/weblate/a11y-fix/templates/snippets/embed-units.html
+@@ -125,6 +125,7 @@
+         <td>
+           <a href="{{ unit.translation.get_translate_url }}{{ unit_query }}">
+             {% format_unit_target unit search_match=search_query %}
++            {% if not unit.target %}<span class="visually-hidden">{% translate "Not translated yet" %}</span>{% endif %}
+           </a>
+         </td>
+         {% if show_location %}

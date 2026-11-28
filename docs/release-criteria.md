@@ -20,13 +20,13 @@ failure.
 
 | Gate | Required by the assignment | Target | Status |
 |---|---|---|---|
-| G1 White-box coverage | 100% statement and branch coverage of the server-side business logic; uncovered code justified | 100% of the 22 in-scope functions (test-basis §5), with any remaining line justified individually | PENDING |
-| G2 MCC and MC/DC | Complete MCC on the critical module, then MC/DC pairs | F18 (DT-02 R1-R8; MC/DC set R1, R2, R4, R6) plus BR-02 | PENDING |
-| G3 API coverage | EP and 3-point BVA on every input with generated data; rule refusals, invalid transitions, repeated requests, read-back | Every input in test-design §5 | PENDING |
-| G4 Use cases | 2 per member, each with ≥ 2 alternative and ≥ 2 exception flows, all automated in Playwright | UC-01 to UC-06, every flow | PENDING |
-| G5 Mutation | Score reported; ≥ 2 custom operators; ≥ 15 surviving mutants analysed; killable ones killed | CMO-1, CMO-2; threshold justified from the first run | PENDING |
-| G6 SonarQube | Metrics reported and explained; hand CFG compared | F15 CFG vs SonarQube | PENDING |
+| G1 White-box coverage | 100% statement and branch coverage of the server-side business logic; uncovered code justified | 100% of the 22 in-scope functions (test-basis §5), with any remaining line justified individually | **MET** (Phase 04): 410/410 statements, 268/268 branches of the 22 functions; no line needed defending (white-box-testing.md §3) |
+| G2 MCC and MC/DC | Complete MCC on the critical module, then MC/DC pairs | F18 (DT-02 R1-R8; MC/DC set R1, R2, R4, R6) plus BR-02 | **MET** (Phase 04): BR-03 8/8 MCC + pairs C1/C2/C3; BR-02 4/4 + pairs (white-box-testing.md §5) |
+| G3 API coverage | EP and 3-point BVA on every input with generated data; rule refusals, invalid transitions, repeated requests, read-back | Every input in test-design §5 | **MET** (Phase 03): 21 inputs, 56 EP and 21 BVA generated cases, DT-01-04, T01-T14, D01-D09 all passed (evidence/phase03/08_api_coverage.md) |
+| G4 Use cases | 2 per member, each with ≥ 2 alternative and ≥ 2 exception flows, all automated in Playwright | UC-01 to UC-06, every flow | **MET** (Phase 05): 6 use cases, 30/30 flows automated and passing with read-back postconditions (browser-testing.md §4) |
+| G5 Mutation | Score reported; ≥ 2 custom operators; ≥ 15 surviving mutants analysed; killable ones killed | CMO-1, CMO-2; threshold justified from the first run | **MET** (Phase 04): 98.5% (271/275), 100% without the 4 equivalent mutants; CMO-1, CMO-2; 22 survivors analysed, 18 killed (white-box-testing.md §7). Threshold for CI: PENDING (G10) |
+| G6 SonarQube | Metrics reported and explained; hand CFG compared | F15 CFG vs SonarQube | **MET** (Phase 04): metrics and findings reported; F15 V(G) 6 vs SonarQube 7 explained (white-box-testing.md §4, §6) |
 | G7 Security | ≥ 4 Playwright access decisions; ZAP passive; ≥ 2 controls reviewed; dependency audit | test-design §7; NFR-03 | PENDING |
-| G8 Usability and accessibility | 2 task tests (one with a refusal and correction), keyboard test, Lighthouse plus axe-core before and after one fix | UC-06, NFR-02 | PENDING |
+| G8 Usability and accessibility | 2 task tests (one with a refusal and correction), keyboard test, Lighthouse plus axe-core before and after one fix | UC-06, NFR-02 | **MET** (Phase 05): UT-01, UT-02 (refusal and correction), keyboard test, axe-core and Lighthouse before/after the editor fix: link-name 6→0, Lighthouse 88→91 (browser-testing.md §5-6) |
 | G9 Performance and recovery | Limits set first; k6 1 and 5 users × 2 runs; one automated recovery test | RC-03, NFR-04 | PENDING |
 | G10 CI | GitHub Actions on every PR: SonarQube, all tests, mutation; blocking thresholds; no escape hatches; one documented fix PR; one blocked PR | Thresholds justified from evidence | PENDING |

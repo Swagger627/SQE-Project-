@@ -108,3 +108,15 @@ the risk is closed only by an exit criterion ([release-criteria.md](release-crit
 | PJ-01 | **Mitigated:** all 22 functions at 100% statement and branch coverage, without exclusions or pragmas | - |
 | PJ-02 | Weblate (1.2-1.9 GB), SonarQube (2.6 GB) and up to 10 mutation workers ran on the laptop. Under that load the Phase 03 API run timed out (run 2); it passed on an idle machine. SonarQube was stopped when not needed. | Run heavy tools one at a time, as planned |
 | PJ-03 | Measured: about 1 mutant per minute sequentially (a full run of 275 would take about 4.5 hours); on 10 local workers, 113 mutants took about 10 minutes. Too long for every PR on hosted CI | CI design: mutation of changed business-rule functions only, or a scheduled full run |
+
+## 7. Status after Phase 05 (browser level; scores unchanged until all levels have run)
+
+| ID | Browser-level evidence (`evidence/phase05/`, docs/browser-testing.md) | Still open |
+|---|---|---|
+| PR-01 | UC-03 main/A1/A2/E1: approval only with review on and the review role; E1 shows no Approved choice | - |
+| PR-02 | UC-05 main (save disabled), E1 (forced submission refused by the server), A1/A2 | - |
+| PR-04 | UC-01 E1, UC-04 E2, UC-06 E1 (over H refused); UC-02 E1, UC-03 E2, UC-06 main/A1 (N boundary in the browser) | - |
+| PR-05 | Every flow reads the string back through the API after the browser action: UI and stored state agree in 30/30 flows | - |
+| PR-08 | UC-02 E2, UC-04 E1: stale saves refused in the browser with "The translation of the string has changed meanwhile" | - |
+| PR-12 | Accessibility audited (axe-core, Lighthouse) on 6 screens; editor fixed (link-name 6→0, 88→91); remaining findings listed (browser-testing.md §6.4) | Remaining findings are recommendations; no fix required by the plan |
+| PJ-02 | Browser runs on the laptop desktop need the laptop to be left alone (keystrokes once reached a test; that screenshot was discarded) | Announce desktop runs |

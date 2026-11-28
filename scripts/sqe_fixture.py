@@ -139,6 +139,11 @@ def wait_api(timeout=600):
             with urllib.request.urlopen(BASE + '/api/', timeout=10) as r:
                 if r.status == 200:
                     return
+        except urllib.error.HTTPError as error:
+            # Weblate answered: it is up. 429 is its anonymous rate limit (100 requests per day, OBS-11), which
+            # anonymous checks and the anonymous browser tests can use up; 401/403 are also answers.
+            if error.code in (401, 403, 429):
+                return
         except OSError:
             pass
         time.sleep(3)

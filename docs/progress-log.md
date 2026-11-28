@@ -59,9 +59,14 @@ Phase 01B probes do not change a status.
     equivalent mutants; 22 survivors analysed, 18 killed by added tests (`evidence/phase04/`,
     docs/white-box-testing.md). Reviewed by Student 1; final audit corrected the S14 classification; committed
     locally (not pushed).
-- **Hours:** NOT RECORDED for Phases 01-04. The effort log in `estimation.md` has no logged sessions yet.
+  - Phase 05 (use cases, Playwright, usability, accessibility; owner Student 3): full use-case specifications;
+    Playwright 1.65.1 suite with real full-screen laptop screenshots; **30/30 use-case flows passing** (38 tests with
+    accessibility and usability), each with read-back postconditions; 2 usability tasks and a keyboard test;
+    axe-core and Lighthouse before/after one fix of the editor (link-name 6→0, Lighthouse accessibility 88→91);
+    OBS-14 to OBS-16 (docs/browser-testing.md).
+- **Hours:** NOT RECORDED for Phases 01-05. The effort log in `estimation.md` has no logged sessions yet.
 - **Defects:** 2 reproduced defect candidates: **DC-01** (PUT cannot update a translation unit) and **DC-02**
-  (read-only strings lose their earlier state, found by white-box tests). Their GitHub Issues await team triage. Observations OBS-01, OBS-03 to OBS-13 await triage; OBS-02 is closed (not a weakness).
+  (read-only strings lose their earlier state, found by white-box tests). Their GitHub Issues await team triage. Observations OBS-01, OBS-03 to OBS-16 await triage; OBS-02 is closed (not a weakness).
 - **GQM-01:** 0 / 12 FULLY VERIFIED (0%); 12 / 12 PARTIALLY TESTED (API level passed). **GQM-02:** denominator fixed in Phase 04:
   the 22 in-scope functions span 985 lines (0.985 KLOC, `scripts/source_inventory.py`). Numerator: 0 confirmed defects
   (DC-01 and DC-02 await triage), so 0 per KLOC today; 2.03 per KLOC if both are confirmed (DC-01 lies in F02's
@@ -71,8 +76,8 @@ Phase 01B probes do not change a status.
 - **Blockers:** the topic-change registration is still to be confirmed with the instructor (PJ-04).
 - **Control actions:** start the white-box test image first (PJ-01); Student 2 supports the API-level unit tests;
   record hours per session (PJ-05).
-- **Next:** Student 1 reviews Phase 04; triage DC-01 and DC-02; Phase 05 (Student 3: use cases, Playwright,
-  usability, accessibility); CI quality gate.
+- **Next:** Student 3 reviews Phase 05; triage DC-01 and DC-02; Phase 06 (Student 3: security, performance,
+  recovery); CI quality gate.
 
 ## 4. Defect triage policy
 

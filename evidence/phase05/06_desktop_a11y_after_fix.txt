@@ -1,0 +1,41 @@
+﻿
+Running 6 tests using 1 worker
+
+cmd.exe : (node:8136) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At D:\SQE project\scripts\browser.ps1:34 char:5
++     & cmd /c "npx playwright test $Args"
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:8136) War... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+  ok 1 specs\a11y.spec.js:34:3 › Accessibility (axe-core, after) › A11Y-01 sign-in page (anonymous) (2.7s)
+
+  ok 2 specs\a11y.spec.js:40:3 › Accessibility (axe-core, after) › A11Y-02 translation overview (translator) (3.6s)
+
+  ok 3 specs\a11y.spec.js:46:3 › Accessibility (axe-core, after) › A11Y-03 editor, translator (W1) (3.8s)
+
+  ok 4 specs\a11y.spec.js:52:3 › Accessibility (axe-core, after) › A11Y-04 editor with the "too long" error (W1, UC-06 E1) (5.2s)
+
+  ok 5 specs\a11y.spec.js:62:3 › Accessibility (axe-core, after) › A11Y-05 editor, reviewer with review choices (W2) (3.5s)
+
+  ok 6 specs\a11y.spec.js:69:3 › Accessibility (axe-core, after) › A11Y-06 editor, translator on an approved string (BR-03 notice) (3.4s)
+
+  6 passed (27.0s)
+python : Traceback (most recent call last):
+At D:\SQE project\scripts\browser.ps1:39 char:5
++     python -I -B (Join-Path $repo 'scripts/sqe_fixture.py') reset | S ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "D:\SQE project\scripts\sqe_fixture.py", line 375, in <module>
+    sys.exit(main(sys.argv[1]))
+             ~~~~^^^^^^^^^^^^^
+  File "D:\SQE project\scripts\sqe_fixture.py", line 356, in main
+    wait_api()
+    ~~~~~~~~^^
+  File "D:\SQE project\scripts\sqe_fixture.py", line 145, in wait_api
+    raise RuntimeError(f'Weblate API not reachable at {BASE}')
+RuntimeError: Weblate API not reachable at http://127.0.0.1:8080

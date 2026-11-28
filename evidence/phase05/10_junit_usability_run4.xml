@@ -1,0 +1,28 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="26.010051">
+<testsuite name="usability.spec.js" timestamp="2026-11-28T13:46:05.895Z" hostname="" tests="2" failures="0" skipped="0" time="21.931" errors="0">
+<testcase name="Usability tasks › UT-01 translate an untranslated string (UC-01 main)" classname="usability.spec.js" time="9.336">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\usability-Usability-tasks--d39c6-anslated-string-UC-01-main-\attachments\task-1-typed-59512e1e4f8673c87b6f6c1761e87be9093e11ac.png]]
+
+[[ATTACHMENT|test-results\usability-Usability-tasks--d39c6-anslated-string-UC-01-main-\attachments\task-1-done-5be3a8fa2f9dfee9b4da28e5b73b994e35a1ce32.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="Usability tasks › UT-02 over-length text: understand the problem and correct it (UC-06 main)" classname="usability.spec.js" time="12.595">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\usability-Usability-tasks--2f492--and-correct-it-UC-06-main-\attachments\task-2-typed-counter-over-the-limit-9025c9e40f08b935dea59b0784da988c2f52c725.png]]
+
+[[ATTACHMENT|test-results\usability-Usability-tasks--2f492--and-correct-it-UC-06-main-\attachments\task-2-check-shown-after-save-a6bf72ccafe39a55853c70148c23be8e1c1bf254.png]]
+
+[[ATTACHMENT|test-results\usability-Usability-tasks--2f492--and-correct-it-UC-06-main-\attachments\task-2-corrected-and-saved-37717978ac43453965a90426d0bff61da409bb0c.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+</testsuites>

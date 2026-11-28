@@ -1,0 +1,18 @@
+﻿lh-01-sign-in {"performance":100,"accessibility":93,"best-practices":74,"seo":63}
+lh-02-editor-translator {"performance":100,"accessibility":91,"best-practices":59,"seo":61}
+lh-03-editor-reviewer {"performance":100,"accessibility":91,"best-practices":59,"seo":61}
+lh-04-translation-overview {"performance":100,"accessibility":86,"best-practices":70,"seo":100}
+python : Traceback (most recent call last):
+At D:\SQE project\scripts\browser.ps1:61 char:1
++ python -I -B (Join-Path $repo 'scripts/sqe_fixture.py') reset | Selec ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "D:\SQE project\scripts\sqe_fixture.py", line 375, in <module>
+  File "D:\SQE project\scripts\sqe_fixture.py", line 356, in main
+    problems.append(f"PO file translations {s['file_translations']}")
+    ^^^^^^
+  File "D:\SQE project\scripts\sqe_fixture.py", line 145, in wait_api
+    if error.code in (401, 403, 429):
+RuntimeError: Weblate API not reachable at http://127.0.0.1:8080

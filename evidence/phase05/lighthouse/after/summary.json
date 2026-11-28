@@ -1,0 +1,130 @@
+{
+ "lh-01-sign-in": {
+  "url": "/accounts/login/",
+  "lighthouse": "13.6.0",
+  "scores": {
+   "performance": 100,
+   "accessibility": 93,
+   "best-practices": 74,
+   "seo": 63
+  },
+  "failedAccessibilityAudits": [
+   {
+    "id": "heading-order",
+    "title": "Heading elements are not in a sequentially-descending order",
+    "items": 1
+   },
+   {
+    "id": "link-in-text-block",
+    "title": "Links rely on color to be distinguishable.",
+    "items": 2
+   },
+   {
+    "id": "landmark-one-main",
+    "title": "Document does not have a main landmark.",
+    "items": 1
+   }
+  ]
+ },
+ "lh-02-editor-translator": {
+  "url": "/translate/sqe-translation-test/sqe-interface-strings/es/?checksum=fa64de40e4bb94f8",
+  "lighthouse": "13.6.0",
+  "scores": {
+   "performance": 100,
+   "accessibility": 91,
+   "best-practices": 59,
+   "seo": 61
+  },
+  "failedAccessibilityAudits": [
+   {
+    "id": "heading-order",
+    "title": "Heading elements are not in a sequentially-descending order",
+    "items": 1
+   },
+   {
+    "id": "list",
+    "title": "Lists do not contain only `<li>` elements and script supporting elements (`<script>` and `<template>`).",
+    "items": 1
+   },
+   {
+    "id": "target-size",
+    "title": "Touch targets do not have sufficient size or spacing.",
+    "items": 10
+   },
+   {
+    "id": "landmark-one-main",
+    "title": "Document does not have a main landmark.",
+    "items": 1
+   }
+  ]
+ },
+ "lh-03-editor-reviewer": {
+  "url": "/translate/sqe-translation-test/sqe-interface-strings/es/?checksum=fa64de40e4bb94f8",
+  "lighthouse": "13.6.0",
+  "scores": {
+   "performance": 100,
+   "accessibility": 91,
+   "best-practices": 59,
+   "seo": 61
+  },
+  "failedAccessibilityAudits": [
+   {
+    "id": "heading-order",
+    "title": "Heading elements are not in a sequentially-descending order",
+    "items": 1
+   },
+   {
+    "id": "list",
+    "title": "Lists do not contain only `<li>` elements and script supporting elements (`<script>` and `<template>`).",
+    "items": 1
+   },
+   {
+    "id": "target-size",
+    "title": "Touch targets do not have sufficient size or spacing.",
+    "items": 10
+   },
+   {
+    "id": "landmark-one-main",
+    "title": "Document does not have a main landmark.",
+    "items": 1
+   }
+  ]
+ },
+ "lh-04-translation-overview": {
+  "url": "/projects/sqe-translation-test/sqe-interface-strings/es/",
+  "lighthouse": "13.6.0",
+  "scores": {
+   "performance": 100,
+   "accessibility": 86,
+   "best-practices": 70,
+   "seo": 100
+  },
+  "failedAccessibilityAudits": [
+   {
+    "id": "aria-required-children",
+    "title": "Elements with an ARIA `[role]` that require children to contain a specific `[role]` are missing some or all of those required children.",
+    "items": 1
+   },
+   {
+    "id": "heading-order",
+    "title": "Heading elements are not in a sequentially-descending order",
+    "items": 1
+   },
+   {
+    "id": "list",
+    "title": "Lists do not contain only `<li>` elements and script supporting elements (`<script>` and `<template>`).",
+    "items": 1
+   },
+   {
+    "id": "listitem",
+    "title": "List items (`<li>`) are not contained within `<ul>`, `<ol>` or `<menu>` parent elements.",
+    "items": 1
+   },
+   {
+    "id": "landmark-one-main",
+    "title": "Document does not have a main landmark.",
+    "items": 1
+   }
+  ]
+ }
+}

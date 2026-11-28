@@ -1,0 +1,18 @@
+
+Running 2 tests using 1 worker
+
+cmd.exe : (node:4992) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At D:\SQE project\scripts\browser.ps1:38 char:5
++     & cmd /c "npx playwright test $Args"
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:4992) War... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+  ok 1 specs\usability.spec.js:28:3 › Usability tasks › UT-01 translate an untranslated string (UC-01 main) (9.3s)
+
+  ok 2 specs\usability.spec.js:44:3 › Usability tasks › UT-02 over-length text: understand the problem and correct it (UC-06 main) (12.6s)
+
+  2 passed (26.0s)
+FIXTURE AT BASELINE

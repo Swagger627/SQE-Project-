@@ -1,0 +1,9 @@
+# Phase 05 accessibility fix (docs/browser-testing.md): Weblate's "customize" app is first in INSTALLED_APPS
+# (settings_docker.py), so a template placed in /app/data/python/customize/templates overrides the built-in one.
+# The pinned source in upstream/ is not changed. Apply / remove:
+#   docker compose -f deploy/weblate/docker-compose.yml -f deploy/weblate/docker-compose.a11y-fix.yml up -d weblate
+#   docker compose -f deploy/weblate/docker-compose.yml up -d weblate
+services:
+  weblate:
+    volumes:
+      - ./a11y-fix/templates:/app/data/python/customize/templates:ro

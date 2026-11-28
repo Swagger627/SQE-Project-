@@ -1,0 +1,118 @@
+﻿
+Running 38 tests using 1 worker
+
+cmd.exe : (node:29108) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At D:\SQE project\scripts\browser.ps1:34 char:5
++     & cmd /c "npx playwright test $Args"
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:29108) Wa... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+  ok  1 specs\a11y.spec.js:34:3 › Accessibility (axe-core, before) › A11Y-01 sign-in page (anonymous) (3.0s)
+
+  ok  2 specs\a11y.spec.js:40:3 › Accessibility (axe-core, before) › A11Y-02 translation overview (translator) (3.0s)
+
+  ok  3 specs\a11y.spec.js:46:3 › Accessibility (axe-core, before) › A11Y-03 editor, translator (W1) (3.6s)
+
+  ok  4 specs\a11y.spec.js:52:3 › Accessibility (axe-core, before) › A11Y-04 editor with the "too long" error (W1, UC-06 E1) (7.9s)
+
+  ok  5 specs\a11y.spec.js:62:3 › Accessibility (axe-core, before) › A11Y-05 editor, reviewer with review choices (W2) (3.3s)
+
+  ok  6 specs\a11y.spec.js:69:3 › Accessibility (axe-core, before) › A11Y-06 editor, translator on an approved string (BR-03 notice) (3.4s)
+
+  ok  7 specs\uc01.spec.js:6:3 › UC-01 Translate an untranslated string › main: translator enters text and saves -> Translated (20) (7.1s)
+
+  ok  8 specs\uc01.spec.js:18:3 › UC-01 Translate an untranslated string › A1: Save and continue moves to the next string (3.5s)
+
+  ok  9 specs\uc01.spec.js:29:3 › UC-01 Translate an untranslated string › A2: ticking Needs editing saves as Needs editing (10) (5.6s)
+
+  ok 10 specs\uc01.spec.js:40:3 › UC-01 Translate an untranslated string › E1: text longer than H (1201) is refused, string unchanged (3.3s)
+
+  ok 11 specs\uc01.spec.js:50:3 › UC-01 Translate an untranslated string › E2: saving empty text leaves the string untranslated (0) (3.1s)
+
+  ok 12 specs\uc02.spec.js:8:3 › UC-02 Correct a translation that was sent back › main: translator corrects the text and clears Needs editing -> Translated (20) (5.4s)
+
+  ok 13 specs\uc02.spec.js:20:3 › UC-02 Correct a translation that was sent back › A1: keeping Needs editing ticked stays Needs editing (10) (5.7s)
+
+  ok 14 specs\uc02.spec.js:33:3 › UC-02 Correct a translation that was sent back › A2: re-saving identical text changes nothing and adds no history entry (3.5s)
+
+  ok 15 specs\uc02.spec.js:43:3 › UC-02 Correct a translation that was sent back › E1: text over N (21) is saved as Needs rewriting (11) with the check shown (3.9s)
+
+  ok 16 specs\uc02.spec.js:54:3 › UC-02 Correct a translation that was sent back › E2: the string was approved meanwhile -> the save is refused (3.7s)
+
+  ok 17 specs\uc03.spec.js:10:3 › UC-03 Approve a translation › main: reviewer selects Approved and saves -> Approved (30) (7.0s)
+
+  ok 18 specs\uc03.spec.js:21:3 › UC-03 Approve a translation › A1: reviewer edits the text (within N) while approving (3.5s)
+
+  ok 19 specs\uc03.spec.js:31:3 › UC-03 Approve a translation › A2: approving with Save and continue moves to the next string (3.5s)
+
+  ok 20 specs\uc03.spec.js:42:3 › UC-03 Approve a translation › E1: with review turned off there is no Approved choice (3.2s)
+
+  ok 21 specs\uc03.spec.js:52:3 › UC-03 Approve a translation › E2: approving an over-length text stores Needs rewriting (11), not Approved (3.5s)
+
+  ok 22 specs\uc04.spec.js:8:3 › UC-04 Send a translation back for editing › main: reviewer selects Needs editing on a translated string -> 10 (5.6s)
+
+  ok 23 specs\uc04.spec.js:19:3 › UC-04 Send a translation back for editing › A1: an approved string is sent back to Needs editing (30 -> 10) (3.5s)
+
+  ok 24 specs\uc04.spec.js:29:3 › UC-04 Send a translation back for editing › A2: an approved string is set back to Waiting for review (30 -> 20) (5.4s)
+
+  ok 25 specs\uc04.spec.js:40:3 › UC-04 Send a translation back for editing › E1: the translation changed meanwhile -> the save is refused (3.5s)
+
+  ok 26 specs\uc04.spec.js:54:3 › UC-04 Send a translation back for editing › E2: sending back with a text longer than H is refused, string unchanged (3.4s)
+
+  ok 27 specs\uc05.spec.js:8:3 › UC-05 Try to change an approved string › main: translator sees the restriction and cannot save (3.1s)
+
+  ok 28 specs\uc05.spec.js:19:3 › UC-05 Try to change an approved string › A1: a reviewer edits the same approved string -> allowed (3.5s)
+
+  ok 29 specs\uc05.spec.js:30:3 › UC-05 Try to change an approved string › A2: with review turned off the translator may edit it (3.5s)
+
+  ok 30 specs\uc05.spec.js:41:3 › UC-05 Try to change an approved string › E1: a forced POST from the translator is refused by the server, string unchanged (5.5s)
+
+  ok 31 specs\uc05.spec.js:56:3 › UC-05 Try to change an approved string › E2: an anonymous visitor gets no editor (3.1s)
+
+  ok 32 specs\uc06.spec.js:7:3 › UC-06 Save an over-length translation and correct it › main: 21 characters are saved as Needs rewriting, then corrected to 20 -> Translated (7.9s)
+
+  ok 33 specs\uc06.spec.js:23:3 › UC-06 Save an over-length translation and correct it › A1: exactly 20 characters are saved as Translated (20) (3.4s)
+
+  x  34 specs\uc06.spec.js:32:3 › UC-06 Save an over-length translation and correct it › A2: keyboard only: focus the text box, type, save with Ctrl+Enter (3.3s)
+(node:31240) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+  ok 35 specs\uc06.spec.js:50:3 › UC-06 Save an over-length translation and correct it › E1: 1201 characters are refused with an error, string unchanged (3.7s)
+
+  ok 36 specs\uc06.spec.js:60:3 › UC-06 Save an over-length translation and correct it › E2: the session expired -> the save is not stored and the user must sign in again (3.0s)
+
+  ok 37 specs\usability.spec.js:19:3 › Usability tasks › UT-01 translate an untranslated string (UC-01 main) (5.3s)
+
+  ok 38 specs\usability.spec.js:34:3 › Usability tasks › UT-02 over-length text: understand the problem and correct it (UC-06 main) (7.8s)
+
+
+  1) specs\uc06.spec.js:32:3 › UC-06 Save an over-length translation and correct it › A2: keyboard only: focus the text box, type, save with Ctrl+Enter 
+
+    Error: text box changed outside the test (0 characters instead of 10)
+
+       at ..\lib\fixtures.js:75
+
+      73 |   const value = await page.locator('textarea[name=target_0]').inputValue();
+      74 |   if (value !== entered.get(page)) {
+    > 75 |     throw new Error(`text box changed outside the test (${value.length} characters instead of ${entered.get(page).length})`);
+         |           ^
+      76 |   }
+      77 | }
+      78 |
+        at assertUntouched (D:\SQE project\tests\team\browser\lib\fixtures.js:75:11)
+        at D:\SQE project\tests\team\browser\lib\fixtures.js:38:7
+        at D:\SQE project\tests\team\browser\specs\uc06.spec.js:46:5
+
+    attachment #1: typed with the keyboard, focus visible (image/png) ──────────────────────────────
+    ..\..\..\out\browser\test-results\uc06-UC-06-Save-an-over-le-4b832-x-type-save-with-Ctrl-Enter\attachments\typed-with-the-keyboard-focus-visible-1da771ece5f1c416d28c78c2d7676013204147f6.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\..\out\browser\test-results\uc06-UC-06-Save-an-over-le-4b832-x-type-save-with-Ctrl-Enter\error-context.md
+
+  1 failed
+    specs\uc06.spec.js:32:3 › UC-06 Save an over-length translation and correct it › A2: keyboard only: focus the text box, type, save with Ctrl+Enter 
+  37 passed (2.9m)
+FIXTURE AT BASELINE

@@ -20,7 +20,7 @@ $Repo = 'Swagger627/SQE-Project-'
 $Students = @{
     '1' = @{ Name = 'Faseeh';         Login = 'Swagger627';       Email = 'faseehahmed39@gmail.com' }
     '2' = @{ Name = 'Mughees Hiader'; Login = 'MugheesHiader476'; Email = $null }
-    '3' = @{ Name = 'Mazhar';         Login = $null;              Email = $null }   # set Login after his first `gh auth login`
+    '3' = @{ Name = 'Mazhar';         Login = 'mazhar3077';       Email = $null }
 }
 
 function Stop-Switch($Message) {

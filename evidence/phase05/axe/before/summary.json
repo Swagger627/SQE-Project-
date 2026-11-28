@@ -1,0 +1,180 @@
+{
+ "a11y-01-sign-in": {
+  "screen": "a11y-01-sign-in",
+  "url": "/accounts/login/",
+  "axe": "4.14.0",
+  "violations": [
+   {
+    "id": "link-in-text-block",
+    "impact": "serious",
+    "nodes": 2,
+    "help": "Links must be distinguishable without relying on color",
+    "wcag": [
+     "wcag2a",
+     "wcag141"
+    ]
+   }
+  ],
+  "passes": 25,
+  "incomplete": 0
+ },
+ "a11y-02-translation-overview": {
+  "screen": "a11y-02-translation-overview",
+  "url": "/projects/sqe-translation-test/sqe-interface-strings/es/",
+  "axe": "4.14.0",
+  "violations": [
+   {
+    "id": "aria-required-children",
+    "impact": "critical",
+    "nodes": 1,
+    "help": "Certain ARIA roles must contain particular children",
+    "wcag": [
+     "wcag2a",
+     "wcag131"
+    ]
+   },
+   {
+    "id": "list",
+    "impact": "serious",
+    "nodes": 1,
+    "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements",
+    "wcag": [
+     "wcag2a",
+     "wcag131"
+    ]
+   },
+   {
+    "id": "listitem",
+    "impact": "serious",
+    "nodes": 1,
+    "help": "<li> elements must be contained in a <ul> or <ol>",
+    "wcag": [
+     "wcag2a",
+     "wcag131"
+    ]
+   }
+  ],
+  "passes": 28,
+  "incomplete": 1
+ },
+ "a11y-03-editor-translator": {
+  "screen": "a11y-03-editor-translator",
+  "url": "/translate/sqe-translation-test/sqe-interface-strings/es/?checksum=fa64de40e4bb94f8",
+  "axe": "4.14.0",
+  "violations": [
+   {
+    "id": "link-name",
+    "impact": "serious",
+    "nodes": 6,
+    "help": "Links must have discernible text",
+    "wcag": [
+     "wcag2a",
+     "wcag244",
+     "wcag412"
+    ]
+   },
+   {
+    "id": "list",
+    "impact": "serious",
+    "nodes": 1,
+    "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements",
+    "wcag": [
+     "wcag2a",
+     "wcag131"
+    ]
+   }
+  ],
+  "passes": 30,
+  "incomplete": 1
+ },
+ "a11y-04-editor-error": {
+  "screen": "a11y-04-editor-error",
+  "url": "/translate/sqe-translation-test/sqe-interface-strings/es/?&offset=1",
+  "axe": "4.14.0",
+  "violations": [
+   {
+    "id": "link-name",
+    "impact": "serious",
+    "nodes": 6,
+    "help": "Links must have discernible text",
+    "wcag": [
+     "wcag2a",
+     "wcag244",
+     "wcag412"
+    ]
+   },
+   {
+    "id": "list",
+    "impact": "serious",
+    "nodes": 1,
+    "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements",
+    "wcag": [
+     "wcag2a",
+     "wcag131"
+    ]
+   }
+  ],
+  "passes": 31,
+  "incomplete": 1
+ },
+ "a11y-05-editor-reviewer": {
+  "screen": "a11y-05-editor-reviewer",
+  "url": "/translate/sqe-translation-test/sqe-interface-strings/es/?checksum=fa64de40e4bb94f8",
+  "axe": "4.14.0",
+  "violations": [
+   {
+    "id": "link-name",
+    "impact": "serious",
+    "nodes": 5,
+    "help": "Links must have discernible text",
+    "wcag": [
+     "wcag2a",
+     "wcag244",
+     "wcag412"
+    ]
+   },
+   {
+    "id": "list",
+    "impact": "serious",
+    "nodes": 1,
+    "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements",
+    "wcag": [
+     "wcag2a",
+     "wcag131"
+    ]
+   }
+  ],
+  "passes": 31,
+  "incomplete": 1
+ },
+ "a11y-06-editor-approved-notice": {
+  "screen": "a11y-06-editor-approved-notice",
+  "url": "/translate/sqe-translation-test/sqe-interface-strings/es/?checksum=fa64de40e4bb94f8",
+  "axe": "4.14.0",
+  "violations": [
+   {
+    "id": "link-name",
+    "impact": "serious",
+    "nodes": 5,
+    "help": "Links must have discernible text",
+    "wcag": [
+     "wcag2a",
+     "wcag244",
+     "wcag412"
+    ]
+   },
+   {
+    "id": "list",
+    "impact": "serious",
+    "nodes": 1,
+    "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements",
+    "wcag": [
+     "wcag2a",
+     "wcag131"
+    ]
+   }
+  ],
+  "passes": 31,
+  "incomplete": 1
+ }
+}

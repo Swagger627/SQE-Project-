@@ -1,0 +1,24 @@
+{
+ "UT-01": {
+  "id": "UT-01",
+  "task": "Translate \"Welcome\"",
+  "success": true,
+  "actions": 3,
+  "errors": 0,
+  "timeMs": 3406,
+  "counterVisible": true
+ },
+ "UT-02": {
+  "id": "UT-02",
+  "task": "Translate \"Welcome\" with a too-long first attempt, then correct it",
+  "success": true,
+  "actions": 6,
+  "errors": 1,
+  "timeMs": 5913,
+  "timeToFeedbackMs": 3478,
+  "counterBeforeSave": "26/20 · 7",
+  "firstAttemptStoredState": 11,
+  "explanationShown": "Maximum length of translation",
+  "limitN": 20
+ }
+}
