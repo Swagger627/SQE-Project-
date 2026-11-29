@@ -36,6 +36,7 @@ SE3002 Software Quality Engineering, Final Project, Fall 2026. Group of three st
 | [docs/browser-testing.md](docs/browser-testing.md) | Phase 05: Playwright flows, usability, accessibility before/after |
 | [docs/security-testing.md](docs/security-testing.md) | Phase 06: role-access matrix, security controls, OWASP ZAP passive scans, dependency audit |
 | [docs/performance-recovery.md](docs/performance-recovery.md) | Phase 06: k6 save latency against RC-03, recovery after a database or cache outage |
+| [docs/ci-defects-quality-gates.md](docs/ci-defects-quality-gates.md) | Phase 07: CI pipeline and gate thresholds, blocked PR, documented fix PR, defect triage, RCA, Pareto, GQM |
 | [docs/report-readiness.md](docs/report-readiness.md) | Rubric item → result → document/figure → evidence → status |
 | [docs/ai-use-log.md](docs/ai-use-log.md) | Required AI-use record |
 
@@ -59,6 +60,8 @@ python tests/team/api/generate_cases.py   # regenerate EP/BVA cases from the foc
 ./scripts/whitebox.ps1 down   # remove the throwaway test database and SonarQube
 ./scripts/browser.ps1 test -Desktop   # Playwright use cases, usability, accessibility on the real desktop (screenshots)
 ./scripts/browser.ps1 lighthouse      # Lighthouse audits of the W1/W2 screens
+./scripts/whitebox.ps1 patched  # patched application: pinned Weblate + patches/weblate/*.patch (after PR #10)
+bash scripts/ci/ci.sh whitebox   # the CI jobs on any Linux Docker host (image | whitebox | mutation <s> <n> <N> | patched)
 ./scripts/switch-student.ps1 2 # select the student doing the work (1, 2 or 3; docs/environment.md section 9)
 python scripts/verify_upstream.py --online   # check upstream/weblate is unmodified
 ```
@@ -79,7 +82,9 @@ committed. More detail: [docs/environment.md](docs/environment.md).
 | `tests/team/sonar/` | SonarQube run script and result export |
 | `tests/team/browser/` | Playwright use-case flows (UC-01 to UC-06), usability tasks, axe-core audits, Lighthouse runner |
 | `deploy/weblate/a11y-fix/` | The documented accessibility fix (template override, diffs) used for the before/after measurement |
-| `scripts/` | `weblate.ps1` (wrapper), `whitebox.ps1` (white-box tests, mutation, SonarQube), `browser.ps1` (Playwright, Lighthouse), `security.ps1` (control checks, ZAP, pip-audit), `performance.ps1` (k6, recovery), `evidence-shots.ps1` (report screenshots), `capture-screen.ps1` (full-screen evidence screenshots), `switch-student.ps1` (selects the student's GitHub account and Git author), `sqe_fixture.py` (seed/verify/reset), `verify_upstream.py`, `source_inventory.py` (function inventory), `check_docs.py` (document consistency checks) |
+| `.github/workflows/ci.yml` | CI quality gates on every pull request and push to `main` (docs/ci-defects-quality-gates.md) |
+| `patches/weblate/` | Reviewed fixes of confirmed Weblate defects, applied only to a copy (the patched application); `upstream/` stays pinned |
+| `scripts/` | `ci/` (CI job scripts, configuration check, CI evidence helper), `weblate.ps1` (wrapper), `whitebox.ps1` (white-box tests, mutation, SonarQube), `browser.ps1` (Playwright, Lighthouse), `security.ps1` (control checks, ZAP, pip-audit), `performance.ps1` (k6, recovery), `evidence-shots.ps1` (report screenshots), `capture-screen.ps1` (full-screen evidence screenshots), `switch-student.ps1` (selects the student's GitHub account and Git author), `sqe_fixture.py` (seed/verify/reset), `verify_upstream.py`, `source_inventory.py` (function inventory), `check_docs.py` (document consistency checks), `defect_charts.py` (Pareto and fishbone figures) |
 | `docs/` | Project documentation |
 | `evidence/` | Saved outputs of each phase |
 | `local/` | Git-ignored: secrets, accounts, scratch |

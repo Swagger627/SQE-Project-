@@ -1,0 +1,24 @@
+{
+ "date": "2026-11-29 16:03:13",
+ "client_timeout_s": 300,
+ "anonymous_get_api_root_during_outage": {
+  "result": "no response: HTTPError: HTTP Error 500: Internal Server Error",
+  "seconds": 138.0
+ },
+ "translator_patch_during_outage": {
+  "result": 500,
+  "seconds": 198.7
+ },
+ "unit_before": [
+  [
+   ""
+  ],
+  0
+ ],
+ "unit_after_restart": [
+  [
+   ""
+  ],
+  0
+ ]
+}

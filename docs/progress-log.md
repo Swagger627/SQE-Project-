@@ -78,25 +78,36 @@ Phase 01B probes do not change a status.
     (test-design.md §5.1, white-box-testing.md); Phase 05 screenshots retaken square (desktop run 5, 38/38). Two
     harness fixes came out of it: a longer timeout for the fixture's repository commit, and SonarQube excluding
     `node_modules`.
-- **Hours:** NOT RECORDED for Phases 01-05. The effort log in `estimation.md` has no logged sessions yet.
-- **Defects:** 2 reproduced defect candidates: **DC-01** (PUT cannot update a translation unit) and **DC-02**
-  (read-only strings lose their earlier state, found by white-box tests). Their GitHub Issues await team triage. Observations OBS-01, OBS-03 to OBS-21 await triage; OBS-02 is closed (not a weakness).
+  - Phase 07 (CI quality gates and defect management; shared, coordinated by Student 1, 2026-11-29): GitHub Actions
+    pipeline on every PR to `main` (integrity, white-box + 100%/100% coverage gate of the 22 functions, all 275
+    mutants on 12 shards with only the 4 reviewed equivalent survivors allowed, SonarQube with a gate on overall
+    code, API/browser/security tests against the stack, final "All quality gates" check, deploy only after it);
+    repository made public after a full-history secret scan, branch protection on `main`; PR #1 (weakened boundary
+    test) **blocked** by the mutation gate; PR #10 fixes **DC-02** with a one-line patch to a copy of Weblate
+    (regression tests failed before, passed after; 685 Weblate tests pass on the patched application), awaiting
+    review and merge; triage of 23 items, 8 confirmed defects (issues #2-#9), RCA of DC-02 and OBS-21, Pareto
+    (docs/ci-defects-quality-gates.md, `evidence/phase07/`).
+- **Hours:** NOT RECORDED for Phases 01-07 (UNKNOWN; not reconstructed). The effort log in `estimation.md` has no logged sessions yet.
+- **Defects (Phase 07 triage):** new confirmed 8 (DC-02 S2 #2; DC-01 S3 #3; OBS-21 S3 #4; OBS-12 S3 #5; OBS-09 S4 #6;
+  OBS-08 S4 #7; OBS-15 S3 #8; OBS-06 S4 #9); closed 0; reopened 0. DC-02 is in progress (fix PR #10 green). The
+  other 15 items are observations, environmental limitations or not defects.
 - **GQM-01:** **12 / 12 FULLY VERIFIED (100%)** after Phase 06 (was 0 / 12 until all levels had run). **GQM-02:** denominator fixed in Phase 04:
-  the 22 in-scope functions span 985 lines (0.985 KLOC, `scripts/source_inventory.py`). Numerator: 0 confirmed defects
-  (DC-01 and DC-02 await triage), so 0 per KLOC today; 2.03 per KLOC if both are confirmed (DC-01 lies in F02's
-  source-property check, DC-02 in F09/F22).
-  **GQM-03:** undefined (nothing closed).
+  the 22 in-scope functions span 985 lines (0.985 KLOC, `scripts/source_inventory.py`). Measured 2026-11-29: 3
+  confirmed defects lie in the in-scope functions (DC-01 in F02, DC-02 in F09/F22, OBS-12 in F02), so **3.05 per
+  KLOC** (all 8 confirmed defects: 8.12 per KLOC; 5 lie outside the functions).
+  **GQM-03:** undefined (0 reopened ÷ 0 closed); the first closure is DC-02 when PR #10 is merged.
 - **Risks changed:** first assessment (risk-register.md); after Phase 06 proposed residual scores PR-08 12 → 4,
-  PR-10 6 → 3, PR-11 8 → 4, PR-13 8 → 4 (risk-register.md §8).
+  PR-10 6 → 3, PR-11 8 → 4, PR-13 8 → 4 (risk-register.md §8); after Phase 07 PJ-03 9 → 3 (mutation fits every PR),
+  PR-03 stays 8 until the DC-02 fix is merged (risk-register.md §9).
 - **Blockers:** the topic-change registration is still to be confirmed with the instructor (PJ-04).
 - **Control actions:** start the white-box test image first (PJ-01); Student 2 supports the API-level unit tests;
   record hours per session (PJ-05).
 - **Environment note (Phase 06):** after the WSL shutdown Docker Desktop crashed on start with "The file cannot be
   accessed by the system" on stale AF_UNIX socket files; moving `%LOCALAPPDATA%\Docker\run` and
   `%LOCALAPPDATA%\docker-secrets-engine` aside (renamed, not deleted) fixed it.
-- **Next:** CI quality gate, one blocked PR and one documented fix PR (Phase 07); triage DC-01, DC-02 and
-  OBS-01…21, RCA and Pareto, completion report with the release/hold decision, final PDF (Phase 08); record hours
-  (the effort log is still empty).
+- **Next:** review and merge PR #10 (closes #2, first GQM-03 value), keep PR #1 open and blocked; completion report
+  with the release/hold decision, final PDF, viva rehearsal (Phase 08); the students record their own hours (the
+  effort log is still empty).
 
 ## 4. Defect triage policy
 

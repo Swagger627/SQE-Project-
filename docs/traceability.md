@@ -37,7 +37,7 @@ are triaged in Phase 08.
 | FR-11 Approved units protected | BR-03 | F18 (L845-854), F02 L4896-4898, F07 | PR-02, PR-09 | `BR03MCC` R1-R8 (MCC), `BR03MCDC` pairs C1/C2/C3, `F18CheckEditApproved`, `F02ApiUnitUpdate::test_approved_unit_protected_from_translator` | API-DT02-1…8, API-ST-D06/D07, API-ST-T08/T09/T13/T14 | UC-05-M, UC-05-A1, UC-05-A2, UC-05-E1 | - | `07` BR-03; `ui/11` | FULLY VERIFIED |
 | FR-12 Stale review state refused | BR-03, BR-04 | F08 (L894-899), F10, F11 | PR-08 | `F11ValidateReviewState`, `F10PrepareTranslationUpdate`, `F08FormClean::test_stale_review_state_*`, `::test_source_changed_meanwhile`, `::test_translation_changed_meanwhile_by_someone_else` | - (the API has no stale-state field) | UC-02-E2, UC-04-E1 (stale save refused through the text-conflict check); **PW-FR12-01/02** (Phase 06: state-only change in a second browser window, FR-12's own message, browser-testing.md §4) | - | `evidence/phase04/` (unit), `evidence/phase05/` UC-02-E2, UC-04-E1, `evidence/phase06/browser/` | FULLY VERIFIED |
 
-## 2. Coverage summary (actual, 2026-11-28, after Phase 06)
+## 2. Coverage summary (actual, 2026-11-29, after Phase 07)
 
 | Measure | Value |
 |---|---|
@@ -49,11 +49,11 @@ are triaged in Phase 08.
 | Use-case flows automated in Playwright and passing (Phase 05 final run: 38 passed incl. accessibility and usability) | **30 / 30** (6 main, 12 alternative, 12 exception; `evidence/phase05/03_junit_final_before_fix.xml`) |
 | Non-functional tests (Phase 06) passed | k6 4/4 runs within RC-03; recovery 2/2; security controls 7/7, API-SEC 4/4, PW-SEC 7/7, FR-12 browser 2/2 (desktop run 47/47); ZAP: no High alert; pip-audit: 1 finding with a documented decision |
 | FULLY VERIFIED (GQM-01) | **12 / 12 (100%)** |
-| FULLY VERIFIED | 0 / 12 |
 | Business rules linked to a requirement and executed at API level | 4 / 4 |
 | High risks linked to a requirement and a D3 test set | PR-01, PR-02, PR-04, PR-07, PR-08 (5/5); PJ-01 is a project risk |
 | Observations added in Phase 06 | OBS-17 to OBS-21 (test-basis.md §4: CSP inline styles, static-file headers, language cookie, msgpack advisory, cache outage hangs a save) |
-| Defect candidates | DC-01 (PUT on translation units), linked to FR-01 and PR-05; DC-02 (read-only strings lose their earlier state, outside W1/W2; linked to BR-04 state handling and PR-03) (test-basis.md §4) |
+| Continuous integration (Phase 07) | Every test level above, the 100% coverage gate and all 275 mutants run on every pull request; `main` passed all gates (run 46255042714: white-box 161 + 1 xfail, API 178 + 2 xfail, browser 47/47, controls 11/11; ci-defects-quality-gates.md §3) |
+| Confirmed defects (Phase 07 triage, issues #2-#9) | 8: DC-02 (FR-04, PR-03, S2; fix PR #10), DC-01 (FR-01/FR-08, PR-05), OBS-12 (FR-04, PR-03), OBS-09 (FR-04, PR-03), OBS-08 (FR-07, PR-05), OBS-21 (FR-01/NFR-04, PR-11), OBS-15 (FR-06, PR-12), OBS-06 (FR-11, PR-02); none changes a FULLY VERIFIED status: each requirement's own rule holds, the defects lie in the API contract, usability, outage handling or a path outside W1/W2 (ci-defects-quality-gates.md §9) |
 
 ## 3. Rules, risks and tests (reverse view)
 

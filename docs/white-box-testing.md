@@ -546,7 +546,7 @@ pinned source was changed, and no upstream issue was opened.
 | Complete MCC and MC/DC pairs on the critical module | Done (section 5): BR-03 8/8 MCC and 3 MC/DC pairs; BR-02 4/4 and 2 pairs |
 | SonarQube metrics, findings and screenshots | Done (section 6). Limitation: the gate has only new-code conditions, so its "Passed" on a first analysis is not evidence about the existing code. |
 | Mutation score, 2 custom operators, ≥ 15 survivors analysed, killable mutants killed | Done (section 7): 22 analysed, 18 killed, 4 equivalent; 98.5% of all mutants, 100% without the equivalent ones |
-| CI quality gate on GitHub Actions, a blocked PR, a documented fix through a PR | **PENDING** (not part of this phase) |
+| CI quality gate on GitHub Actions, a blocked PR, a documented fix through a PR | Not part of this phase; done in Phase 07 (ci-defects-quality-gates.md): coverage and mutation gates on every PR, PR #1 blocked, PR #10 fixes DC-02 |
 | Browser, accessibility, security, performance and recovery levels | Not part of this phase. Browser and accessibility: done in Phase 05 (browser-testing.md); security, performance and recovery: done in Phase 06 (security-testing.md, performance-recovery.md) |
 
 ## 11. Conclusions and limitations

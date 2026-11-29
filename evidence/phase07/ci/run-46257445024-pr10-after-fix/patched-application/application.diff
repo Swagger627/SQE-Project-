@@ -1,0 +1,12 @@
+diff -ru /work/upstream/weblate/weblate/trans/models/unit.py /tmp/app/weblate/trans/models/unit.py
+--- /work/upstream/weblate/weblate/trans/models/unit.py	2026-11-29 11:29:31.774439145 +0000
++++ /tmp/app/weblate/trans/models/unit.py	2026-11-29 11:30:00.579843487 +0000
+@@ -2641,7 +2641,7 @@
+             self.state = STATE_EMPTY
+         elif self.state == STATE_EMPTY and translation:
+             self.state = STATE_TRANSLATED
+-        self.original_state = self.state
++        self.original_state = self.original_state if self.state == STATE_READONLY else self.state
+ 
+         # Save updated unit to database, skip running checks
+         self.save(

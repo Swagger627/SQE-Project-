@@ -1,0 +1,9 @@
+﻿x.x..                                                                    [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/team/whitebox/test_dc02.py::DC02ReadOnlyOriginalState::test_observed_behaviour_string_stays_read_only
+PASSED tests/team/whitebox/test_dc02.py::DC02FillReadOnlyAddon::test_observed_behaviour_filled_string_stays_read_only
+PASSED tests/team/whitebox/test_unit_save.py::F09Translate::test_read_only_state_original_state
+XFAIL tests/team/whitebox/test_dc02.py::DC02ReadOnlyOriginalState::test_intended_behaviour_string_returns_to_translated - DC-02: original_state overwritten by save_backend (L2644) for read-only saves
+XFAIL tests/team/whitebox/test_dc02.py::DC02FillReadOnlyAddon::test_intended_behaviour_filled_string_returns_to_translated - DC-02: original_state overwritten by save_backend (L2644) for read-only saves
+3 passed, 159 deselected, 2 xfailed in 28.42s

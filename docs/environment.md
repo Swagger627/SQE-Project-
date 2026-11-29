@@ -140,6 +140,7 @@ translator in "Translate", the reviewer in "Review", the outsider in no team, no
 | SonarQube (**run in Phase 04**) | `sonarqube:26.10.0.133078-community` and `sonarsource/sonar-scanner-cli:12.4.0.4321_8.4.0` (pinned digests in `tests/team/sonar/run_sonar.ps1`), container `sqe-sonarqube` on 127.0.0.1:9000 with a 3 GB memory limit (2.6 GB used) and `SONAR_ES_BOOTSTRAP_CHECKS_DISABLE=true`; run only while needed. The admin password is random and kept in the git-ignored `local/sonar.env`; each run uses a token that is revoked at the end. |
 | Playwright, axe-core, Lighthouse (**built in Phase 05**) | Image `sqe-weblate-browser:1.65.1` (`docker/browser/Dockerfile`: `mcr.microsoft.com/playwright:v1.65.1-noble` pinned by digest, `@playwright/test` 1.65.1, `@axe-core/playwright` 4.14.0 with axe-core 4.14.0, `lighthouse` 13.6.0 from `package-lock.json`, scrot). Desktop mode (`./scripts/browser.ps1 test -Desktop`) runs the same suite with Node and Microsoft Edge on Windows and captures the whole screen with `scripts/capture-screen.ps1`. |
 | k6, OWASP ZAP, pip-audit, recovery (**run in Phase 06**) | Containers pinned by digest, run only while needed: `zaproxy/zap-stable@sha256:9624669d…` (ZAP 2.17.0; baseline scan, and a daemon `sqe-zap` on the stack's network with its API on 127.0.0.1:8090 that the Playwright suite uses as a proxy through `SQE_PROXY`), `grafana/k6@sha256:3d8e5c7f…` (k6 v2.4.0), `python:3.13-slim@sha256:168d3a5d…` with pip-audit 2.10.0. Security control checks run in the test image (`tests/team/security/`). The recovery test runs on the laptop in the git-ignored venv `local/venv-phase06` (pytest 9.2.0), because it stops and starts the stack's containers. Commands: `./scripts/security.ps1 controls / zap-baseline / zap-flows / audit`, `./scripts/performance.ps1 k6 / recovery` (docs/security-testing.md, docs/performance-recovery.md). |
+| CI (**built in Phase 07**) | GitHub Actions, GitHub-hosted `ubuntu-24.04` runners (public repository, so no minute limit); actions pinned to commit SHAs (`actions/checkout` v7.0.1, `upload-artifact` v7.0.2, `download-artifact` v8.0.2). The jobs build the same test image and start the same stack and SonarQube images as the laptop (`scripts/ci/ci.sh`, `scripts/ci/sonar.sh`, PowerShell 7 for the stack scripts). Secrets exist only on the runner (`weblate.ps1 init` generates them; SonarQube's password and token are masked). Before the repository was made public, the whole history was scanned with gitleaks 8.28.0 (`zricethezav/gitleaks@sha256:cdbb7c95…`) and for the exact local secret values (`evidence/phase07/secret_scan_history.txt`). Details: docs/ci-defects-quality-gates.md. |
 
 ## 8. API rate limits in the test environment
 
@@ -183,7 +184,7 @@ invitation from the owner (Swagger627), which the student accepts.
 | 03 API testing and test data | Student 2 |
 | 04 Static analysis, white-box, mutation, CI | Student 1 |
 | 05, 06 Browser, usability, accessibility, security, performance, recovery | Student 3 |
-| 07 | The student who owns the specific piece of work |
+| 07 CI, documented fix, defect triage | Student 1 (coordinator; CI and white-box lead) |
 | 08 | The student who reviews and commits the final deliverables |
 
 - **Before a commit:** run the script again for the owner, and commit only after that student has reviewed and

@@ -1,0 +1,13 @@
+$ python scripts/ci/check_ci_config.py   (copy of the pipeline with 3 injected violations: continue-on-error on the white-box step, "set +e" in sonar.sh, actions/checkout@v7 not pinned)
+checked 10 pipeline files, 1 workflow(s), images in 15 files
+.github/workflows/ci.yml:56: escape hatch 'continue-on-error': continue-on-error: true
+scripts/ci/sonar.sh:17: escape hatch '\\bset\\s+\\+e\\b': set +e
+.github/workflows/ci.yml:31: action not pinned to a commit SHA: actions/checkout@v7
+.github/workflows/ci.yml:51: action not pinned to a commit SHA: actions/checkout@v7
+.github/workflows/ci.yml:96: action not pinned to a commit SHA: actions/checkout@v7
+.github/workflows/ci.yml:113: action not pinned to a commit SHA: actions/checkout@v7
+.github/workflows/ci.yml:138: action not pinned to a commit SHA: actions/checkout@v7
+.github/workflows/ci.yml:160: action not pinned to a commit SHA: actions/checkout@v7
+.github/workflows/ci.yml:178: action not pinned to a commit SHA: actions/checkout@v7
+.github/workflows/ci.yml:249: action not pinned to a commit SHA: actions/checkout@v7
+exit code: 1

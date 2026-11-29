@@ -134,3 +134,17 @@ final risk update of all risks is part of the completion report (Phase 08).
 | PR-13 | 30/30 access decisions; SC-01…07 passed; ZAP baseline and passive proxy scan, no High alert; pip-audit 1 finding (msgpack, not reachable) with a documented decision | 1 × 4 = **4** (was 8) | OBS-17…20 (hardening items; HTTPS settings only reviewable on this HTTP-only stack) |
 | PR-01, PR-02 | PW-SEC-01 (forced approval stored as 20), PW-SEC-02 (forced change of an approved string refused), PW-SEC-03 | unchanged until Phase 08 | - |
 | PJ-02 | k6, ZAP (3.75 GB image) and the desktop browser runs were run one at a time on an otherwise idle stack; the stopped-WSL restart left stale Docker sockets that had to be moved aside before Docker Desktop started (environment note in progress-log.md) | - | - |
+
+## 9. Status after Phase 07 (CI gates, defect triage)
+
+The confirmed defects are linked to the risks they realise (ci-defects-quality-gates.md §9). Residual scores are
+still proposals; the final update is part of the completion report (Phase 08).
+
+| ID | Phase 07 evidence (`evidence/phase07/`) | Residual (proposed) | Still open |
+|---|---|---|---|
+| PR-03 | DC-02 confirmed (S2, issue #2): a wrong state is stored after a read-only fill and flag removal (outside the W1/W2 flows, inside F09/F22); fixed by patch 0001 in PR #10, CI green. OBS-09 (schema allows states the view refuses) and OBS-12 (misleading message) confirmed as S4/S3 | 2 × 4 = **8** (was 8) until PR #10 is merged; then 1 × 4 = 4 | Merge PR #10 (review) |
+| PR-05 | DC-01 (PUT unusable, S3) and OBS-08 (schema omits `q`, S4) confirmed; response and stored state agree in every test | unchanged | Upstream reports |
+| PR-11 | OBS-21 confirmed (S3, issue #4) with a second reproduction: HTTP 500 after 198.7 s; root cause measured (38.5 s per cache access: 10 retries × 3-4 s DNS failure); no data loss, retry works | 1 × 4 = **4** (unchanged) | Configuration fix proposed (timeouts, bounded retry), not applied to the pinned stack |
+| PR-02, PR-12 | OBS-06 (editable text box on an approved string, S4) and OBS-15 (typed text lost after session expiry, S3) confirmed as usability defects; the server refuses every forbidden change | unchanged | Upstream reports |
+| PJ-03 | **Mitigated:** all 275 mutants run on every PR as 12 parallel shards (about 7-10 min); a full run takes 11-14 min and 106-120 job-minutes. The repository was made public (free minutes, branch protection); on the former private plan about 17 runs a month would fit | 1 × 3 = **3** (was 9) | - |
+| PJ-05 | Actual hours are still not recorded (effort log empty) | unchanged | Students record their own hours |

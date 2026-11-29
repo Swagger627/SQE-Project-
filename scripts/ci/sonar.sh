@@ -59,6 +59,9 @@ duplicated_lines_density GT 3
 coverage LT 34
 EOF
 api qualitygates/select --data-urlencode 'gateName=SQE overall code' --data-urlencode projectKey=sqe-weblate
+# the gate as the server stores it (SonarQube also adds its default new-code conditions to a new gate)
+curl -sf -u "$TOKEN:" "$BASE/api/qualitygates/show?name=SQE%20overall%20code" > "$OUT/gate_definition.json"
+python3 -c 'import json, sys; [print("stored gate condition:", c["metric"], c["op"], c["error"]) for c in json.load(open(sys.argv[1]))["conditions"]]' "$OUT/gate_definition.json"
 
 docker run --rm --network sqe-sonar -e SONAR_HOST_URL=http://sqe-sonarqube:9000 -e "SONAR_TOKEN=$TOKEN" \
   -v "$REPO:/work:ro" -v "$OUT:/work/out/sonar-ci" -w /work "$SCANNER" \

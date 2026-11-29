@@ -1,4 +1,4 @@
-<#
+﻿<#
 Real full-screen screenshots (1920x1080) of earlier phases' results, for the final report.
 
   ./scripts/evidence-shots.ps1 [-Only p03-01,p04-03]   all shots, or only the listed ids
@@ -48,6 +48,18 @@ $shots = @(
     @{ Id = 'p06-05-k6-results'; Kind = 'term'; Title = 'P06 k6 results'; Command = '[Console]::OutputEncoding = [Text.Encoding]::UTF8; ''Saved console output of the official run 5u-run2 (out of four), then the table of all four runs:''; Get-Content evidence/phase06/perf/5u-run2_console.txt -Encoding UTF8 | Select-Object -Skip 16 | Where-Object { $_ -match ''\S'' }; Get-Content evidence/phase06/perf/k6_results.json -Raw | ConvertFrom-Json | Format-Table -AutoSize' }
     @{ Id = 'p06-06-recovery'; Kind = 'term'; Title = 'P06 recovery test'; Command = './scripts/performance.ps1 recovery' }
     @{ Id = 'p04-09-sonar-f15-complexity'; Kind = 'web'; Title = 'Issues'; Url = 'http://127.0.0.1:9000/project/issues?id=sqe-weblate-complexity&files=upstream%2Fweblate%2Fweblate%2Ftrans%2Fvalidators.py&issueStatuses=OPEN%2CCONFIRMED&open=90ef0ee3-fd5e-48de-95a6-87f53358a03e' }
+    # Phase 07: real GitHub pages of the public repository (signed out, InPrivate), and the protection state from the API
+    @{ Id = 'p07-01-main-run-green'; Kind = 'web'; Title = 'SQE-Project-'; Url = 'https://github.com/Swagger627/SQE-Project-/actions/runs/46255042714' }
+    @{ Id = 'p07-02-coverage-gate'; Kind = 'term'; Title = 'P07 coverage gate'; Command = './scripts/ci/ci_evidence.ps1 log -Title ''main run 46255042714, job White-box tests and coverage gate'' -Path (Get-ChildItem evidence/phase07/ci/run-46255042714-main/logs/White_box*).FullName -Pattern ''Run bash scripts/ci/ci.sh whitebox|xfailed|^\| |^Name +Stmts|^TOTAL|COVERAGE GATE''' }
+    @{ Id = 'p07-03-mutation-gate-pass'; Kind = 'term'; Title = 'P07 mutation gate'; Command = './scripts/ci/ci_evidence.ps1 log -Title ''main run 46255042714, job Mutation gate'' -Path (Get-ChildItem evidence/phase07/ci/run-46255042714-main/logs/Mutation_gate*).FullName -Pattern ''^# CI|^\||Mutation score|Executed mutants|PASS:|FAIL:|MUTATION GATE''' }
+    @{ Id = 'p07-04-sonar-gate'; Kind = 'term'; Title = 'P07 SonarQube gate'; Command = './scripts/ci/ci_evidence.ps1 log -Title ''main run 46255042714, job SonarQube analysis and quality gate'' -Path (Get-ChildItem evidence/phase07/ci/run-46255042714-main/logs/SonarQube*).FullName -Pattern ''gate condition|SonarQube is up|== quality gate|^\s+(OK|ERROR) |resolved as|SONARQUBE QUALITY GATE|EXECUTION SUCCESS|analysis task''' }
+    @{ Id = 'p07-05-pr1-run-blocked'; Kind = 'web'; Title = 'SQE-Project-'; Url = 'https://github.com/Swagger627/SQE-Project-/actions/runs/46256066435' }
+    @{ Id = 'p07-06-pr1-mutation-gate-fail'; Kind = 'term'; Title = 'P07 blocked PR'; Command = './scripts/ci/ci_evidence.ps1 log -Title ''PR 1 run 46256066435, job White-box tests and coverage gate'' -Path (Get-ChildItem evidence/phase07/ci/run-46256066435-pr1-blocked/logs/White_box*).FullName -Pattern ''xfailed|COVERAGE GATE''; ''''; ./scripts/ci/ci_evidence.ps1 log -Title ''PR 1 run 46256066435 (commit 0d5610b), job Mutation gate'' -Path (Get-ChildItem evidence/phase07/ci/run-46256066435-pr1-blocked/logs/Mutation_gate*).FullName -Pattern ''^# CI|^\||Mutation score|Executed mutants|PASS:|FAIL:|MUTATION GATE|##\[error\]''' }
+    @{ Id = 'p07-07-branch-protection'; Kind = 'term'; Title = 'P07 branch protection'; Command = './scripts/ci/ci_evidence.ps1 protection' }
+    @{ Id = 'p07-08-pr10-commits'; Kind = 'web'; Title = 'SQE-Project-'; Url = 'https://github.com/Swagger627/SQE-Project-/pull/10/commits' }
+    @{ Id = 'p07-09-pr10-before-fix-fail'; Kind = 'term'; Title = 'P07 fix PR before'; Command = './scripts/ci/ci_evidence.ps1 log -Title ''PR 10 run 46256204841 (commit a62a584, regression tests without the fix), job Patched application'' -Path (Get-ChildItem evidence/phase07/ci/run-46256204841-pr10-before-fix/logs/Patched*).FullName -Pattern ''patches applied|identical to the pinned|^FAILED|^E +assert|^E +where|failed,|test_dc02.py:\d+: |test_unit_save.py:\d+: |##\[error\]''' }
+    @{ Id = 'p07-10-pr10-after-fix-pass'; Kind = 'term'; Title = 'P07 fix PR after'; Command = './scripts/ci/ci_evidence.ps1 log -Title ''PR 10 run 46257445024 (commit 83dee55, with the fix), job Patched application'' -Path (Get-ChildItem evidence/phase07/ci/run-46257445024-pr10-after-fix/logs/Patched*).FullName -Pattern ''applying|patches applied|^[-+] {8}self.original_state|PASSED .*(dc02|original_state)|SKIPPED|passed''' }
+    @{ Id = 'p07-11-issues'; Kind = 'web'; Title = 'SQE-Project-'; Url = 'https://github.com/Swagger627/SQE-Project-/issues?q=is%3Aissue' }
 )
 
 function Close-Window($title) {

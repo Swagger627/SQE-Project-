@@ -1,0 +1,193 @@
+{
+ "total": 2,
+ "p": 1,
+ "ps": 500,
+ "paging": {
+  "pageIndex": 1,
+  "pageSize": 500,
+  "total": 2
+ },
+ "effortTotal": 22,
+ "issues": [
+  {
+   "key": "d6fc2264-b2fd-4af7-add3-0505cf508ef2",
+   "rule": "python:S3516",
+   "severity": "BLOCKER",
+   "component": "sqe-weblate:upstream/weblate/weblate/api/serializers.py",
+   "project": "sqe-weblate",
+   "line": 4289,
+   "hash": "62ac57dd32c6302630e54dadf967279e",
+   "textRange": {
+    "startLine": 4289,
+    "endLine": 4289,
+    "startOffset": 8,
+    "endOffset": 16
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "sqe-weblate:upstream/weblate/weblate/api/serializers.py",
+       "textRange": {
+        "startLine": 4296,
+        "endLine": 4296,
+        "startOffset": 8,
+        "endOffset": 20
+       },
+       "msg": "returned value",
+       "msgFormattings": []
+      }
+     ]
+    },
+    {
+     "locations": [
+      {
+       "component": "sqe-weblate:upstream/weblate/weblate/api/serializers.py",
+       "textRange": {
+        "startLine": 4294,
+        "endLine": 4294,
+        "startOffset": 12,
+        "endOffset": 24
+       },
+       "msg": "returned value",
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "message": "Refactor this method to not always return the same value.",
+   "effort": "2min",
+   "debt": "2min",
+   "author": "",
+   "tags": [
+    "design",
+    "confusing"
+   ],
+   "comments": [],
+   "creationDate": "2026-11-29T11:05:01+0000",
+   "updateDate": "2026-11-29T11:05:01+0000",
+   "type": "CODE_SMELL",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "LOGICAL",
+   "cleanCodeAttributeCategory": "INTENTIONAL",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "BLOCKER"
+    }
+   ],
+   "issueStatus": "OPEN",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  },
+  {
+   "key": "4b6f19f5-b569-4065-b8ad-6d7995635149",
+   "rule": "python:S2077",
+   "severity": "MAJOR",
+   "component": "sqe-weblate:upstream/weblate/weblate/trans/models/unit.py",
+   "project": "sqe-weblate",
+   "line": 252,
+   "hash": "508a36ce9575c18069d9f8fc35c8b750",
+   "textRange": {
+    "startLine": 252,
+    "endLine": 252,
+    "startOffset": 12,
+    "endOffset": 39
+   },
+   "flows": [
+    {
+     "locations": [
+      {
+       "component": "sqe-weblate:upstream/weblate/weblate/trans/models/unit.py",
+       "textRange": {
+        "startLine": 234,
+        "endLine": 240,
+        "startOffset": 14,
+        "endOffset": 9
+       },
+       "msgFormattings": []
+      }
+     ]
+    }
+   ],
+   "resolution": "FALSE-POSITIVE",
+   "status": "RESOLVED",
+   "message": "Make sure that formatting this SQL query is safe here.",
+   "effort": "20min",
+   "debt": "20min",
+   "author": "",
+   "tags": [
+    "cwe",
+    "bad-practice",
+    "former-hotspot",
+    "sql"
+   ],
+   "comments": [
+    {
+     "key": "12a5d77a-75ad-4b6d-a413-fa74dea0be67",
+     "login": "admin",
+     "htmlText": "OBS-13: Batch update of source units: only quoted model identifiers and column types enter the SQL text; every value is a query parameter, as the code comment states. Reviewed in Phase 04 (docs/white-box-testing.md section 6, docs/test-basis.md OBS-13).",
+     "markdown": "OBS-13: Batch update of source units: only quoted model identifiers and column types enter the SQL text; every value is a query parameter, as the code comment states. Reviewed in Phase 04 (docs/white-box-testing.md section 6, docs/test-basis.md OBS-13).",
+     "updatable": true,
+     "createdAt": "2026-11-29T11:05:26+0000"
+    }
+   ],
+   "creationDate": "2026-11-29T11:05:01+0000",
+   "updateDate": "2026-11-29T11:05:26+0000",
+   "type": "VULNERABILITY",
+   "scope": "MAIN",
+   "quickFixAvailable": false,
+   "messageFormattings": [],
+   "codeVariants": [],
+   "cleanCodeAttribute": "COMPLETE",
+   "cleanCodeAttributeCategory": "INTENTIONAL",
+   "impacts": [
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "LOW"
+    },
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "MEDIUM"
+    }
+   ],
+   "issueStatus": "FALSE_POSITIVE",
+   "prioritizedRule": false,
+   "fromSonarQubeUpdate": false,
+   "internalTags": [],
+   "linkedTicketStatus": "NOT_LINKED"
+  }
+ ],
+ "components": [
+  {
+   "key": "sqe-weblate:upstream/weblate/weblate/trans/models/unit.py",
+   "enabled": true,
+   "qualifier": "FIL",
+   "name": "unit.py",
+   "longName": "upstream/weblate/weblate/trans/models/unit.py",
+   "path": "upstream/weblate/weblate/trans/models/unit.py"
+  },
+  {
+   "key": "sqe-weblate",
+   "enabled": true,
+   "qualifier": "TRK",
+   "name": "sqe-weblate",
+   "longName": "sqe-weblate"
+  },
+  {
+   "key": "sqe-weblate:upstream/weblate/weblate/api/serializers.py",
+   "enabled": true,
+   "qualifier": "FIL",
+   "name": "serializers.py",
+   "longName": "upstream/weblate/weblate/api/serializers.py",
+   "path": "upstream/weblate/weblate/api/serializers.py"
+  }
+ ],
+ "facets": []
+}

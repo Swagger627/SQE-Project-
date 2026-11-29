@@ -1,0 +1,28 @@
+OBS-21 root-cause measurements (2026-11-29, Weblate 2026.11.2 stack on the laptop; Valkey container stopped with
+`docker compose stop cache`, commands run inside sqe-weblate-weblate-1, Valkey started again afterwards)
+
+1. Second reproduction (tests/team/recovery/reproduce_obs21.py, client timeout 300 s; obs21_reproduction.json):
+   anonymous GET /api/        -> HTTP 500 after 138.0 s
+   translator PATCH unit      -> HTTP 500 after 198.7 s
+   unit before / after restart: unchanged ([""], state 0); fixture reset afterwards: FIXTURE AT BASELINE
+
+2. Name resolution of the stopped service (Docker embedded DNS 127.0.0.11, options ndots:0):
+   socket.getaddrinfo('cache', 6379) -> gaierror [Errno -2] Name or service not known after 4.0 s, then 3.1 s
+
+3. One Redis command with the client defaults of the image (redis-py 8.1.0):
+   connection kwargs: retry = Retry(10 retries, ExponentialWithJitterBackoff), socket_connect_timeout 5, socket_timeout 5
+   redis.Redis(host='cache').info() -> ConnectionError after 38.49 s
+   Weblate's CACHES OPTIONS (settings_docker.py L1402-1423) set no timeout or retry: {"CLIENT_CLASS": "django_redis.client.DefaultClient", "CONNECTION_POOL_KWARGS": {}}
+
+4. Weblate log during the reproduction (docker logs, 10:57-11:05 UTC), counts of identical traceback lines:
+   769  redis.exceptions.ConnectionError: Error -2 connecting to cache:6379. Name or service not known.
+   672  weblate/trans/debug.py line 33 get_post_parameters -> utils/requirements.py get_versions_list ->
+        get_db_cache_version -> get_cache_version line 183: cache.client.get_client().info()
+   1436 "During handling of the above exception, another exception occurred"
+   get_cache_version catches only RuntimeError (requirements.py L182-186), so the error reporter that builds the
+   500 report contacts the unavailable cache again and fails with a second ConnectionError.
+
+Conclusion: every cache access of a request waits about 38 s (10 retries x DNS failure of 3-4 s plus backoff); a
+save needs several cache accesses and the 500 error report adds more, so the request ends only after 2-3 minutes.
+For comparison, the Phase 06 database outage returned HTTP 500 within the 60 s client timeout (its duration was not
+recorded); PostgreSQL connections are not retried by the client.

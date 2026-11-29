@@ -1,0 +1,292 @@
+﻿== applying 0001-DC-02-keep-original-state-on-read-only-saves.patch
+docker : Checking patch weblate/trans/models/unit.py...
+At D:\SQE project\scripts\whitebox.ps1:59 char:5
++     docker @dockerArgs
++     ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Checking patch ...dels/unit.py...:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+warning: weblate/trans/models/unit.py has type 100755, expected 100644
+Applied patch weblate/trans/models/unit.py cleanly.
+patches applied: 1
+== difference between the pinned release and the application under test
+diff -ru /work/upstream/weblate/weblate/trans/models/unit.py /tmp/app/weblate/trans/models/unit.py
+--- /work/upstream/weblate/weblate/trans/models/unit.py	2026-11-27 19:30:25.000000000 +0000
++++ /tmp/app/weblate/trans/models/unit.py	2026-11-29 11:00:49.542001620 +0000
+@@ -2641,7 +2641,7 @@
+             self.state = STATE_EMPTY
+         elif self.state == STATE_EMPTY and translation:
+             self.state = STATE_TRANSLATED
+-        self.original_state = self.state
++        self.original_state = self.original_state if self.state == STATE_READONLY else self.state
+ 
+         # Save updated unit to database, skip running checks
+         self.save(
+== 1. white-box tests (SQE_APPLICATION=patched)
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0
+django: version: 6.0.10, settings: weblate.settings_test (from env)
+rootdir: /work/tests/team/whitebox
+configfile: pytest.ini
+plugins: anyio-4.16.0, django-4.14.0, xdist-3.8.0, hypothesis-6.170.15, cov-7.1.0
+collected 164 items
+
+tests/team/whitebox/test_api_update.py .............                     [  7%]
+tests/team/whitebox/test_br01_length.py ...........................      [ 24%]
+tests/team/whitebox/test_call_paths.py .                                 [ 25%]
+tests/team/whitebox/test_cfg_f15.py ......                               [ 28%]
+tests/team/whitebox/test_dc02.py .s.s                                    [ 31%]
+tests/team/whitebox/test_forms.py ................                       [ 40%]
+tests/team/whitebox/test_mcdc.py ..............                          [ 49%]
+tests/team/whitebox/test_mutation_equivalents.py ...                     [ 51%]
+tests/team/whitebox/test_mutation_kills.py ..............                [ 59%]
+tests/team/whitebox/test_permissions.py ..............................   [ 78%]
+tests/team/whitebox/test_smoke.py .                                      [ 78%]
+tests/team/whitebox/test_unit_save.py .................................. [ 99%]
+.                                                                        [100%]
+
+=============================== warnings summary ===============================
+../app/venv/lib/python3.14/site-packages/openid/oidutil.py:105
+  /app/venv/lib/python3.14/site-packages/openid/oidutil.py:105: DeprecationWarning: defusedxml.cElementTree is deprecated, import from defusedxml.ElementTree instead.
+    ElementTree = __import__(mod_name, None, None, ['unused'])
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+________ F02ApiUnitUpdate.test_approved_unit_protected_from_translator _________
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:249 Forbidden: /api/units/1/
+___________ F02ApiUnitUpdate.test_extra_flags_permission_and_effect ____________
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:249 Forbidden: /api/units/1/
+____________ F02ApiUnitUpdate.test_limit_lowered_by_submitted_flags ____________
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:249 Bad Request: /api/units/1/
+_____________________ F02ApiUnitUpdate.test_read_only_unit _____________________
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:249 Forbidden: /api/units/1/
+__________ F02ApiUnitUpdate.test_rule_rejections_leave_unit_unchanged __________
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:249 Bad Request: /api/units/1/
+WARNING  django.request:log.py:249 Bad Request: /api/units/1/
+WARNING  django.request:log.py:249 Bad Request: /api/units/1/
+WARNING  django.request:log.py:249 Bad Request: /api/units/1/
+WARNING  django.request:log.py:249 Bad Request: /api/units/1/
+WARNING  django.request:log.py:249 Bad Request: /api/units/1/
+WARNING  django.request:log.py:249 Bad Request: /api/units/1/
+WARNING  django.request:log.py:249 Bad Request: /api/units/1/
+________ F02ApiUnitUpdate.test_source_properties_only_on_source_strings ________
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:249 Forbidden: /api/units/1/
+WARNING  django.request:log.py:249 Forbidden: /api/units/13/
+_______________ F02ApiUnitUpdate.test_unit_removed_during_update _______________
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:249 Not Found: /api/units/1/
+_ DC02FillReadOnlyAddon.test_intended_behaviour_filled_string_returns_to_translated _
+------------------------------ Captured log call -------------------------------
+WARNING  kombu.connection:connection.py:760 No hostname was supplied. Reverting to default 'localhost'
+----------- generated xml file: /work/out/patched/junit_whitebox.xml -----------
+=========================== short test summary info ============================
+PASSED tests/team/whitebox/test_api_update.py::F02ApiUnitUpdate::test_approved_unit_protected_from_translator
+PASSED tests/team/whitebox/test_api_update.py::F02ApiUnitUpdate::test_edit_denied_branch_reports_reason
+PASSED tests/team/whitebox/test_api_update.py::F02ApiUnitUpdate::test_extra_flags_permission_and_effect
+PASSED tests/team/whitebox/test_api_update.py::F02ApiUnitUpdate::test_extra_flags_with_translation
+PASSED tests/team/whitebox/test_api_update.py::F02ApiUnitUpdate::test_limit_lowered_by_submitted_flags
+PASSED tests/team/whitebox/test_api_update.py::F02ApiUnitUpdate::test_no_translation_fields
+PASSED tests/team/whitebox/test_api_update.py::F02ApiUnitUpdate::test_non_empty_state_with_empty_target_branch
+PASSED tests/team/whitebox/test_api_update.py::F02ApiUnitUpdate::test_read_only_unit
+PASSED tests/team/whitebox/test_api_update.py::F02ApiUnitUpdate::test_rule_rejections_leave_unit_unchanged
+PASSED tests/team/whitebox/test_api_update.py::F02ApiUnitUpdate::test_source_explanation_and_labels
+PASSED tests/team/whitebox/test_api_update.py::F02ApiUnitUpdate::test_source_properties_only_on_source_strings
+PASSED tests/team/whitebox/test_api_update.py::F02ApiUnitUpdate::test_translate_and_approve
+PASSED tests/team/whitebox/test_api_update.py::F02ApiUnitUpdate::test_unit_removed_during_update
+PASSED tests/team/whitebox/test_br01_length.py::F12GetMaxLength::test_flag_defines_n
+PASSED tests/team/whitebox/test_br01_length.py::F12GetMaxLength::test_setting_off_uses_fallback
+PASSED tests/team/whitebox/test_br01_length.py::F12GetMaxLength::test_source_unit_is_not_limited
+PASSED tests/team/whitebox/test_br01_length.py::F12GetMaxLength::test_source_unit_with_intermediate_file_is_limited_by_source_length
+PASSED tests/team/whitebox/test_br01_length.py::F12GetMaxLength::test_translation_limited_by_source_length
+PASSED tests/team/whitebox/test_br01_length.py::F12GetMaxLength::test_unsaved_unit_uses_fallback
+PASSED tests/team/whitebox/test_br01_length.py::F13HardLimit::test_h_follows_n
+PASSED tests/team/whitebox/test_br01_length.py::F13HardLimit::test_value_error_uses_default
+PASSED tests/team/whitebox/test_br01_length.py::F14ValidateLength::test_add_alternative_appends_empty_text
+PASSED tests/team/whitebox/test_br01_length.py::F14ValidateLength::test_allow_stored_delegates_to_change_validation
+PASSED tests/team/whitebox/test_br01_length.py::F14ValidateLength::test_bva_hard_limit
+PASSED tests/team/whitebox/test_br01_length.py::F15ValidateChange::test_growth_without_new_text_checks_multivalue_size
+PASSED tests/team/whitebox/test_br01_length.py::F15ValidateChange::test_identical_text_is_not_validated
+PASSED tests/team/whitebox/test_br01_length.py::F15ValidateChange::test_more_alternatives_checked_first
+PASSED tests/team/whitebox/test_br01_length.py::F15ValidateChange::test_new_text_bva
+PASSED tests/team/whitebox/test_br01_length.py::F15ValidateChange::test_reused_stored_text_is_accepted_even_above_h
+PASSED tests/team/whitebox/test_br01_length.py::F15ValidateChange::test_stored_crlf_text_counts_as_stored
+PASSED tests/team/whitebox/test_br01_length.py::F16MultivalueSize::test_count_bva
+PASSED tests/team/whitebox/test_br01_length.py::F16MultivalueSize::test_not_multivalue_is_never_limited
+PASSED tests/team/whitebox/test_br01_length.py::F16MultivalueSize::test_total_length_bva
+PASSED tests/team/whitebox/test_br01_length.py::F21MaxLengthCheck::test_any_plural_form_can_fail
+PASSED tests/team/whitebox/test_br01_length.py::F21MaxLengthCheck::test_check_bva
+PASSED tests/team/whitebox/test_br01_length.py::F03F04Serializer::test_blank_target_allowed_only_for_state_0
+PASSED tests/team/whitebox/test_br01_length.py::F03F04Serializer::test_hard_limit_reported_as_field_error
+PASSED tests/team/whitebox/test_br01_length.py::F03F04Serializer::test_non_dict_body_is_rejected
+PASSED tests/team/whitebox/test_br01_length.py::F03F04Serializer::test_validate_target_uses_stored_text_rules
+PASSED tests/team/whitebox/test_br01_length.py::F03F04Serializer::test_validate_target_without_instance_skips_length
+PASSED tests/team/whitebox/test_call_paths.py::CallPaths::test_inventoried_functions_are_on_the_workflow_paths
+PASSED tests/team/whitebox/test_cfg_f15.py::F15BasisPaths::test_P1_identical_text
+PASSED tests/team/whitebox/test_cfg_f15.py::F15BasisPaths::test_P2_reordered_nothing_added_no_growth
+PASSED tests/team/whitebox/test_cfg_f15.py::F15BasisPaths::test_P3_more_items_with_new_text
+PASSED tests/team/whitebox/test_cfg_f15.py::F15BasisPaths::test_P4_new_text_within_hard_limit
+PASSED tests/team/whitebox/test_cfg_f15.py::F15BasisPaths::test_P5_total_grows_without_new_text
+PASSED tests/team/whitebox/test_cfg_f15.py::F15BasisPaths::test_P6_new_text_above_hard_limit
+PASSED tests/team/whitebox/test_dc02.py::DC02ReadOnlyOriginalState::test_intended_behaviour_string_returns_to_translated
+PASSED tests/team/whitebox/test_dc02.py::DC02FillReadOnlyAddon::test_intended_behaviour_filled_string_returns_to_translated
+PASSED tests/team/whitebox/test_forms.py::F07FormInit::test_bound_form_accepts_empty_state
+PASSED tests/team/whitebox/test_forms.py::F07FormInit::test_glossary_explanation_labels
+PASSED tests/team/whitebox/test_forms.py::F07FormInit::test_read_only_unit
+PASSED tests/team/whitebox/test_forms.py::F07FormInit::test_state_dependent_choices
+PASSED tests/team/whitebox/test_forms.py::F07FormInit::test_translator_sees_fuzzy_checkbox_reviewer_sees_review_radios
+PASSED tests/team/whitebox/test_forms.py::F07FormInit::test_user_without_edit_permission
+PASSED tests/team/whitebox/test_forms.py::F08FormClean::test_fuzzy_keeps_existing_fuzzy_state
+PASSED tests/team/whitebox/test_forms.py::F08FormClean::test_length_limits
+PASSED tests/team/whitebox/test_forms.py::F08FormClean::test_missing_required_field_stops_early
+PASSED tests/team/whitebox/test_forms.py::F08FormClean::test_repeated_edit_by_same_author_allowed
+PASSED tests/team/whitebox/test_forms.py::F08FormClean::test_reviewer_choices
+PASSED tests/team/whitebox/test_forms.py::F08FormClean::test_source_changed_meanwhile
+PASSED tests/team/whitebox/test_forms.py::F08FormClean::test_stale_review_state_refused_but_not_for_suggestions
+PASSED tests/team/whitebox/test_forms.py::F08FormClean::test_translation_changed_meanwhile_by_someone_else
+PASSED tests/team/whitebox/test_forms.py::F08FormClean::test_translator_cannot_choose_approved
+PASSED tests/team/whitebox/test_forms.py::F08FormClean::test_translator_save_states
+PASSED tests/team/whitebox/test_mcdc.py::BR03MCC::test_mcc_R1
+PASSED tests/team/whitebox/test_mcdc.py::BR03MCC::test_mcc_R2
+PASSED tests/team/whitebox/test_mcdc.py::BR03MCC::test_mcc_R3
+PASSED tests/team/whitebox/test_mcdc.py::BR03MCC::test_mcc_R4
+PASSED tests/team/whitebox/test_mcdc.py::BR03MCC::test_mcc_R5
+PASSED tests/team/whitebox/test_mcdc.py::BR03MCC::test_mcc_R6
+PASSED tests/team/whitebox/test_mcdc.py::BR03MCC::test_mcc_R7
+PASSED tests/team/whitebox/test_mcdc.py::BR03MCC::test_mcc_R8
+PASSED tests/team/whitebox/test_mcdc.py::BR03MCDC::test_pair_C1
+PASSED tests/team/whitebox/test_mcdc.py::BR03MCDC::test_pair_C2
+PASSED tests/team/whitebox/test_mcdc.py::BR03MCDC::test_pair_C3
+PASSED tests/team/whitebox/test_mcdc.py::BR02MCCAndMCDC::test_mcc_all_combinations
+PASSED tests/team/whitebox/test_mcdc.py::BR02MCCAndMCDC::test_mcdc_pairs
+PASSED tests/team/whitebox/test_mcdc.py::F20EnableReviewMCC::test_combinations
+PASSED tests/team/whitebox/test_mutation_equivalents.py::EquivalentMutantDomains::test_s10_project_is_never_none
+PASSED tests/team/whitebox/test_mutation_equivalents.py::EquivalentMutantDomains::test_s14_auto_accept_requires_voting_on_every_input_path
+PASSED tests/team/whitebox/test_mutation_equivalents.py::EquivalentMutantDomains::test_s17_negative_auto_accept_cannot_be_stored
+PASSED tests/team/whitebox/test_mutation_kills.py::ValidatorsKills::test_v_add_alternative_only_when_requested
+PASSED tests/team/whitebox/test_mutation_kills.py::ValidatorsKills::test_v_fewer_alternatives_of_stored_text_not_rechecked
+PASSED tests/team/whitebox/test_mutation_kills.py::ValidatorsKills::test_v_more_alternatives_of_stored_text_checked_by_count
+PASSED tests/team/whitebox/test_mutation_kills.py::ValidatorsKills::test_v_new_text_sorting_before_old_text_is_still_checked
+PASSED tests/team/whitebox/test_mutation_kills.py::ValidatorsKills::test_v_shrinking_total_not_rechecked
+PASSED tests/team/whitebox/test_mutation_kills.py::PermissionsKills::test_p_approved_unit_in_read_only_translation_reports_read_only
+PASSED tests/team/whitebox/test_mutation_kills.py::PermissionsKills::test_p_autoaccept_threshold_one
+PASSED tests/team/whitebox/test_mutation_kills.py::PermissionsKills::test_p_configured_anonymous_account_without_email_is_asked_to_sign_in
+PASSED tests/team/whitebox/test_mutation_kills.py::PermissionsKills::test_p_denial_message_for_permissions_sorting_after_unit_review
+PASSED tests/team/whitebox/test_mutation_kills.py::PermissionsKills::test_p_direct_edit_is_a_registered_permission
+PASSED tests/team/whitebox/test_mutation_kills.py::PermissionsKills::test_p_explicit_limited_language_argument_is_respected
+PASSED tests/team/whitebox/test_mutation_kills.py::PermissionsKills::test_p_refusal_on_objects_without_component
+PASSED tests/team/whitebox/test_mutation_kills.py::PermissionsKills::test_p_vote_allowed_when_auto_accept_is_configured
+PASSED tests/team/whitebox/test_mutation_kills.py::PermissionsKills::test_p_vote_check_on_component
+PASSED tests/team/whitebox/test_permissions.py::F24Enforced2FA::test_truth_table
+PASSED tests/team/whitebox/test_permissions.py::F20EnableReview::test_source_translation_uses_source_review
+PASSED tests/team/whitebox/test_permissions.py::F20EnableReview::test_translation_review_flag
+PASSED tests/team/whitebox/test_permissions.py::F20EnableReview::test_workflow_setting_ignored_when_project_review_is_off
+PASSED tests/team/whitebox/test_permissions.py::F20EnableReview::test_workflow_setting_overrides_when_project_review_is_on
+PASSED tests/team/whitebox/test_permissions.py::F23DirectEditing::test_not_a_translation_object
+PASSED tests/team/whitebox/test_permissions.py::F23DirectEditing::test_restricted_language
+PASSED tests/team/whitebox/test_permissions.py::F23DirectEditing::test_unrestricted_language
+PASSED tests/team/whitebox/test_permissions.py::F19CheckCanEdit::test_contributor_agreement
+PASSED tests/team/whitebox/test_permissions.py::F19CheckCanEdit::test_direct_edit_restriction
+PASSED tests/team/whitebox/test_permissions.py::F19CheckCanEdit::test_email_required
+PASSED tests/team/whitebox/test_permissions.py::F19CheckCanEdit::test_enforced_2fa
+PASSED tests/team/whitebox/test_permissions.py::F19CheckCanEdit::test_explicit_limited_language_argument
+PASSED tests/team/whitebox/test_permissions.py::F19CheckCanEdit::test_locked_component
+PASSED tests/team/whitebox/test_permissions.py::F19CheckCanEdit::test_object_types
+PASSED tests/team/whitebox/test_permissions.py::F19CheckCanEdit::test_permission_denials
+PASSED tests/team/whitebox/test_permissions.py::F19CheckCanEdit::test_restricted_component_denials
+PASSED tests/team/whitebox/test_permissions.py::F19CheckCanEdit::test_suggestion_voting
+PASSED tests/team/whitebox/test_permissions.py::F19CheckCanEdit::test_template_translation_needs_template_permission
+PASSED tests/team/whitebox/test_permissions.py::F19CheckCanEdit::test_unpaid_project
+PASSED tests/team/whitebox/test_permissions.py::F17CheckUnitReview::test_container_objects
+PASSED tests/team/whitebox/test_permissions.py::F17CheckUnitReview::test_read_only_translation
+PASSED tests/team/whitebox/test_permissions.py::F17CheckUnitReview::test_review_turned_off
+PASSED tests/team/whitebox/test_permissions.py::F17CheckUnitReview::test_skip_enabled_goes_to_edit_gate
+PASSED tests/team/whitebox/test_permissions.py::F17CheckUnitReview::test_unit_and_translation
+PASSED tests/team/whitebox/test_permissions.py::F17CheckUnitReview::test_workspace
+PASSED tests/team/whitebox/test_permissions.py::F18CheckEditApproved::test_containers_and_workspace
+PASSED tests/team/whitebox/test_permissions.py::F18CheckEditApproved::test_glossary_component_uses_glossary_permission
+PASSED tests/team/whitebox/test_permissions.py::F18CheckEditApproved::test_read_only_translation
+PASSED tests/team/whitebox/test_permissions.py::F18CheckEditApproved::test_read_only_unit_messages
+PASSED tests/team/whitebox/test_smoke.py::SmokeTest::test_translate_saves_unit
+PASSED tests/team/whitebox/test_unit_save.py::F25AdjustPlurals::test_explicit_plural_count
+PASSED tests/team/whitebox/test_unit_save.py::F25AdjustPlurals::test_non_plural_unit_keeps_one_form
+PASSED tests/team/whitebox/test_unit_save.py::F25AdjustPlurals::test_plural_unit_pads_and_trims_to_language_plurals
+PASSED tests/team/whitebox/test_unit_save.py::F11ValidateReviewState::test_changed_state_is_refused_with_review_labels
+PASSED tests/team/whitebox/test_unit_save.py::F11ValidateReviewState::test_labels_without_review
+PASSED tests/team/whitebox/test_unit_save.py::F11ValidateReviewState::test_same_state_passes
+PASSED tests/team/whitebox/test_unit_save.py::F10PrepareTranslationUpdate::test_disk_identity_refreshes_source
+PASSED tests/team/whitebox/test_unit_save.py::F10PrepareTranslationUpdate::test_lock_and_defaults
+PASSED tests/team/whitebox/test_unit_save.py::F10PrepareTranslationUpdate::test_stale_expected_state
+PASSED tests/team/whitebox/test_unit_save.py::F10PrepareTranslationUpdate::test_translation_parent_conflicts
+PASSED tests/team/whitebox/test_unit_save.py::F10PrepareTranslationUpdate::test_without_lock_uses_the_instance
+PASSED tests/team/whitebox/test_unit_save.py::F09Translate::test_add_alternative
+PASSED tests/team/whitebox/test_unit_save.py::F09Translate::test_automatic_translation_flag
+PASSED tests/team/whitebox/test_unit_save.py::F09Translate::test_control_characters_removed
+PASSED tests/team/whitebox/test_unit_save.py::F09Translate::test_empty_text_stores_empty_state
+PASSED tests/team/whitebox/test_unit_save.py::F09Translate::test_enforced_check_guard_for_missing_pending_change
+PASSED tests/team/whitebox/test_unit_save.py::F09Translate::test_enforced_check_in_batch_update_defers_pending_change
+PASSED tests/team/whitebox/test_unit_save.py::F09Translate::test_enforced_check_on_unchanged_text_stores_pending_change
+PASSED tests/team/whitebox/test_unit_save.py::F09Translate::test_enforced_check_reverts_to_needs_rewriting
+PASSED tests/team/whitebox/test_unit_save.py::F09Translate::test_hard_limit_and_skipping_validation
+PASSED tests/team/whitebox/test_unit_save.py::F09Translate::test_multivalue_drops_empty_alternatives
+PASSED tests/team/whitebox/test_unit_save.py::F09Translate::test_plural_list_is_adjusted
+PASSED tests/team/whitebox/test_unit_save.py::F09Translate::test_read_only_state_original_state
+PASSED tests/team/whitebox/test_unit_save.py::F09Translate::test_simple_string_saved_with_autofix
+PASSED tests/team/whitebox/test_unit_save.py::F09Translate::test_tbx_terms_are_reconciled
+PASSED tests/team/whitebox/test_unit_save.py::F22SaveBackend::test_details_saved_with_tbx_terms
+PASSED tests/team/whitebox/test_unit_save.py::F22SaveBackend::test_each_compared_field_counts_as_a_change
+PASSED tests/team/whitebox/test_unit_save.py::F22SaveBackend::test_identical_save_returns_false_and_records_nothing
+PASSED tests/team/whitebox/test_unit_save.py::F22SaveBackend::test_source_unit_edit_updates_source
+PASSED tests/team/whitebox/test_unit_save.py::F22SaveBackend::test_source_unit_with_intermediate_keeps_source
+PASSED tests/team/whitebox/test_unit_save.py::F22SaveBackend::test_state_normalisation
+PASSED tests/team/whitebox/test_unit_save.py::RepoSaveTests::test_dos_line_endings
+PASSED tests/team/whitebox/test_unit_save.py::RepoSaveTests::test_propagation_counts_as_change
+PASSED tests/team/whitebox/test_unit_save.py::RepoSaveTests::test_propagation_to_another_component
+PASSED tests/team/whitebox/test_unit_save.py::RepoSaveTests::test_template_edit_updates_source_units
+SKIPPED [1] tests/team/whitebox/test_dc02.py:46: documents the defect of the pinned release; the patched application fixes DC-02
+SKIPPED [1] tests/team/whitebox/test_dc02.py:79: documents the defect of the pinned release; the patched application fixes DC-02
+============ 162 passed, 2 skipped, 1 warning in 110.81s (0:01:50) =============
+== 2. Weblate's own tests of the patched code
+bringing up nodes...
+bringing up nodes...
+
+............su.u..........................uu........uu...........u.u.... [  8%]
+s.......s..........su.u..u.u.u..uu.uuuu.....uu.uu....uu..u.u..uu...uu... [ 15%]
+................s.u.u....s....s..suu.............uu......uu......s...u.u [ 24%]
+.......s..uu.....s.....u.u.........s.......uu.suu........s......uu....s. [ 33%]
+..uu.........ss.............suu.............u..u.s...u..s.u.......s.uu.. [ 41%]
+........uu..........................u..u...s.uu.....s................... [ 51%]
+.............s.....u.u..............s.uu................................ [ 60%]
+..........................................s.s...uuu....u.u.u..uuuu...uuu [ 69%]
+...............u.u.................u.u..u.u....uuuu.....u..u......uu.u.u [ 77%]
+.....u..uuuu..................................................uuuuuuuuu. [ 85%]
+uuuuuuu.....u...u..u..uu..................u.u....u..u........u...u.....u [ 92%]
+.uu.u...u.....u.......uuu....................................            [100%]
+============================= slowest 20 durations =============================
+44.63s setup    weblate/trans/tests/test_edit.py::EditMercurialTest::test_new_plural_unit
+41.37s setup    weblate/trans/tests/test_edit.py::EditLanguageTest::test_approved_state_visible_without_edit_permission
+41.31s setup    weblate/trans/tests/test_edit.py::EditTest::test_fuzzy
+40.67s setup    weblate/trans/tests/test_edit.py::SearchRecoveryTest::test_expired_legacy_project_form_rejects_ambiguous_checksum
+7.47s call     weblate/trans/tests/test_edit.py::EditMercurialTest::test_new_plural_unit
+6.87s call     weblate/trans/tests/test_edit.py::EditMercurialTest::test_new_unit
+6.14s call     weblate/trans/tests/test_source_edit.py::SourceEditTest::test_po_singular_plural_collisions
+4.87s call     weblate/trans/tests/test_models.py::TranslationTest::test_metadata_batches_finish_before_notifications_and_roll_back_together
+3.95s call     weblate/trans/tests/test_edit.py::EditMercurialTest::test_edit
+3.67s call     weblate/trans/tests/test_source_edit.py::SourceEditTest::test_delete_pending_identity
+3.66s call     weblate/trans/tests/test_source_edit.py::SourceEditTest::test_retry_after_multiple_authors_write
+3.53s setup    weblate/trans/tests/test_edit.py::EditMercurialTest::test_approved_state_visible_without_edit_permission
+3.52s call     weblate/trans/tests/test_source_edit.py::SourceEditTest::test_multiple_authors
+3.35s call     weblate/trans/tests/test_edit.py::EditTest::test_new_unit
+3.29s call     weblate/trans/tests/test_edit.py::EditPropagateTest::test_new_unit
+3.25s call     weblate/trans/tests/test_models.py::SourceChangeCommitTest::test_unstorable_needs_editing_does_not_touch_file
+3.18s call     weblate/trans/tests/test_edit.py::EditTest::test_new_plural_unit
+3.13s call     weblate/trans/tests/test_edit.py::EditLanguageTest::test_new_unit
+3.02s call     weblate/trans/tests/test_unit_state_locks.py::UnitStateConcurrencyTest::test_api_update_waits_for_approval_and_rechecks_permission
+2.98s call     weblate/trans/tests/test_edit.py::EditBranchTest::test_new_unit
+685 passed, 27 skipped, 141 subtests passed in 212.26s (0:03:32)
+exit=0
