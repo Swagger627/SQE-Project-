@@ -4,6 +4,8 @@
 #   scripts/ci/ci.sh image                              build the pinned test image (docker/test/Dockerfile)
 #   scripts/ci/ci.sh whitebox                           white-box tests + coverage, then the 22-function coverage gate
 #   scripts/ci/ci.sh mutation <session> <shard> <n>     one shard of the Cosmic Ray session (validators | permissions)
+#   scripts/ci/ci.sh patched                            the patched application: pinned Weblate + patches/weblate/*.patch
+#                                                       (tests/team/whitebox/run_patched.sh)
 #
 # Same isolation as on the laptop: a throwaway PostgreSQL container on an internal network, the repository mounted
 # read-only, only out/ writable, Weblate's test data in CI_BASE_DIR inside the container. A failing test, a failing
@@ -39,8 +41,8 @@ in_test_image() {  # in_test_image <shell command> [extra docker run arguments..
 }
 
 # the container user (weblate) must be able to write the results
-mkdir -p "$REPO/out/whitebox" "$REPO/out/mutation-ci"
-chmod 777 "$REPO/out" "$REPO/out/whitebox" "$REPO/out/mutation-ci"
+mkdir -p "$REPO/out/whitebox" "$REPO/out/mutation-ci" "$REPO/out/patched"
+chmod 777 "$REPO/out" "$REPO/out/whitebox" "$REPO/out/mutation-ci" "$REPO/out/patched"
 
 case "${1:-}" in
   image)
@@ -62,8 +64,11 @@ $cov xml $rc -o out/whitebox/coverage.xml --quiet; $cov json $rc -o out/whitebox
     session=$2 shard=$3 shards=$4
     in_test_image "sh tests/team/mutation/run_shard.sh $session $shard $shards" -e "CI_DB_NAME=weblate_mut_${session}_$shard"
     ;;
+  patched)
+    in_test_image "sh tests/team/whitebox/run_patched.sh" -e CI_DB_NAME=weblate_patched -e PYTHONPATH=/tmp/app
+    ;;
   *)
-    echo "usage: $0 image | whitebox | mutation <session> <shard> <shards>" >&2
+    echo "usage: $0 image | whitebox | mutation <session> <shard> <shards> | patched" >&2
     exit 2
     ;;
 esac

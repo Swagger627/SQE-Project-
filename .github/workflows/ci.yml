@@ -150,6 +150,24 @@ jobs:
             out/sonar-ci/scannerwork/report-task.txt
           if-no-files-found: error
 
+  patched:
+    name: Patched application (pinned Weblate + patches/weblate, fixed-defect regression tests)
+    needs: integrity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build the test image
+        run: bash scripts/ci/ci.sh image
+      - name: Apply the project patches to a copy; white-box tests (SQE_APPLICATION=patched) and Weblate's own tests
+        run: bash scripts/ci/ci.sh patched
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: patched-application
+          path: out/patched
+          if-no-files-found: error
+
   integration:
     name: API, browser and security tests against the running Weblate stack
     needs: integrity
@@ -202,7 +220,7 @@ jobs:
 
   quality-gates:
     name: All quality gates
-    needs: [integrity, whitebox, mutation, mutation-gate, sonar, integration]
+    needs: [integrity, whitebox, mutation, mutation-gate, sonar, patched, integration]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5

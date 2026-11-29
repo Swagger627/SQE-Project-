@@ -11,12 +11,22 @@ and creates three users with real Weblate teams:
 Everything runs inside Django TestCase transactions on the throwaway test database, so nothing persists.
 """
 
+import os
+
 from django.core.cache import cache
 
 from weblate.auth.models import User
 from weblate.trans.models import Project, Translation, Unit
 from weblate.trans.models.workflow import WorkflowSetting
 from weblate.trans.tests.test_views import FixtureTestCase
+
+# Application under test: 'pinned' = upstream/weblate exactly as released (default, every local run and the CI gates);
+# 'patched' = pinned Weblate plus the team's reviewed fixes in patches/weblate/ (CI job "Patched application",
+# scripts/ci/ci.sh patched). Only tests of a defect the team decided to fix depend on it.
+APPLICATION = os.environ.get('SQE_APPLICATION', 'pinned')
+if APPLICATION not in ('pinned', 'patched'):
+    raise RuntimeError(f'SQE_APPLICATION must be pinned or patched, not {APPLICATION!r}')
+DC02_FIXED = APPLICATION == 'patched'
 
 
 class SQETestCase(FixtureTestCase):

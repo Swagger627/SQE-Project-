@@ -7,6 +7,9 @@ Phase 04 white-box tooling (run from the repository root in PowerShell).
   ./scripts/whitebox.ps1 mutate [-PytestArgs validators|permissions] [-Workers N]
                                                     Cosmic Ray mutation run (tests/team/mutation/), results in out/mutation/
   ./scripts/whitebox.ps1 sonar                      SonarQube Community analysis (tests/team/sonar/), results in out/sonar/
+  ./scripts/whitebox.ps1 patched                    the patched application (pinned Weblate + patches/weblate/*.patch, applied
+                                                    to a copy): white-box tests with SQE_APPLICATION=patched and Weblate's
+                                                    own tests of the patched code (tests/team/whitebox/run_patched.sh)
   ./scripts/whitebox.ps1 down                       stop the disposable test database (and SonarQube if running)
 
 Isolation: the tests use a throwaway PostgreSQL container (sqe-unit-db, data in tmpfs) on its own internal network
@@ -15,7 +18,7 @@ neither upstream/ nor the tests can be changed by a run; only out/ is writable. 
 CI_BASE_DIR=/tmp/sqe-unit inside the container (settings_test.py L53-56).
 #>
 param(
-    [Parameter(Mandatory)][ValidateSet('test', 'quick', 'mutate', 'sonar', 'down')][string]$Command,
+    [Parameter(Mandatory)][ValidateSet('test', 'quick', 'mutate', 'sonar', 'patched', 'down')][string]$Command,
     [string]$PytestArgs = '',
     [int]$Workers = 0
 )
@@ -56,7 +59,7 @@ function Invoke-TestContainer([string]$Cmd, [string[]]$Extra = @()) {
     docker @dockerArgs
 }
 
-New-Item -ItemType Directory -Force (Join-Path $repo 'out/whitebox'), (Join-Path $repo 'out/mutation'), (Join-Path $repo 'out/sonar') | Out-Null
+New-Item -ItemType Directory -Force (Join-Path $repo 'out/whitebox'), (Join-Path $repo 'out/mutation'), (Join-Path $repo 'out/sonar'), (Join-Path $repo 'out/patched') | Out-Null
 switch ($Command) {
     'test' {
         # The 9 modules that hold the inventoried functions: terminal and HTML reports. JSON and XML cover the whole
@@ -107,6 +110,10 @@ switch ($Command) {
     }
     'sonar' {
         & (Join-Path $repo 'tests/team/sonar/run_sonar.ps1')
+        exit $LASTEXITCODE
+    }
+    'patched' {
+        Invoke-TestContainer 'sh tests/team/whitebox/run_patched.sh' @('-e', 'CI_DB_NAME=weblate_patched', '-e', 'PYTHONPATH=/tmp/app')
         exit $LASTEXITCODE
     }
     'down' {
