@@ -1,0 +1,24 @@
+flowchart LR
+  subgraph laptop["Test laptop with Docker Desktop"]
+    direction LR
+    subgraph stack["Docker Compose stack sqe-weblate (pinned images)"]
+      direction TB
+      web["weblate/weblate:2026.11.2.0<br/>nginx + Django web app + Celery workers<br/>127.0.0.1:8080"]
+      db[("PostgreSQL 18<br/>translations, users, changes")]
+      cache[("Valkey 9.1.3<br/>cache, locks, Celery broker")]
+      vol[("weblate-data volume<br/>Git repository, PO files")]
+      web --> db
+      web --> cache
+      web --> vol
+    end
+    api["API tests<br/>pytest + Requests<br/>(test image)"] -->|HTTP /api/| web
+    pw["Playwright + Chromium<br/>axe-core, Lighthouse"] -->|HTTP UI| web
+    nf["k6, OWASP ZAP,<br/>pip-audit, recovery test"] -->|HTTP| web
+    subgraph wb["White-box isolation"]
+      direction TB
+      unit["White-box tests, coverage,<br/>Cosmic Ray (test image)"] --> udb[("throwaway PostgreSQL<br/>internal network")]
+    end
+    src["upstream/weblate<br/>pinned commit 3562388d<br/>(read-only mount)"] -.-> unit
+    sonar["SonarQube Community"] -.->|analyses| src
+  end
+  gha["GitHub Actions<br/>same images and scripts"] -.->|runs every gate| laptop

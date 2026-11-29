@@ -1,17 +1,19 @@
-# Report readiness (status on 2026-11-29, after Phase 07)
+# Report readiness (status on 2026-11-29, after Phase 08)
 
 Maps every rubric component (test-plan.md §Q, 120 marks) to the result the report must show, where it is in our
-documents, and the original evidence. **The final PDF does not exist yet**; it will be assembled from these
-documents in Phase 08. Status: COMPLETE (result, table, figures and evidence in place), PARTIAL, PENDING.
+documents, and the original evidence. The final PDF (`report/output/Project_24I-3009_24I-3181_24I-3077_C.pdf`,
+built by `report/build.py`) contains all of these documents; the rubric-to-PDF audit with exact report sections is
+`docs/rubric-audit.md` (Appendix A of the PDF; this working matrix itself is kept in the repository only). Status: COMPLETE (result, table, figures and evidence in place),
+PARTIAL, PENDING.
 
 ## 1. Rubric matrix
 
 | Rubric item (marks) | Required result or artifact | Document / table / figure | Original evidence | Status | Remaining work |
-|---|---|---|---|---|---|---|
+|---|---|---|---|---|---|
 | System and scope (5) | Pinned system, W1/W2, roles, FRs, BRs, test basis, working fixture | workflows.md (role matrix, UI table, Figures 1.1-1.11); environment.md (Figures 2.1, 2.2, 4.1); requirements.md; business-rules.md; test-basis.md | `evidence/phase01b/` (probes, UI screenshots, `screenshots/`); `upstream/BASELINE.md` | COMPLETE | - |
 | Static analysis and metrics (5) | SonarQube metrics and findings; hand CFG of F15 compared with SonarQube | white-box-testing.md §4 (Figure 4.1, V(G) 6 vs 7 explained), §6 (Figures 6.1-6.4, issue table) | `evidence/phase04/04_sonar_*`, `sonar_evidence/`, `screenshots/p04-06…09` | COMPLETE | - (CI gate on overall code: ci-defects-quality-gates.md §4.3, Figure 7.4) |
 | Test plan, estimation and traceability (7) | Test plan; PERT estimates compared with actual effort; RTM | test-plan.md; estimation.md (16 PERT rows, totals); traceability.md | `docs/` | PARTIAL | **Actual hours are not recorded** (effort log empty): record them, then compare with the estimate. RTM updated after Phase 06 (12/12 FULLY VERIFIED) |
-| Risk register and exit criteria (5) | 5×5 matrix, prioritised risks, entry/exit/suspension/resumption, measurable release criteria | risk-register.md §1-4, §8; test-plan.md §I-L; release-criteria.md (RC-01..03, G1-G10) | `docs/` | PARTIAL | RC-01, RC-02, RC-03 MET; G1-G10 MET; final risk update and release/hold decision (Phase 08) |
+| Risk register and exit criteria (5) | 5×5 matrix, prioritised risks, entry/exit/suspension/resumption, measurable release criteria | risk-register.md §1-4, §8; test-plan.md §I-L; release-criteria.md (RC-01..03, G1-G10) | `docs/` | COMPLETE | - (final residual risks and the release decision: completion-report.md §6-7) |
 | White-box unit testing (16) | 100% statement and branch coverage of the 22 functions; MCC and MC/DC | white-box-testing.md §3 (tables, Figures 3.1, 3.2), §5 (MCC/MC/DC tables, Figure 5.1) | `evidence/phase04/09_*` (161 passed + 1 xfailed, 410/410, 268/268), `03_mcdc_rows.jsonl` | COMPLETE | - |
 | API and integration testing (10) | EP/BVA, decision tables, transitions, repeated requests, read-back, weaknesses | test-design.md §1, §3 (Figure 3.1), §5, §5.1 (Figures 5.1-5.5); traceability.md | `evidence/phase03/12_junit_run6.xml`, `08_api_coverage.md`, `screenshots/` (178 passed + 2 xfailed) | COMPLETE | - |
 | Automated test-data generation (7) | Spec-driven generator; regeneration after two constraint changes | test-design.md §5, Figures 5.2-5.3 | `tests/team/api/openapi/`, `evidence/phase03/06_*`, `07_*`, `14_*`, `generated_input_inventory.md` | COMPLETE | - |
@@ -22,8 +24,8 @@ documents in Phase 08. Status: COMPLETE (result, table, figures and evidence in 
 | Defensive security (6) | Access matrix incl. ≥ 4 Playwright decisions, ZAP passive scan, control review, dependency audit | security-testing.md (access matrix 30/30, SC-01…07 control table, ZAP alert triage, pip-audit decision, Figures 6.1-6.4, 6.7, 6.8) | `evidence/phase06/security/`, `zap/`, `audit/`, `browser/`, `screenshots/` | COMPLETE | - |
 | Performance and recovery (5) | k6 against RC-03; one automated recovery test | performance-recovery.md (k6 design and 4-run table with calculation, recovery table, Figures 6.5, 6.6); release-criteria.md RC-03, G9 | `evidence/phase06/perf/` (console, summary, raw metrics), `recovery/` | COMPLETE | - |
 | Defect management and root cause analysis (7) | Issues, triage, 5 Whys and fishbone ×2, Pareto | ci-defects-quality-gates.md §9-11 (23 items triaged, 8 confirmed = issues #2-#9, RCA DC-02 and OBS-21, Figures 7.11-7.14); progress-log.md §4 (policy) | `evidence/phase07/defects.json`, `triage/`, `figures/` | COMPLETE | Only 1 major (S2) defect exists, so the second RCA is on an S3 defect (stated); DC-02 closed after its fix (GQM-03 = 0%) |
-| Monitoring and test completion report (5) | GQM reports; completion report with release or hold decision | progress-log.md (GQM-01..03, weekly report); ci-defects-quality-gates.md §12 | `evidence/phase07/defects.json` | PARTIAL | Completion report and release/hold decision (Phase 08); GQM-03 = 0% (1 closed, 0 reopened) |
-| Viva, live task and AI-use record (20) | Each member reruns and explains a test; live rule-change task; AI-use record | ai-use-log.md (complete to date) | Git history | PARTIAL | Viva and live-task rehearsal (Phase 08) |
+| Monitoring and test completion report (5) | GQM reports; completion report with release or hold decision | progress-log.md (GQM-01..03, weekly report); ci-defects-quality-gates.md §12 | `evidence/phase07/defects.json` | COMPLETE | - (completion report with residual risks and the release decision: completion-report.md; GQM-03 = 0%) |
+| Viva, live task and AI-use record (20) | Each member reruns and explains a test; live rule-change task; AI-use record | ai-use-log.md (complete to date) | Git history | PARTIAL | Viva and live task in person (separate task); the AI-use record is complete (Appendix G of the PDF) |
 
 ## 2. Report elements per completed phase
 
@@ -52,10 +54,10 @@ mutants (white-box-testing.md §7.3), and the 30-flow result table (browser-test
 | Phase | Owner | Status |
 |---|---|---|
 | 01 Environment and workflows | Student 1 | COMPLETE |
-| 02 Requirements and test management | shared | COMPLETE (actual hours still to be recorded) |
+| 02 Requirements and test management | shared | COMPLETE (actual hours UNKNOWN: not recorded) |
 | 03 API and test-data generation | Student 2 | COMPLETE |
 | 04 White-box, static analysis, mutation | Student 1 | COMPLETE |
 | 05 Use cases, usability, accessibility | Student 3 (use cases 2 per member) | COMPLETE |
 | 06 Security, performance, recovery | Student 3 | COMPLETE |
 | 07 CI quality gate, documented fix PR, blocked PR; defect triage, RCA, Pareto | Student 1 (coordinator), shared | COMPLETE (PR #10 merged, DC-02 closed; documentation merged through PR #11) |
-| 08 Completion report, release/hold decision, final PDF, viva preparation | shared | PENDING |
+| 08 Completion report, release/hold decision, rubric audit, final PDF | shared (committed by Student 1) | COMPLETE (viva preparation is a separate later task) |

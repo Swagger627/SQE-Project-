@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant T as Recovery test (pytest)
+    participant W as Weblate API
+    participant D as Dependency (PostgreSQL or Valkey)
+    T->>W: set 'Welcome' = "Bienvenido" (state 20), read change count c0
+    T->>D: docker compose stop
+    T->>W: PATCH "Bienvenido corregido" as translator
+    W-->>T: database: HTTP 500 / cache: no answer within 60 s
+    T->>D: docker compose start
+    T->>W: poll until the API answers again
+    T->>W: read back: old value kept, change count = c0
+    T->>W: retry PATCH
+    W-->>T: 200, read back new value, exactly c0 + 1
+    T->>W: second identical PATCH: no new change
+    T->>W: repository commit, read the PO file: new value present

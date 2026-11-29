@@ -1,0 +1,15 @@
+flowchart TD
+  a(["Translator signs in<br/>(team Translate)"]) --> b["Opens an untranslated string<br/>(state 0, 10 or 11)"]
+  b --> c["Types the translation<br/>(optionally ticks Needs editing)"]
+  c --> d["Save: editor form or PATCH /api/units/{id}/"]
+  d --> e{"May the user edit?<br/>BR-03: approved string and review on<br/>needs the review role"}
+  e -- no --> r1["Refused 403<br/>text and state unchanged"]
+  e -- yes --> f{"Text and state agree?<br/>BR-04"}
+  f -- no --> r2["Refused 400<br/>unchanged"]
+  f -- yes --> g{"Length L > H = 10 x (N + 100)?<br/>BR-01 hard limit"}
+  g -- yes --> r3["Refused 400 'Translation text too long!'<br/>unchanged"]
+  g -- no --> h{"L > N (max-length check)?<br/>BR-01 enforced check"}
+  h -- yes --> s11["Stored as 11 Needs rewriting"]
+  h -- no --> s20["Stored as 20 Translated<br/>(10 if Needs editing ticked)"]
+  s11 --> z(["Change entry recorded;<br/>file write pending until commit"])
+  s20 --> z

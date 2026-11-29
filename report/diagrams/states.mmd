@@ -1,0 +1,23 @@
+stateDiagram-v2
+    direction LR
+    S0: 0 Empty
+    S10: 10 Needs editing
+    S11: 11 Needs rewriting
+    S20: 20 Translated
+    S30: 30 Approved
+    [*] --> S0
+    S0 --> S20: T01
+    S0 --> S10: T02
+    S0 --> S11: T03
+    S20 --> S11: T03, T13
+    S20 --> S30: T04
+    S20 --> S10: T05
+    S10 --> S20: T06
+    S30 --> S10: T07
+    S30 --> S20: T08
+    S30 --> S30: T09
+    S11 --> S20: T10
+    S20 --> S0: T11
+    S0 --> S30: T12
+    S30 --> S11: T13
+    S30 --> S0: T14
