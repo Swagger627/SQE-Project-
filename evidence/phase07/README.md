@@ -13,6 +13,7 @@ reports are gzipped, the Playwright HTML report is not kept (its JUnit is). Scre
 | `ci/run-46256204841-pr10-before-fix/` | PR #10 commit `a62a584` (regression tests, no fix): job logs; `patched-application/` (JUnit, `application.diff` empty) |
 | `ci/run-46257430739-pr10-cancelled/` | PR #10 commit `f3be0e8` (the fix), cancelled after 23 s by the next push |
 | `ci/run-46257445024-pr10-after-fix/` | PR #10 commit `83dee55` (fix + LF rule): job logs; `patched-application/` (JUnit of white-box and Weblate tests, `application.diff` = the one-line change) |
+| `ci/run-46259869029-pr11-docs/` | PR #11 (this documentation) commit `b356cff`: all gates green; `sonarqube/gate_definition.json` = the stored gate (4 default new-code conditions + the 6 overall-code conditions) |
 | `gate-sensitivity/escape_hatch_check.txt` | GS-01: `check_ci_config.py` on a copy of the pipeline with 3 injected violations (exit 1) |
 | `gate-sensitivity/coverage_gate_check.txt` | GS-02: coverage gate on the run's coverage.json with one F15 line and branch marked missing (exit 1) and unmodified (exit 0) |
 | `defects.json` | Triage of all 23 items (classification, severity, priority, requirement, risk, expected, actual, reproduction, status) and the two RCAs; input of `scripts/defect_charts.py` |

@@ -65,6 +65,7 @@ Design decisions:
 | [46256204841](https://github.com/Swagger627/SQE-Project-/actions/runs/46256204841) | PR #10, `fix/dc02-read-only-original-state`, `a62a584` | **failure** | 14 min 30 s | Documented fix, before: regression tests without the fix | `ci/run-46256204841-pr10-before-fix/`, Figure 7.9 |
 | [46257430739](https://github.com/Swagger627/SQE-Project-/actions/runs/46257430739) | PR #10, `f3be0e8` | cancelled | 23 s | The fix commit; cancelled by the concurrency rule when `83dee55` was pushed 12 s later (line-ending rule for patches, section 7) | `ci/run-46257430739-pr10-cancelled/` |
 | [46257445024](https://github.com/Swagger627/SQE-Project-/actions/runs/46257445024) | PR #10, `83dee55` | **success** | 12 min 20 s | Documented fix, after: all gates green including the patched application | `ci/run-46257445024-pr10-after-fix/`, Figure 7.10 |
+| [46259869029](https://github.com/Swagger627/SQE-Project-/actions/runs/46259869029) | PR #11 (this documentation), `b356cff` | **success** | 10 min 41 s | All gates green; first run that exports SonarQube's stored gate definition | `ci/run-46259869029-pr11-docs/` |
 
 ## 4. Quality gates and thresholds
 
@@ -135,8 +136,9 @@ creates the gate "SQE overall code" with conditions on **overall** code:
 | `coverage` < 34 | 34.7% (9 whole modules; the tests target only the W1/W2 functions) | no-regression floor at the measured value; the coverage requirement itself is QG-02 |
 
 SonarQube also adds its 4 default new-code conditions to a new gate (`new_coverage` < 80, `new_duplicated_lines_density`
-> 3, `new_security_hotspots_reviewed` < 100, `new_violations` > 0); on a first analysis they have no value and cannot
-fail, so they are reported but not counted as a check.
+> 3, `new_security_hotspots_reviewed` < 100, `new_violations` > 0); the stored definition (10 conditions) is exported
+by the job since run 46259869029 (`evidence/phase07/ci/run-46259869029-pr11-docs/sonarqube/gate_definition.json`). On a
+first analysis these 4 have no value and cannot fail, so they are reported but not counted as a check.
 
 The scanner analyses the 9 pinned modules that hold the 22 functions (tests: `tests/team`, coverage: the white-box
 XML of the same run). `ci_gate.py` then records the gate **before** any review, resolves only the issues listed in

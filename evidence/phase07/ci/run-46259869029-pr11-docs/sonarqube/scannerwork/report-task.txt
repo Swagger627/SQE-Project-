@@ -1,0 +1,6 @@
+projectKey=sqe-weblate
+serverUrl=http://sqe-sonarqube:9000
+serverVersion=26.10.0.133078
+dashboardUrl=http://sqe-sonarqube:9000/dashboard?id=sqe-weblate
+ceTaskId=ff105d4c-86b1-436d-9d52-f6b2ca3a1e5b
+ceTaskUrl=http://sqe-sonarqube:9000/api/ce/task?id=ff105d4c-86b1-436d-9d52-f6b2ca3a1e5b
