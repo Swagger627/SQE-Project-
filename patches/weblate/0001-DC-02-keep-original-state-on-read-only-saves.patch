@@ -1,0 +1,29 @@
+DC-02: keep original_state when a read-only string is saved (Weblate 2026.11.2, commit 3562388d)
+
+Defect: Unit.translate() deliberately skips `original_state = state` when it saves with STATE_READONLY (L3380-3383,
+"FillReadOnlyAddon does this"), but Unit.save_backend() then overwrites original_state with the current state
+(L2644). After the read-only flag is removed, Unit.update_state() restores state = original_state (L2155-2157),
+which is now 100, so the string stays read-only and cannot be translated.
+
+Fix: in save_backend, keep original_state when the unit is saved as read-only; every other save sets it to the
+current state as before. The change keeps the file's line count, so every line reference of the project (function
+inventory, coverage scope, mutation line filters, call-path check) stays valid.
+
+Scope: applied only to a copy of upstream/weblate in the CI job "Patched application" (scripts/ci/ci.sh patched);
+upstream/weblate stays byte-identical to the pinned release (scripts/verify_upstream.py).
+Regression tests: tests/team/whitebox/test_dc02.py (direct and through FillReadOnlyAddon),
+test_unit_save.py::F09Translate::test_read_only_state_original_state; Weblate's own FillReadOnlyAddon tests.
+
+diff --git a/weblate/trans/models/unit.py b/weblate/trans/models/unit.py
+index 29d2e35..7922c62 100644
+--- a/weblate/trans/models/unit.py
++++ b/weblate/trans/models/unit.py
+@@ -2641,7 +2641,7 @@ class Unit(models.Model, LoggerMixin):
+             self.state = STATE_EMPTY
+         elif self.state == STATE_EMPTY and translation:
+             self.state = STATE_TRANSLATED
+-        self.original_state = self.state
++        self.original_state = self.original_state if self.state == STATE_READONLY else self.state
+ 
+         # Save updated unit to database, skip running checks
+         self.save(
