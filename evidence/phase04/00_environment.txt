@@ -4,7 +4,7 @@
 Student        : 1
 Student name   : Faseeh
 GitHub account : Swagger627 (verified with gh api user)
-Git author     : Faseeh <faseehahmed39@gmail.com>
+Git author     : Faseeh <<Student 1 e-mail>>
 Git push auth  : GitHub CLI credential helper -> Swagger627
 Repo access    : write access to Swagger627/SQE-Project-
 == git

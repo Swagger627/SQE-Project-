@@ -30,3 +30,18 @@ Superseded captures (not kept as figures): the first `p07-07` terminal capture f
 `jq` expression (now `scripts/ci/ci_evidence.ps1 protection`); the first `p07-02/03/04/06/09/10` captures showed
 GitHub's "Sign in to view logs" page and summary anchors that did not scroll, so the saved logs are shown in a
 terminal instead.
+
+## Redactions before the repository was made public (2026-11-29)
+
+Personal data that the evidence did not need was redacted in the current files; Git history was not rewritten, so
+earlier commits still contain the original text. Nothing else in these files changed.
+
+| File | Redaction |
+|---|---|
+| `evidence/phase01b/01_git_env.txt`, `evidence/phase04/04_sonar_run2.txt`, `evidence/phase03/screenshots/failed-attempts/p03-02-generator_attempt2.txt` | Windows account name in `C:\Users\…\` paths replaced by `<user>` (8 occurrences) |
+| `evidence/phase03/screenshots/failed-attempts/p03-02-generator_attempt2.png` | the same account name covered by a dark box in one PowerShell error line (a failed-attempt capture, not a report figure) |
+| `evidence/phase04/00_environment.txt` | Student 1's e-mail address replaced by `<Student 1 e-mail>` |
+| `docs/environment.md` | Docker disk path written as `%LOCALAPPDATA%\…` |
+
+Not redacted: commit author names and e-mail addresses (attribution; Students 2 and 3 use GitHub noreply addresses,
+Student 1 a personal address) and Student 1's address in `scripts/switch-student.ps1`, which sets that attribution.
