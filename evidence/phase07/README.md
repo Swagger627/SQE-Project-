@@ -22,6 +22,7 @@ reports are gzipped, the Playwright HTML report is not kept (its JUnit is). Scre
 | `triage/obs08_09_schema_check.txt` | OBS-08 and OBS-09 re-checked against the live `GET /api/schema/` |
 | `triage/dc02_pinned_local.txt` | DC-02 on the pinned release (fix branch tests): observed behaviour passes, intended behaviour strict xfail, including the Fill read-only add-on path |
 | `triage/dc02_patched_local_before_fix.txt`, `..._after_fix.txt` | `./scripts/whitebox.ps1 patched` on the laptop without the patch (4 failed: the 3 regression tests and `test_call_paths`, corrected afterwards) and with it (162 + 685 passed) |
+| `visibility_restore.txt` | Repository restored to private: state before and after (API), effect on branch protection, PR #1 made a draft |
 | `secret_scan_history.txt` | Secret scan of the whole Git history before the repository was made public |
 | `screenshots/p07-01…11` (`.png`, `.txt` for terminal shots) | Figures 7.1-7.11; produced by `./scripts/evidence-shots.ps1 -Only p07-…` |
 

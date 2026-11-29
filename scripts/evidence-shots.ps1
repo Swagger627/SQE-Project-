@@ -1,4 +1,4 @@
-﻿<#
+<#
 Real full-screen screenshots (1920x1080) of earlier phases' results, for the final report.
 
   ./scripts/evidence-shots.ps1 [-Only p03-01,p04-03]   all shots, or only the listed ids

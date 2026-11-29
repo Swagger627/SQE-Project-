@@ -1,7 +1,7 @@
 # CI quality gates, blocked and documented-fix pull requests, defect management (Phase 07)
 
 Phase 07, 2026-11-29. Shared phase coordinated by Student 1 (Faseeh, CI and white-box lead). Repository
-`Swagger627/SQE-Project-` (public since 2026-11-29, see section 8), pinned Weblate 2026.11.2
+`Swagger627/SQE-Project-` (private; public for about two hours on 2026-11-29, see section 8), pinned Weblate 2026.11.2
 (`3562388dd005298e3d2c06562987dd3e07be1c89`). Every result below comes from a real GitHub Actions run or a real local
 run; the raw logs and data are in `evidence/phase07/` (index: [evidence/phase07/README.md](../evidence/phase07/README.md)).
 
@@ -10,10 +10,10 @@ run; the raw logs and data are in `evidence/phase07/` (index: [evidence/phase07/
 | Rubric item (brief: "Mutation and CI quality gate", "Defect management and RCA") | Result | Status |
 |---|---|---|
 | GitHub Actions on every pull request: SonarQube, all tests, mutation | Workflow `.github/workflows/ci.yml` runs on every PR to `main` and every push to `main`: integrity, white-box tests, API, browser and security tests, all 275 mutants, SonarQube, patched-application tests | COMPLETE |
-| Block merge and deployment on failures or below thresholds | Final job "All quality gates" fails when any gate fails or is skipped; it is the required check of `main` (branch protection, applies to administrators); the deploy job runs only after it, only on `main` | COMPLETE |
+| Block merge and deployment on failures or below thresholds | Final job "All quality gates" fails when any gate fails or is skipped; the deploy job runs only after it, only on `main` (deployment is blocked in every case). The merge block was enforced by branch protection while the repository was public and demonstrated on PR #1 (`BLOCKED`); since the repository is private again, GitHub Free does not enforce branch protection, so a failing PR shows red checks but is not technically prevented from merging (section 4.4) | PARTIAL (merge block needs GitHub Pro or a public repository) |
 | Thresholds justified from evidence | Coverage 100% / 100% of the 22 functions (Phase 04), mutation: only the 4 proven equivalent mutants may survive, all 275 executed (Phase 04), SonarQube gate on overall code (Phase 04 measures) (section 4) | COMPLETE |
 | No escape hatches | `scripts/ci/check_ci_config.py` fails the run on `continue-on-error`, `\|\| true`, `\|\| :`, `\|\| exit 0`, `set +e`; verified to fail on injected violations (section 4.5) | COMPLETE |
-| One pull request the pipeline blocked | PR #1: one weakened boundary value; all tests pass, coverage 100%, **mutation gate fails**, merge state `BLOCKED` (section 6) | COMPLETE |
+| One pull request the pipeline blocked | PR #1: one weakened boundary value; all tests pass, coverage 100%, **mutation gate fails**, merge state `BLOCKED` while protection was enforced (section 6); now kept as a draft | COMPLETE |
 | One documented fix through a PR, fails before, passes after | PR #10 fixes defect DC-02 (issue #2) with a reviewed patch to a copy of Weblate: run with the regression tests only **failed**, run with the fix **passed** (section 7) | COMPLETE (open, merge awaits team approval) |
 | Defects logged with severity, priority, lifecycle, triage | 23 items triaged: 8 confirmed defects (GitHub issues #2-#9), 15 observations or not defects (section 9) | COMPLETE |
 | RCA with corrective and preventive actions (2 × 5 Whys + fishbone) | DC-02 (S2, the only major defect) and OBS-21 (S3) (section 10) | COMPLETE (1 major defect exists, not 2; section 10) |
@@ -53,7 +53,9 @@ Design decisions:
 - **Actions pinned to commit SHAs, images pinned by digest**, both enforced by `check_ci_config.py`.
 - **Measured cost** (from the run records in `evidence/phase07/ci/*/run.json`): about 11-14 minutes wall time and
   106-120 job-minutes per full run (6 recorded runs). On the former private plan (2,000 free minutes a month) that
-  would allow about 17 runs a month (risk PJ-03); as a public repository the minutes are free.
+  would allow about 17 runs a month (risk PJ-03). The six recorded runs ran while the repository was public (free
+  minutes, 4-vCPU runners); now that it is private again, runs count against the 2,000 included minutes and may be
+  slower on the smaller private-repository runners (not yet measured).
 
 ## 3. Real GitHub Actions runs
 
@@ -154,7 +156,8 @@ also reviewed in OBS-13, does not affect rating A).*
 
 ### 4.4 Branch protection
 
-Configured on 2026-11-29 by the repository owner (Swagger627) after the repository was made public (section 8):
+Configured on 2026-11-29 at about 11:11 UTC by the repository owner (Swagger627) while the repository was public
+(section 8); **not enforced since 12:30:56 UTC**, when the repository was made private again:
 
 | Setting | Value |
 |---|---|
@@ -165,8 +168,17 @@ Configured on 2026-11-29 by the repository owner (Swagger627) after the reposito
 
 **Workflow failure versus merge block.** A failing workflow alone only marks the commit red; GitHub can still merge
 it. The merge is prevented by the branch protection rule: while the required check is not successful, the PR's merge
-state is `BLOCKED` (Figure 7.7), also for administrators. Since the rule exists, `main` changes only through PRs whose
-"All quality gates" check passed.
+state is `BLOCKED` (Figure 7.7), also for administrators. This was verified on PR #1 while the rule was enforced.
+
+**Current status (private repository, GitHub Free).** GitHub keeps the rule but does not enforce it: `GET
+/branches/main/protection` answers 403 "Upgrade to GitHub Pro or make this repository public to enable this feature",
+`GET /branches/main` reports `protected: false`, and PR #1's merge state changed from `BLOCKED` to `UNSTABLE` (failing
+checks, merge possible). The workflow still runs on every PR and still fails, and the deploy job still never runs
+after a failed gate, but the merge itself is only prevented by the team's process. As a safeguard PR #1 was converted
+to a draft (a draft cannot be merged until it is marked ready). Enforcement returns without other changes if
+Swagger627 has GitHub Pro (included in the GitHub Student Developer Pack) or if the team decides to make the
+repository public, for example at submission, when the brief asks for a public link
+(`evidence/phase07/visibility_restore.txt`).
 
 ### 4.5 Gate sensitivity checks (local, real tool runs on modified input)
 
@@ -211,7 +223,8 @@ BVA gap found in Phase 04.
 | BP-02 | G5, G10 | same run, mutation gate | FAIL: S21 survives | 270/275 (98.2%), 270/271 = 99.6% without equivalents; "killable survivor core/NumberReplacer occurrence 2 at auth/permissions.py L757 col 48"; MUTATION GATE FAILED | PASS (gate caught it) | Figure 7.6 |
 | BP-03 | G10 | same run, other gates | Integrity, SonarQube, API/browser/security pass | all passed | PASS | Figure 7.5 |
 | BP-04 | G10 | "All quality gates", deploy | All quality gates fails; deploy not run | failure; deploy skipped | PASS | Figure 7.5 |
-| BP-05 | G10 (merge block) | branch protection on `main` | merge prevented | merge state `BLOCKED`; required check `All quality gates` = fail | PASS | Figure 7.7 |
+| BP-05 | G10 (merge block) | branch protection on `main` (enforced while public) | merge prevented | merge state `BLOCKED`; required check `All quality gates` = fail | PASS (11:23-12:30 UTC) | Figure 7.7 |
+| BP-06 | G10 (merge block) | repository private again (GitHub Free), 12:30:56 UTC | merge prevented | protection not enforced: merge state `UNSTABLE`; PR #1 made a draft as a safeguard | LIMITATION | `visibility_restore.txt` |
 
 ![PR 1 run](../evidence/phase07/screenshots/p07-05-pr1-run-blocked.png)
 
@@ -303,9 +316,16 @@ GQM-03 gets its first closed defect.
 
 ## 8. Repository visibility
 
-Branch protection is not available for private repositories on GitHub Free (API answer: "Upgrade to GitHub Pro or
-make this repository public to enable this feature"), and the brief asks for a public GitHub link in the report. On
-the team's instruction the repository was made public on 2026-11-29, after a secret scan of the **whole** history:
+The team's standing requirement is a **private** repository. Branch protection is not available for private
+repositories on GitHub Free (API answer: "Upgrade to GitHub Pro or make this repository public to enable this
+feature"). During Phase 07 the repository was made public at about 10:44 UTC on 2026-11-29 after an in-chat answer
+that was read as approval; the team had not changed its standing requirement, so the change was not properly
+authorised. On the team's instruction it was made **private again at 12:30:56 UTC** (about 1 h 46 min public). Just
+before, GitHub reported 0 forks, 0 stars, 0 watchers and 0 views/clones (its traffic counters can lag, so this does
+not prove that nobody saw it); collaborators (Swagger627 admin, MugheesHiader476 and mazhar3077 write), PRs, checks and
+Actions are unchanged; branch protection is no longer enforced (section 4.4). History was not rewritten: commit
+metadata (author names and e-mail addresses) and the files were visible during that window. Before it was made
+public, the **whole** history had been scanned for secrets:
 an exact search for the 9 real secret values in all 4,124 blobs of the 16 commits (0 hits; `local/` never committed)
 and gitleaks 8.28.0 (1,108 findings, all false positives: SonarQube issue UUIDs, a file name, and public upstream test
 fixtures) (`evidence/phase07/secret_scan_history.txt`). The CI logs saved as evidence were scanned for Weblate,
@@ -457,6 +477,8 @@ comparison cannot be made unless the students add their own records.
 
 ## 13. Limitations
 
+- The repository is private on GitHub Free, so branch protection is not enforced: the merge block of failing PRs
+  currently depends on the team's process (PR #1 is a draft). Enforcement needs GitHub Pro or a public repository.
 - Branch protection requires no human review; the "student review" of PR #10 is a process rule, not a GitHub setting.
 - The SonarQube coverage condition (34%) is a floor at the measured value of whole modules; the real coverage
   requirement is the 100% gate of the 22 functions (QG-02).
@@ -475,7 +497,8 @@ comparison cannot be made unless the students add their own records.
   on all 275 mutants (only 4 proven equivalent survivors), on a SonarQube gate that evaluates overall code, and on
   source integrity, in about 11-14 minutes on hosted runners.
 - It demonstrably fails: an innocent-looking boundary-value change passed every test and the coverage gate but was
-  stopped by the mutation gate and blocked from merging (PR #1).
+  stopped by the mutation gate and blocked from merging (PR #1, while branch protection was enforced; on the private
+  repository the block is not enforced by GitHub Free).
 - A real Weblate defect (DC-02) was fixed through PR #10 with a one-line reviewed patch: its regression tests failed
   before and pass after, with 685 of Weblate's own tests and every other gate still passing; the pinned release is untouched.
 - Triage confirmed 8 defects (1 S2, 4 S3, 3 S4), half of them API-contract mismatches; RCA found a split

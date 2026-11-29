@@ -82,7 +82,8 @@ Phase 01B probes do not change a status.
     pipeline on every PR to `main` (integrity, white-box + 100%/100% coverage gate of the 22 functions, all 275
     mutants on 12 shards with only the 4 reviewed equivalent survivors allowed, SonarQube with a gate on overall
     code, API/browser/security tests against the stack, final "All quality gates" check, deploy only after it);
-    repository made public after a full-history secret scan, branch protection on `main`; PR #1 (weakened boundary
+    repository made public after a full-history secret scan and branch protection set on `main`, then made private
+    again on the team's instruction (the standing requirement), which leaves branch protection unenforced on GitHub Free; PR #1 (weakened boundary
     test) **blocked** by the mutation gate; PR #10 fixes **DC-02** with a one-line patch to a copy of Weblate
     (regression tests failed before, passed after; 685 Weblate tests pass on the patched application), awaiting
     review and merge; triage of 23 items, 8 confirmed defects (issues #2-#9), RCA of DC-02 and OBS-21, Pareto
@@ -97,7 +98,7 @@ Phase 01B probes do not change a status.
   KLOC** (all 8 confirmed defects: 8.12 per KLOC; 5 lie outside the functions).
   **GQM-03:** undefined (0 reopened ÷ 0 closed); the first closure is DC-02 when PR #10 is merged.
 - **Risks changed:** first assessment (risk-register.md); after Phase 06 proposed residual scores PR-08 12 → 4,
-  PR-10 6 → 3, PR-11 8 → 4, PR-13 8 → 4 (risk-register.md §8); after Phase 07 PJ-03 9 → 3 (mutation fits every PR),
+  PR-10 6 → 3, PR-11 8 → 4, PR-13 8 → 4 (risk-register.md §8); after Phase 07 PJ-03 9 → 6 (mutation fits every PR; private minutes and unenforced protection remain),
   PR-03 stays 8 until the DC-02 fix is merged (risk-register.md §9).
 - **Blockers:** the topic-change registration is still to be confirmed with the instructor (PJ-04).
 - **Control actions:** start the white-box test image first (PJ-01); Student 2 supports the API-level unit tests;
