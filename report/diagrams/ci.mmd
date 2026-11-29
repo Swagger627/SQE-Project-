@@ -1,0 +1,15 @@
+flowchart LR
+  t(["Pull request to main<br/>or push to main"]) --> i["Integrity<br/>pinned source, escape hatches,<br/>pinned actions/images, documents"]
+  i --> w["White-box tests<br/>+ coverage gate<br/>22 functions 100%/100%"]
+  i --> m["Mutation: 12 shards<br/>275 mutants"]
+  i --> it["API, browser and security tests<br/>against the running stack"]
+  i --> pa["Patched application<br/>pinned + patches/weblate"]
+  w --> s["SonarQube<br/>gate on overall code"]
+  m --> mg["Mutation gate<br/>only 4 reviewed equivalents survive"]
+  w --> q{"All quality gates<br/>(required check of main)"}
+  s --> q
+  mg --> q
+  it --> q
+  pa --> q
+  q -- "all success, push to main" --> d["Deploy: release bundle"]
+  q -- "any failure or skip" --> b["PR blocked from merging<br/>(branch protection)"]

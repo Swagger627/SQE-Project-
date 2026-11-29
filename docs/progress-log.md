@@ -88,7 +88,13 @@ Phase 01B probes do not change a status.
     (regression tests failed before, passed after; 685 Weblate tests pass on the patched application), merged as
     `ecb7e96` with `main` green and issue #2 closed; triage of 23 items, 8 confirmed defects (issues #2-#9), RCA of DC-02 and OBS-21, Pareto
     (docs/ci-defects-quality-gates.md, `evidence/phase07/`).
-- **Hours:** NOT RECORDED for Phases 01-07 (UNKNOWN; not reconstructed). The effort log in `estimation.md` has no logged sessions yet.
+  - Phase 08 (completion report and final PDF; shared, committed by Student 1, 2026-11-29): completion report with
+    the release decision (RELEASE with conditions; RC-01-RC-03 met, no open S1/S2 defect), rubric audit, findings
+    register with root cause and fix for every finding, final PDF built reproducibly from the documents
+    (`report/`), with every generated case, executed test, mutant and function in its appendices
+    (docs/completion-report.md, docs/rubric-audit.md).
+- **Hours:** NOT RECORDED for Phases 01-08 (UNKNOWN; not reconstructed; the estimate-versus-actual comparison
+  cannot be made, completion-report.md §3). The effort log in `estimation.md` has no logged sessions yet.
 - **Defects (Phase 07 triage):** new confirmed 8 (DC-02 S2 #2; DC-01 S3 #3; OBS-21 S3 #4; OBS-12 S3 #5; OBS-09 S4 #6;
   OBS-08 S4 #7; OBS-15 S3 #8; OBS-06 S4 #9); closed 1 (DC-02, fixed and verified on `main`); reopened 0. The
   other 15 items are observations, environmental limitations or not defects.

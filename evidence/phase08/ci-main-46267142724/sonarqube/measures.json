@@ -1,0 +1,66 @@
+[
+ {
+  "metric": "coverage",
+  "value": "34.8",
+  "bestValue": false
+ },
+ {
+  "metric": "duplicated_lines_density",
+  "value": "0.1",
+  "bestValue": false
+ },
+ {
+  "metric": "software_quality_security_rating",
+  "value": "1.0",
+  "bestValue": true
+ },
+ {
+  "metric": "software_quality_security_issues",
+  "value": "0",
+  "bestValue": true
+ },
+ {
+  "metric": "security_hotspots",
+  "value": "0",
+  "bestValue": true
+ },
+ {
+  "metric": "security_review_rating",
+  "value": "1.0",
+  "bestValue": true
+ },
+ {
+  "metric": "software_quality_reliability_issues",
+  "value": "0",
+  "bestValue": true
+ },
+ {
+  "metric": "branch_coverage",
+  "value": "17.5",
+  "bestValue": false
+ },
+ {
+  "metric": "ncloc",
+  "value": "25334"
+ },
+ {
+  "metric": "software_quality_maintainability_issues",
+  "value": "1",
+  "bestValue": false
+ },
+ {
+  "metric": "software_quality_reliability_rating",
+  "value": "1.0",
+  "bestValue": true
+ },
+ {
+  "metric": "line_coverage",
+  "value": "40.6",
+  "bestValue": false
+ },
+ {
+  "metric": "software_quality_maintainability_rating",
+  "value": "1.0",
+  "bestValue": true
+ }
+]

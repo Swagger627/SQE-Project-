@@ -38,3 +38,6 @@ out/
 
 # ---- Local-only area: credentials, runtime data, scratch ----
 local/
+# report build intermediates (the PDF in report/output/ is committed)
+report/build/
+report/output/report.html

@@ -1,0 +1,13 @@
+flowchart TD
+  a(["Reviewer signs in<br/>(team Review)"]) --> b["Opens a translated string<br/>(state 20, written by W1)"]
+  b --> c{"Decision"}
+  c -- approve --> d["Selects Approved, saves<br/>(state 30)"]
+  c -- send back --> e["Selects Needs editing, saves<br/>(state 10)"]
+  d --> f{"BR-02: review enabled AND<br/>user has the review permission?"}
+  f -- no --> r1["Refused 400<br/>state unchanged"]
+  f -- yes --> g{"Text over N?<br/>BR-01 enforced check"}
+  g -- yes --> s11["Stored as 11 Needs rewriting<br/>(not approved)"]
+  g -- no --> s30["Stored as 30 Approved"]
+  s30 --> p["BR-03: only reviewers may now<br/>change the string"]
+  e --> s10["Stored as 10 Needs editing<br/>translator corrects it (W1)"]
+  b -. "edited meanwhile by someone else" .-> st["FR-12: stale save refused"]
