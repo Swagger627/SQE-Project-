@@ -122,8 +122,7 @@ strings add-on, because DC-02 would then be an open S2 defect there.
 - The repository was public without proper authorisation for about 1 h 46 min during Phase 07 before the team
   approved a public repository (Chapter 8).
 - The brief asks for a ZIP of the repository with the PDF; the team decided to submit this PDF only, with the public
-  repository as supporting evidence. The section letter required by the file-name rule and the instructor's name were
-  not available in the project records.
+  repository as supporting evidence. The PDF is named by the brief's rule for Section C (`Project_24I-3009_24I-3181_24I-3077_C.pdf`).
 
 ## 9. Lessons learned
 

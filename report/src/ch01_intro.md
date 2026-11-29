@@ -80,6 +80,9 @@ from business-rules.md and the function inventory).*
 
 Test management (requirements, risks, estimation, traceability, defect management, completion report) is shared.
 
+Course: SE3002 Software Quality Engineering, Fall 2026, Section C, Department of Software Engineering, FAST-NUCES;
+instructor: Ms. Anum Kaleem.
+
 Constraints: one shared laptop (Windows 11, 16 logical CPUs, Docker Desktop with WSL 2); free and open-source tools
 only; synthetic data; the topic change after the registration window was to be confirmed with the instructor (risk
 PJ-04). Assumptions are listed in the test basis (Section 1.4, part 3).

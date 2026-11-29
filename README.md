@@ -39,7 +39,7 @@ SE3002 Software Quality Engineering, Final Project, Fall 2026. Group of three st
 | [docs/ci-defects-quality-gates.md](docs/ci-defects-quality-gates.md) | Phase 07: CI pipeline and gate thresholds, blocked PR, documented fix PR, defect triage, RCA, Pareto, GQM |
 | [docs/completion-report.md](docs/completion-report.md) | Phase 08: test completion report, residual risks, release decision |
 | [docs/rubric-audit.md](docs/rubric-audit.md) | Phase 08: rubric (120 marks) to report-section audit |
-| [report/output/FAST_NUCES_SQE_Weblate_Final_Project_Report.pdf](report/output/FAST_NUCES_SQE_Weblate_Final_Project_Report.pdf) | **The final report** (one self-contained PDF; source and build in `report/`) |
+| [report/output/Project_24I-3009_24I-3181_24I-3077_C.pdf](report/output/Project_24I-3009_24I-3181_24I-3077_C.pdf) | **The final report** (one self-contained PDF; source and build in `report/`) |
 | [docs/report-readiness.md](docs/report-readiness.md) | Rubric item → result → document/figure → evidence → status |
 | [docs/ai-use-log.md](docs/ai-use-log.md) | Required AI-use record |
 

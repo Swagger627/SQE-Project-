@@ -3,7 +3,8 @@
     docker build -t sqe-report:1 report
     docker run --rm -v "<repo>:/work" sqe-report:1 python report/build.py      (or: ./report/build.ps1)
 
-Output: report/output/FAST_NUCES_SQE_Weblate_Final_Project_Report.pdf (and report/output/report.html).
+Output: report/output/Project_<roll numbers>_<Section>.pdf, the brief's file-name rule, with the
+cover details from report/cover.json (and report/output/report.html).
 
 What it does:
   * Each source document (docs/*.md, report/src/*.md, a few Markdown evidence files) becomes a chapter or a numbered
@@ -41,6 +42,7 @@ CI_RUN = '46267142724'
 CI = os.path.join(ROOT, 'evidence', 'phase08', f'ci-main-{CI_RUN}')
 PDF_NAME = 'FAST_NUCES_SQE_Weblate_Final_Project_Report.pdf'
 REPORT_DATE = '29 November 2026'
+ROLLS = ('24I-3009', '24I-3181', '24I-3077')
 
 MD_EXT = ['tables', 'fenced_code', 'attr_list', 'sane_lists']
 
@@ -619,18 +621,38 @@ def short(cap):
     return esc(s if len(s) <= 110 else s[:107].rsplit(' ', 1)[0] + ' …')
 
 
-def cover():
+def cover_details():
+    c = json.load(open(os.path.join(ROOT, 'report/cover.json'), encoding='utf-8'))
+    for key in ('department', 'section', 'instructor'):
+        if c.get(key) is not None and not str(c[key]).strip():
+            raise SystemExit(f'report/cover.json: {key} is empty; use null until it is known')
+    if c.get('section') and not re.fullmatch(r'[A-Za-z0-9-]{1,6}', str(c['section'])):
+        raise SystemExit('report/cover.json: section must be a short code such as A')
+    return c
+
+
+def pdf_name(c):
+    """The brief's rule: Project_RollNumber1_RollNumber2_RollNumber3_Section.pdf (draft name until the section is known)."""
+    return f"Project_{'_'.join(ROLLS)}_{c['section']}.pdf" if c.get('section') else PDF_NAME
+
+
+STUDENTS = (('Faseeh', '24I-3009', 'Swagger627'), ('Mughees Hiader', '24I-3181', 'MugheesHiader476'), ('Mazhar', '24I-3077', 'mazhar3077'))
+
+
+def cover(c):
+    def value(key, placeholder):
+        return esc(c[key]) if c.get(key) else f'<span class="ph">{placeholder}</span>'
+    logo = os.path.join(ROOT, 'report/assets/fast-nuces-logo.png')
+    students = ''.join(f'<div class="student"><b>{esc(n)}</b>, {esc(r)}, GitHub: {esc(g)}</div>' for n, r, g in STUDENTS)
     return f'''<section class="cover">
+<img class="logo" src="{image(logo)}" alt="FAST-NUCES logo"/>
 <div class="uni">National University of Computer and Emerging Sciences (FAST-NUCES)</div>
-<div class="dept">Campus and department: <span class="ph">[to be confirmed by the team]</span></div>
-<div class="course">SE3002 Software Quality Engineering<br/>Fall 2026, Section <span class="ph">[to be confirmed]</span></div>
+<div class="dept">{value('department', '[department to be confirmed by the team]')}</div>
+<div class="course">SE3002 Software Quality Engineering<br/>Fall 2026, Section {value('section', '[to be confirmed]')}</div>
 <div class="title">Software Quality Engineering and Automated Testing of Weblate</div>
 <div class="subtitle">Translation and Review Module: Final Project Report</div>
-<table class="team"><thead><tr><th>Student</th><th>Roll number</th><th>GitHub</th></tr></thead><tbody>
-<tr><td>Faseeh</td><td>24I-3009</td><td>Swagger627</td></tr>
-<tr><td>Mughees Hiader</td><td>24I-3181</td><td>MugheesHiader476</td></tr>
-<tr><td>Mazhar</td><td>24I-3077</td><td>mazhar3077</td></tr></tbody></table>
-<div class="meta">Instructor: <span class="ph">[to be confirmed by the team]</span><br/>
+<div class="students"><div class="label">Submitted by</div>{students}</div>
+<div class="meta">Submitted to: {value('instructor', '[instructor to be confirmed by the team]')}<br/>
 Submission date: {REPORT_DATE}<br/>
 Repository: https://github.com/Swagger627/SQE-Project- (branch main)<br/>
 System under test: Weblate 2026.11.2, commit 3562388dd005298e3d2c06562987dd3e07be1c89</div>
@@ -641,6 +663,7 @@ def main():
     shutil.rmtree(BUILD, ignore_errors=True)
     os.makedirs(IMG)
     os.makedirs(OUT, exist_ok=True)
+    details = cover_details()
     plan()
     parts = []
     front = open(os.path.join(ROOT, 'report/src/front.md'), encoding='utf-8').read()
@@ -690,11 +713,15 @@ def main():
     css = open(os.path.join(ROOT, 'report/style.css'), encoding='utf-8').read()
     doc = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Software Quality Engineering and Automated '
            f'Testing of Weblate: Final Project Report</title><meta name="author" content="Faseeh, Mughees Hiader, Mazhar">'
-           f'<style>{css}</style></head><body>{cover()}{body}</body></html>')
+           f'<style>{css}</style></head><body>{cover(details)}{body}</body></html>')
     out_html = os.path.join(OUT, 'report.html')
     open(out_html, 'w', encoding='utf-8').write(doc)
     from weasyprint import HTML
-    HTML(filename=out_html, base_url=ROOT).write_pdf(os.path.join(OUT, PDF_NAME))
+    name = pdf_name(details)
+    for old in glob.glob(os.path.join(OUT, '*.pdf')):   # exactly one submission PDF in report/output/
+        if os.path.basename(old) != name:
+            os.remove(old)
+    HTML(filename=out_html, base_url=ROOT).write_pdf(os.path.join(OUT, name))
     stats = {'figures': len(figs), 'tables': len(tabs), 'headings': len(items),
              'screenshots': len([f for f in os.listdir(IMG) if f.endswith('.jpg')]),
              'images': len(os.listdir(IMG))}
@@ -702,6 +729,9 @@ def main():
     text_only = re.sub(r'<[^>]+>', ' ', body)
     dangling = sorted({n for n in re.findall(r'(?<![0-9.] )Figures?\s+([A-Z0-9]+\.\d+)(?!\s+[A-Z][a-z])', text_only) if n not in existing})
     stats['dangling_figure_refs'] = dangling
+    stats['pdf'] = name
+    # any marked placeholder left anywhere in the document (cover fields, or bracketed "to be confirmed" text)
+    stats['placeholders'] = len(re.findall(r'\[[^\]]*to be confirmed[^\]]*\]', re.sub(r'<[^>]+>', ' ', doc)))
     json.dump(stats, open(os.path.join(OUT, 'build_stats.json'), 'w'), indent=1)
     print(json.dumps(stats))
 

@@ -1,7 +1,7 @@
 # Report readiness (status on 2026-11-29, after Phase 08)
 
 Maps every rubric component (test-plan.md §Q, 120 marks) to the result the report must show, where it is in our
-documents, and the original evidence. The final PDF (`report/output/FAST_NUCES_SQE_Weblate_Final_Project_Report.pdf`,
+documents, and the original evidence. The final PDF (`report/output/Project_24I-3009_24I-3181_24I-3077_C.pdf`,
 built by `report/build.py`) contains all of these documents; the rubric-to-PDF audit with exact report sections is
 `docs/rubric-audit.md` (Appendix A of the PDF; this working matrix itself is kept in the repository only). Status: COMPLETE (result, table, figures and evidence in place),
 PARTIAL, PENDING.

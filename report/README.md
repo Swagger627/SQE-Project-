@@ -1,6 +1,7 @@
 # Final report (Phase 08)
 
-`output/FAST_NUCES_SQE_Weblate_Final_Project_Report.pdf` is the one submission document: a self-contained PDF built
+`output/Project_24I-3009_24I-3181_24I-3077_C.pdf` is the one submission document (named by the brief's rule; cover details in `cover.json`,
+logo `assets/fast-nuces-logo.png` from the university's website, unmodified): a self-contained PDF built
 from the project documents (`docs/`), the new report sections (`src/`), the diagrams and the saved CI artifacts of the
 final run on `main` (`evidence/phase08/ci-main-46267142724/`).
 

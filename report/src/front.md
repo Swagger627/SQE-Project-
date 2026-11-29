@@ -3,7 +3,7 @@
 ## Academic integrity
 
 We declare that this report and the repository it describes are our own group work for SE3002 Software Quality
-Engineering. Every test result, pipeline run and screenshot in this report comes from a real execution against the
+Engineering (Fall 2026, Section C, Department of Software Engineering, FAST-NUCES; instructor Ms. Anum Kaleem). Every test result, pipeline run and screenshot in this report comes from a real execution against the
 pinned Weblate release; failed runs and corrections are kept and reported. Evidence was not edited, except where a
 redaction of personal data is stated (the Windows account name and one e-mail address in four evidence copies,
 listed in Section 8.8). Upstream Weblate code was not changed: the one fix (DC-02) is a separate patch applied to a
