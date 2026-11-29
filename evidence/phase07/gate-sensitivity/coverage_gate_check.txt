@@ -1,0 +1,11 @@
+$ python tests/team/whitebox/function_coverage.py coverage.json out.md --gate
+  input: coverage.json of CI run 46255042714 in which ONE executed line (L122) and ONE executed branch (L119->L122) of F15 were moved to "missing", i.e. what a deleted or weakened test would produce
+| Whole Weblate package (for comparison; tests target only W1/W2) | 34306/134241 | 25.6 | 2636/33176 | 7.9 |
+FAIL: F15 validate_translation_text_change: statements 11/12, branches 7/8; missing lines [122], branches [[119, 122]]
+FAIL: in-scope totals: statements 409/410, branches 267/268
+COVERAGE GATE FAILED
+exit code: 1
+
+$ the same command on the unmodified coverage.json of that run
+COVERAGE GATE PASSED: 22 functions, statements 410/410 (100%), branches 268/268 (100%)
+exit code: 0

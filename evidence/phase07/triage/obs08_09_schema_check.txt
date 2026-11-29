@@ -1,0 +1,4 @@
+GET /api/schema/ on 2026-11-29 (Weblate 2026.11.2 stack)
+OBS-08 /api/translations/{component__project__slug}/{component__slug}/{language__code}/units/: parameters ['component__project__slug', 'component__slug', 'language__code', 'page', 'page_size']; q listed: False
+OBS-09 schema NewUnitStateEnum: enum [0, 10, 11, 12, 20, 30]
+OBS-09 schema StringStateEnum: enum [0, 10, 11, 12, 20, 30, 100]

@@ -1,0 +1,573 @@
+<testsuites id="" name="" tests="47" failures="0" skipped="0" errors="0" time="111.210086">
+<testsuite name="a11y.spec.js" timestamp="2026-11-29T11:04:55.428Z" hostname="" tests="6" failures="0" skipped="0" time="11.561" errors="0">
+<testcase name="Accessibility (axe-core, before) › A11Y-01 sign-in page (anonymous)" classname="a11y.spec.js" time="1.332">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/a11y-Accessibility-axe-cor-b1f07--01-sign-in-page-anonymous-/attachments/a11y-01-sign-in-audited-5ce8de0a0a62e6ab0c9f782885d3ff16c7025b7a.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="Accessibility (axe-core, before) › A11Y-02 translation overview (translator)" classname="a11y.spec.js" time="2.042">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/a11y-Accessibility-axe-cor-84f1c-lation-overview-translator-/attachments/a11y-02-translation-overview-audited-730e08f124700ae40c8897e7ecaca3d10ec46b64.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="Accessibility (axe-core, before) › A11Y-03 editor, translator (W1)" classname="a11y.spec.js" time="1.962">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/a11y-Accessibility-axe-cor-38cc8-1Y-03-editor-translator-W1-/attachments/a11y-03-editor-translator-audited-70828c9700612f3b9423ecb767dbf72f307ec619.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="Accessibility (axe-core, before) › A11Y-04 editor with the &quot;too long&quot; error (W1, UC-06 E1)" classname="a11y.spec.js" time="2.534">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/a11y-Accessibility-axe-cor-327d1-too-long-error-W1-UC-06-E1-/attachments/a11y-04-editor-error-audited-ea41941b13ab24a5ce481c0a80676273c2b6703e.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="Accessibility (axe-core, before) › A11Y-05 editor, reviewer with review choices (W2)" classname="a11y.spec.js" time="1.845">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/a11y-Accessibility-axe-cor-c6b12-wer-with-review-choices-W2-/attachments/a11y-05-editor-reviewer-audited-3c42dd55be7b1481aafd5f4bc9f35341e79f1151.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="Accessibility (axe-core, before) › A11Y-06 editor, translator on an approved string (BR-03 notice)" classname="a11y.spec.js" time="1.846">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/a11y-Accessibility-axe-cor-ff81b-proved-string-BR-03-notice-/attachments/a11y-06-editor-approved-notice-audited-43eb8dcb14baffe087198adbb97bbf4e662d7ba7.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="fr12.spec.js" timestamp="2026-11-29T11:04:55.428Z" hostname="" tests="2" failures="0" skipped="0" time="7.254" errors="0">
+<testcase name="FR-12 State-only concurrent change (two browser windows) › PW-FR12-01: reviewer sends the string back while the translator edits -&gt; the stale save is refused" classname="fr12.spec.js" time="4.849">
+<properties>
+<property name="message" value="The review state of this string has changed from Waiting for review to Needs editing while you were editing it. Reload the editor and review your changes before saving.">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/fr12-FR-12-State-only-conc-fe734---the-stale-save-is-refused/attachments/translator-editing-state-20-shown--27710bd954dfe97d77309d484786855b901c85af.png]]
+
+[[ATTACHMENT|test-results/fr12-FR-12-State-only-conc-fe734---the-stale-save-is-refused/attachments/reviewer-sent-it-back-text-unchanged--f315b974430c7b6d93aa33c9e72cc2ef2e1b651e.png]]
+
+[[ATTACHMENT|test-results/fr12-FR-12-State-only-conc-fe734---the-stale-save-is-refused/attachments/stale-save-refused-with-the-FR-12-message-54a29d1c66f600e526b2fde1a7db065cab904e85.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="FR-12 State-only concurrent change (two browser windows) › PW-FR12-02: after reloading the editor the translator can save the correction" classname="fr12.spec.js" time="2.405">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/fr12-FR-12-State-only-conc-03a67-tor-can-save-the-correction/attachments/saved-after-reload-dd5d03af752bf2eee7fd05275d76a86daf836ad6.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="security.spec.js" timestamp="2026-11-29T11:04:55.428Z" hostname="" tests="7" failures="0" skipped="0" time="12.453" errors="0">
+<testcase name="Security: role-access decisions in the browser › PW-SEC-01: translator forces an approval (review=30) -&gt; stored as 20, never approved" classname="security.spec.js" time="2.98">
+<properties>
+<property name="role" value="translator">
+</property>
+<property name="action" value="approve (forced review=30)">
+</property>
+<property name="expected" value="deny: not approved">
+</property>
+<property name="observed" value="state 20, text &quot;Bienvenidos&quot;">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/security-Security-role-acc-844c7-stored-as-20-never-approved/attachments/hidden-review-field-set-to-30-by-hand-d8aeabd330ec9c143cf80ebf595459536bfb110f.png]]
+
+[[ATTACHMENT|test-results/security-Security-role-acc-844c7-stored-as-20-never-approved/attachments/after-save-ab3d7248e9df49e59b2e56e1c98f5fe81e0effd9.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="Security: role-access decisions in the browser › PW-SEC-02: translator forces a change of an approved string -&gt; refused, unchanged" classname="security.spec.js" time="1.962">
+<properties>
+<property name="role" value="translator">
+</property>
+<property name="action" value="change an approved string (forced submit)">
+</property>
+<property name="expected" value="deny: unchanged">
+</property>
+<property name="observed" value="&quot;Only reviewers can change approved strings. Please add a suggestion if you think the string should be changed.&quot;; state 30, text &quot;Bienvenido&quot;">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/security-Security-role-acc-e62c0--string---refused-unchanged/attachments/server-refused-85b39c28be201cd1dbfed85ada22cde91a7e886c.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="Security: role-access decisions in the browser › PW-SEC-03: reviewer approves a translated string -&gt; allowed (30)" classname="security.spec.js" time="2.055">
+<properties>
+<property name="role" value="reviewer">
+</property>
+<property name="action" value="approve">
+</property>
+<property name="expected" value="allow: state 30">
+</property>
+<property name="observed" value="state 30">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/security-Security-role-acc-44427-slated-string---allowed-30-/attachments/approved-by-the-reviewer-3296cf42ee8aade9376f96fb59e9498aed4608dd.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="Security: role-access decisions in the browser › PW-SEC-04: anonymous visitor opens the editor URL -&gt; no editor" classname="security.spec.js" time="1.476">
+<properties>
+<property name="role" value="anonymous">
+</property>
+<property name="action" value="open the editor">
+</property>
+<property name="expected" value="deny: no editor">
+</property>
+<property name="observed" value="HTTP 404, /translate/sqe-translation-test/sqe-interface-strings/es/?checksum=fa64de40e4bb94f8, editor shown: no">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/security-Security-role-acc-b403f--the-editor-URL---no-editor/attachments/anonymous-visitor-6b3b6c1d4818f5713f3106e9a74816e98b38c8db.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="Security: role-access decisions in the browser › PW-SEC-05: signed-in non-member opens the translation -&gt; 404, no editor" classname="security.spec.js" time="1.418">
+<properties>
+<property name="role" value="non-member (sqe_outsider)">
+</property>
+<property name="action" value="open the editor">
+</property>
+<property name="expected" value="deny (404)">
+</property>
+<property name="observed" value="HTTP 404, editor shown: no">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/security-Security-role-acc-24208-translation---404-no-editor/attachments/non-member-903c952ce6a97ea5c129dd8e8622fd70291174f6.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="Security: role-access decisions in the browser › PW-SEC-06: translator opens the project settings -&gt; denied" classname="security.spec.js" time="1.285">
+<properties>
+<property name="role" value="translator">
+</property>
+<property name="action" value="open project settings">
+</property>
+<property name="expected" value="deny (404)">
+</property>
+<property name="observed" value="HTTP 404, settings form shown: no">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/security-Security-role-acc-44fca-e-project-settings---denied/attachments/translator-project-settings-a8866e9a1ae29e237c5d217a71c8c22bc7f73428.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="Security: role-access decisions in the browser › PW-SEC-07: reviewer opens the project settings -&gt; denied" classname="security.spec.js" time="1.277">
+<properties>
+<property name="role" value="reviewer">
+</property>
+<property name="action" value="open project settings">
+</property>
+<property name="expected" value="deny (404)">
+</property>
+<property name="observed" value="HTTP 404, settings form shown: no">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/security-Security-role-acc-2adc5-e-project-settings---denied/attachments/reviewer-project-settings-6126077a24d941ab15f64d9b37b4fb4aa5b2a49d.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="uc01.spec.js" timestamp="2026-11-29T11:04:55.428Z" hostname="" tests="5" failures="0" skipped="0" time="11.834" errors="0">
+<testcase name="UC-01 Translate an untranslated string › main: translator enters text and saves -&gt; Translated (20)" classname="uc01.spec.js" time="3.281">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/uc01-UC-01-Translate-an-un-8fc75--and-saves---Translated-20-/attachments/editor-before-08dec76e9c68c5ca8f535b66fc0c98f3fd4c889c.png]]
+
+[[ATTACHMENT|test-results/uc01-UC-01-Translate-an-un-8fc75--and-saves---Translated-20-/attachments/text-entered-a7059db0c5a42734b6b6a2a9427f76cfb17ebf5d.png]]
+
+[[ATTACHMENT|test-results/uc01-UC-01-Translate-an-un-8fc75--and-saves---Translated-20-/attachments/after-save-253d713fc14ed11c49c66ee4e3a5d8afe16610c6.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="UC-01 Translate an untranslated string › A1: Save and continue moves to the next string" classname="uc01.spec.js" time="2.059">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/uc01-UC-01-Translate-an-un-494b2-ue-moves-to-the-next-string/attachments/next-string-shown-78ccaad003ff3a746147d5571985a08aae350390.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="UC-01 Translate an untranslated string › A2: ticking Needs editing saves as Needs editing (10)" classname="uc01.spec.js" time="2.892">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/uc01-UC-01-Translate-an-un-d80a7--saves-as-Needs-editing-10-/attachments/needs-editing-ticked-3831e972817d7e9b052df7237b6fe1f5ced7284e.png]]
+
+[[ATTACHMENT|test-results/uc01-UC-01-Translate-an-un-d80a7--saves-as-Needs-editing-10-/attachments/after-save-d39cef33c551355871c501610485b70dd78a937a.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="UC-01 Translate an untranslated string › E1: text longer than H (1201) is refused, string unchanged" classname="uc01.spec.js" time="1.846">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/uc01-UC-01-Translate-an-un-c21a8-is-refused-string-unchanged/attachments/refused-with-error-c6a81b6d0fcbb123ed8fc762d1e490a17876232d.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="UC-01 Translate an untranslated string › E2: saving empty text leaves the string untranslated (0)" classname="uc01.spec.js" time="1.756">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/uc01-UC-01-Translate-an-un-0ca7f--the-string-untranslated-0-/attachments/after-saving-empty-text-f8c29f247f0c385b4262c576ae95542dcd368119.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="uc02.spec.js" timestamp="2026-11-29T11:04:55.428Z" hostname="" tests="5" failures="0" skipped="0" time="12.038" errors="0">
+<testcase name="UC-02 Correct a translation that was sent back › main: translator corrects the text and clears Needs editing -&gt; Translated (20)" classname="uc02.spec.js" time="2.901">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/uc02-UC-02-Correct-a-trans-f54d1-ds-editing---Translated-20-/attachments/sent-back-needs-editing-ticked-de3cb112e55f465df96813be53fe54981a839670.png]]
+
+[[ATTACHMENT|test-results/uc02-UC-02-Correct-a-trans-f54d1-ds-editing---Translated-20-/attachments/after-save-5e2ba60c6172ccbfd29cad131d80838499c4a076.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="UC-02 Correct a translation that was sent back › A1: keeping Needs editing ticked stays Needs editing (10)" classname="uc02.spec.js" time="2.988">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/uc02-UC-02-Correct-a-trans-3540e-ked-stays-Needs-editing-10-/attachments/tick-cleared-by-editing-the-text-fb5dad8bf370df057ec3e5653f685dd11f2b4028.png]]
+
+[[ATTACHMENT|test-results/uc02-UC-02-Correct-a-trans-3540e-ked-stays-Needs-editing-10-/attachments/after-save-ca73475a83e3096217071755dffce6b2dc304dd4.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="UC-02 Correct a translation that was sent back › A2: re-saving identical text changes nothing and adds no history entry" classname="uc02.spec.js" time="2.021">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/uc02-UC-02-Correct-a-trans-0ddc2-g-and-adds-no-history-entry/attachments/after-identical-save-db082ff9b07bdd9bae716b2eee39d0ae40cb27cd.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="UC-02 Correct a translation that was sent back › E1: text over N (21) is saved as Needs rewriting (11) with the check shown" classname="uc02.spec.js" time="2.047">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/uc02-UC-02-Correct-a-trans-843d6-ing-11-with-the-check-shown/attachments/saved-as-needs-rewriting-a93eb4fb3e2f8d3763bab722dec87b5db2d55275.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="UC-02 Correct a translation that was sent back › E2: the string was approved meanwhile -&gt; the save is refused" classname="uc02.spec.js" time="2.081">
+<properties>
+<property name="message" value="The translation of the string has changed meanwhile. Please check your changes.">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/uc02-UC-02-Correct-a-trans-e6a50-while---the-save-is-refused/attachments/save-refused-c9f4968eb92987089fbd280bc459e3defa628cc6.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="uc03.spec.js" timestamp="2026-11-29T11:04:55.428Z" hostname="" tests="5" failures="0" skipped="0" time="11.457" errors="0">
+<testcase name="UC-03 Approve a translation › main: reviewer selects Approved and saves -&gt; Approved (30)" classname="uc03.spec.js" time="3.424">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/uc03-UC-03-Approve-a-trans-2a6b6-ed-and-saves---Approved-30-/attachments/reviewer-sees-the-translated-string-a1597d6cbb2291f91c1d181af37b25e698f8db3e.png]]
+
+[[ATTACHMENT|test-results/uc03-UC-03-Approve-a-trans-2a6b6-ed-and-saves---Approved-30-/attachments/approved-selected-4ef8f9fd6b413d1cb204b1a6afc7c4571a76b7d8.png]]
+
+[[ATTACHMENT|test-results/uc03-UC-03-Approve-a-trans-2a6b6-ed-and-saves---Approved-30-/attachments/after-save-21f1c4849b08592b5ecff52906e714c8b3707045.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="UC-03 Approve a translation › A1: reviewer edits the text (within N) while approving" classname="uc03.spec.js" time="2.053">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/uc03-UC-03-Approve-a-trans-82b78-xt-within-N-while-approving/attachments/after-save-bef710d24f4d392bb819bb86d418dea8d6cc979d.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="UC-03 Approve a translation › A2: approving with Save and continue moves to the next string" classname="uc03.spec.js" time="2.097">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/uc03-UC-03-Approve-a-trans-c675a-ue-moves-to-the-next-string/attachments/next-string-shown-3308a26647b95dc18301deb54938712bfa6c96a2.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="UC-03 Approve a translation › E1: with review turned off there is no Approved choice" classname="uc03.spec.js" time="1.695">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/uc03-UC-03-Approve-a-trans-89a8f-there-is-no-Approved-choice/attachments/review-turned-off-d9a8abbbc835fb8fa47e390c185f5089e30616d9.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="UC-03 Approve a translation › E2: approving an over-length text stores Needs rewriting (11), not Approved" classname="uc03.spec.js" time="2.188">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/uc03-UC-03-Approve-a-trans-cb577-s-rewriting-11-not-Approved/attachments/stored-as-needs-rewriting-388e6b934d5bd21860c00bcefe7e895ec9fed9ff.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="uc04.spec.js" timestamp="2026-11-29T11:04:55.428Z" hostname="" tests="5" failures="0" skipped="0" time="12.011" errors="0">
+<testcase name="UC-04 Send a translation back for editing › main: reviewer selects Needs editing on a translated string -&gt; 10" classname="uc04.spec.js" time="2.975">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/uc04-UC-04-Send-a-translat-74c93-on-a-translated-string---10/attachments/needs-editing-selected-f3b37ac562e8cadb2aa75ffcd53d32e6161e42e9.png]]
+
+[[ATTACHMENT|test-results/uc04-UC-04-Send-a-translat-74c93-on-a-translated-string---10/attachments/after-save-3a0111a85dd2884615e4001c6921196675561458.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="UC-04 Send a translation back for editing › A1: an approved string is sent back to Needs editing (30 -&gt; 10)" classname="uc04.spec.js" time="2.037">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/uc04-UC-04-Send-a-translat-c28fd-k-to-Needs-editing-30---10-/attachments/after-save-5cfa2d7f5d825f576c4bb3acac16f76fc4b008ae.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="UC-04 Send a translation back for editing › A2: an approved string is set back to Waiting for review (30 -&gt; 20)" classname="uc04.spec.js" time="2.921">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/uc04-UC-04-Send-a-translat-d60dd-Waiting-for-review-30---20-/attachments/waiting-for-review-selected-08674db84ea7d847415458df3e6886cc887f7e2a.png]]
+
+[[ATTACHMENT|test-results/uc04-UC-04-Send-a-translat-d60dd-Waiting-for-review-30---20-/attachments/after-save-a72fd9db7c794768522f7426dd94f434cbce991f.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="UC-04 Send a translation back for editing › E1: the translation changed meanwhile -&gt; the save is refused" classname="uc04.spec.js" time="2.083">
+<properties>
+<property name="message" value="The translation of the string has changed meanwhile. Please check your changes.">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/uc04-UC-04-Send-a-translat-b1ddf-while---the-save-is-refused/attachments/save-refused-6d6a7a05c12ff47a4bb9bf68aeb4f34b78a296d1.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="UC-04 Send a translation back for editing › E2: sending back with a text longer than H is refused, string unchanged" classname="uc04.spec.js" time="1.995">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/uc04-UC-04-Send-a-translat-890e3-is-refused-string-unchanged/attachments/refused-with-error-d2d2bf16c7341acd6e0f2c1f774530db91787741.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="uc05.spec.js" timestamp="2026-11-29T11:04:55.428Z" hostname="" tests="5" failures="0" skipped="0" time="10.216" errors="0">
+<testcase name="UC-05 Try to change an approved string › main: translator sees the restriction and cannot save" classname="uc05.spec.js" time="1.661">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/uc05-UC-05-Try-to-change-a-fbd09-restriction-and-cannot-save/attachments/restriction-shown-save-disabled-0915278348ddb2ee7fbb6c7f8b2bb3243f5bedb1.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="UC-05 Try to change an approved string › A1: a reviewer edits the same approved string -&gt; allowed" classname="uc05.spec.js" time="2.05">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/uc05-UC-05-Try-to-change-a-465b5-e-approved-string---allowed/attachments/reviewer-saved-the-change-028398098bda85461773f7025ec6c2699ffb630a.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="UC-05 Try to change an approved string › A2: with review turned off the translator may edit it" classname="uc05.spec.js" time="2.023">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/uc05-UC-05-Try-to-change-a-78960--the-translator-may-edit-it/attachments/translator-saved-with-review-off-58771d4097edf0f3cd5a62ff16f17a2145ed3fd3.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="UC-05 Try to change an approved string › E1: a forced POST from the translator is refused by the server, string unchanged" classname="uc05.spec.js" time="2.971">
+<properties>
+<property name="message" value="Only reviewers can change approved strings. Please add a suggestion if you think the string should be changed.">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/uc05-UC-05-Try-to-change-a-0c93c-the-server-string-unchanged/attachments/save-button-re-enabled-by-hand-9910321cfe9dd4ad74f9633a261ab4198dec83d7.png]]
+
+[[ATTACHMENT|test-results/uc05-UC-05-Try-to-change-a-0c93c-the-server-string-unchanged/attachments/server-refused-068c821f30ddc233998ab0112521a418b913ff1f.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="UC-05 Try to change an approved string › E2: an anonymous visitor gets no editor" classname="uc05.spec.js" time="1.511">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/uc05-UC-05-Try-to-change-a-d0fdd-mous-visitor-gets-no-editor/attachments/anonymous-visitor-3f4f6ec5db42af8259fb599beb9218b2be849519.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="uc06.spec.js" timestamp="2026-11-29T11:04:55.428Z" hostname="" tests="5" failures="0" skipped="0" time="12.113" errors="0">
+<testcase name="UC-06 Save an over-length translation and correct it › main: 21 characters are saved as Needs rewriting, then corrected to 20 -&gt; Translated" classname="uc06.spec.js" time="4.274">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/uc06-UC-06-Save-an-over-le-63bea-orrected-to-20---Translated/attachments/21-characters-counter-over-the-limit-6dcc9632bdceb5a7a1a7f1d483ec6200f66dcba8.png]]
+
+[[ATTACHMENT|test-results/uc06-UC-06-Save-an-over-le-63bea-orrected-to-20---Translated/attachments/saved-as-needs-rewriting-with-the-check-9920d4b494eb82b8dd87e88b7d69906783ef4a3c.png]]
+
+[[ATTACHMENT|test-results/uc06-UC-06-Save-an-over-le-63bea-orrected-to-20---Translated/attachments/corrected-to-20-characters-ceb4d2d0935735ebf6621312e76be9a2921ba4d6.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="UC-06 Save an over-length translation and correct it › A1: exactly 20 characters are saved as Translated (20)" classname="uc06.spec.js" time="2.168">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/uc06-UC-06-Save-an-over-le-53a43-are-saved-as-Translated-20-/attachments/after-save-c9ce91a6720a1ae26fd7ef35ddbe03b0a9a34b9d.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="UC-06 Save an over-length translation and correct it › A2: keyboard only: focus the text box, type, save with Ctrl+Enter" classname="uc06.spec.js" time="2.16">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/uc06-UC-06-Save-an-over-le-4b832-x-type-save-with-Ctrl-Enter/attachments/typed-with-the-keyboard-focus-visible-7edc98198bf20196e2633d4f7598279454f2342a.png]]
+
+[[ATTACHMENT|test-results/uc06-UC-06-Save-an-over-le-4b832-x-type-save-with-Ctrl-Enter/attachments/saved-with-Ctrl-Enter-ca3a9b67f1eabb8e4d81b70ac39973cda085e75e.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="UC-06 Save an over-length translation and correct it › E1: 1201 characters are refused with an error, string unchanged" classname="uc06.spec.js" time="1.901">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/uc06-UC-06-Save-an-over-le-baa69-h-an-error-string-unchanged/attachments/refused-with-error-6e36b655fd6b33fbe32641c32cf83034cee77604.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="UC-06 Save an over-length translation and correct it › E2: the session expired -&gt; the save is not stored and the user must sign in again" classname="uc06.spec.js" time="1.61">
+<properties>
+<property name="result" value="http://weblate:8080/translate/sqe-translation-test/sqe-interface-strings/es/?&amp;offset=1 | Permission Denied">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/uc06-UC-06-Save-an-over-le-65c00-the-user-must-sign-in-again/attachments/after-save-with-an-expired-session-06d15d48b73aa85801b86fb35be0fc338002e9ca.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="usability.spec.js" timestamp="2026-11-29T11:04:55.428Z" hostname="" tests="2" failures="0" skipped="0" time="7.071" errors="0">
+<testcase name="Usability tasks › UT-01 translate an untranslated string (UC-01 main)" classname="usability.spec.js" time="2.789">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/usability-Usability-tasks--d39c6-anslated-string-UC-01-main-/attachments/task-1-typed-0dd7afbd9ac79cec8968e3201c312549320c9297.png]]
+
+[[ATTACHMENT|test-results/usability-Usability-tasks--d39c6-anslated-string-UC-01-main-/attachments/task-1-done-9f31aea0edddd0abaa8632e67b822543c2f9903f.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+<testcase name="Usability tasks › UT-02 over-length text: understand the problem and correct it (UC-06 main)" classname="usability.spec.js" time="4.282">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results/usability-Usability-tasks--2f492--and-correct-it-UC-06-main-/attachments/task-2-typed-counter-over-the-limit-7963a325f8ec526446df1ee13f720907424c61d9.png]]
+
+[[ATTACHMENT|test-results/usability-Usability-tasks--2f492--and-correct-it-UC-06-main-/attachments/task-2-check-shown-after-save-99f2717ca3b3339b6ab716db4e9c2d92e394b61a.png]]
+
+[[ATTACHMENT|test-results/usability-Usability-tasks--2f492--and-correct-it-UC-06-main-/attachments/task-2-corrected-and-saved-b1cb5b0d2cc8934f7471a2c9a695eb61022335d6.png]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+</testsuites>

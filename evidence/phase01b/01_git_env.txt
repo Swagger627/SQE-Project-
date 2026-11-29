@@ -15,7 +15,7 @@ CPU logical cores: 16
 --- Docker
 client 29.8.0 / server 29.8.0 (linux)
 OS=Docker Desktop CPUs=16 Mem=7924772864 Root=/var/lib/docker
-Docker data disk: C:\Users\fasee\AppData\Local\Docker\wsl\disk\docker_data.vhdx 23.06 GB (location unchanged, on C:)
+Docker data disk: C:\Users\<user>\AppData\Local\Docker\wsl\disk\docker_data.vhdx 23.06 GB (location unchanged, on C:)
 TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
 Images          14        2         4.781GB   2.052GB (42%)
 Containers      2         0         217.7MB   217.7MB (100%)

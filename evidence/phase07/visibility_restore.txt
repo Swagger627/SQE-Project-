@@ -1,0 +1,41 @@
+Repository visibility restored to PRIVATE (2026-11-29), on the team's instruction (GitHub API, account Swagger627)
+
+Timeline (UTC):
+  ~10:44  made public (gh repo edit --visibility public), after the history secret scan (secret_scan_history.txt),
+          to allow branch protection on GitHub Free
+  11:11   branch protection on main: required check "All quality gates", enforce_admins, no force push / deletion
+  12:30:56 restored to private: gh repo edit Swagger627/SQE-Project- --visibility private --accept-visibility-change-consequences
+
+State recorded just before the change:
+  visibility public; forks 0; stargazers 0; watchers 0; network 0
+  traffic (GitHub counters, which can lag): views 0 (0 unique), clones 0 (0 unique)
+  collaborators: Swagger627 admin, MugheesHiader476 write, mazhar3077 write
+  protection of main: required checks ["All quality gates"], enforce_admins true, force pushes false, deletions false
+  Actions: enabled, all actions allowed
+  PR #1 0d5610b OPEN BLOCKED; PR #10 83dee55 OPEN CLEAN; PR #11 28e5819 OPEN CLEAN
+
+State verified just after the change:
+  {"private":true,"visibility":"private"}
+  GET /branches/main/protection -> 403 "Upgrade to GitHub Pro or make this repository public to enable this feature."
+  GET /branches/main -> {"protected":false,"protection":{"enabled":false,"required_status_checks":{"enforcement_level":"off"}}}
+  collaborators unchanged: Swagger627 admin, MugheesHiader476 write, mazhar3077 write
+  Actions: enabled, all actions allowed (private repositories on GitHub Free: 2,000 included minutes a month)
+  PR #1 0d5610b OPEN UNSTABLE (failing checks, but merging is no longer prevented); PR #10 CLEAN; PR #11 CLEAN
+  Safeguard: PR #1 converted to a draft (gh pr ready 1 --undo), so it cannot be merged until someone marks it ready.
+
+Later the same day (owner's explicit approval, replacing the private requirement):
+  12:54:37  made public again after a second full-history scan (4,369 blobs, 0 secrets) and redactions
+           (evidence/phase07/README.md); GitHub removed the old protection rule while the repository was private
+           (GET /branches/main/protection -> 404 "Branch not protected"), so the identical rule was created again:
+           required check "All quality gates" (app 15368), enforce_admins true, force pushes false, deletions false;
+           GET /branches/main -> protected true, enforcement_level "everyone".
+  Enforcement test on a throwaway branch "protection-probe" with the identical rule, as administrator Swagger627:
+    push of PR #1 commit 0d5610b -> rejected: "GH006: Protected branch update failed ... Required status check
+      "All quality gates" is failing." (protected branch hook declined)
+    force-push of 4a94c62 -> rejected (GitHub reported the failing required check)
+    delete the branch -> rejected: "Cannot delete this branch"
+    probe rule removed and probe branch deleted afterwards; main unchanged (0ff9f10 at that time)
+  PR #1 marked ready for the check: mergeStateStatus BLOCKED, mergeable_state "blocked"; returned to draft.
+
+Not claimed: that nobody saw or copied the repository while it was public. The counters above are GitHub's and may
+lag; anything fetched in that window may persist outside GitHub. History was not rewritten.

@@ -58,8 +58,8 @@ assess quality, security, accessibility, performance and recovery as the SE3002 
 | Performance | k6, 1 and 5 users, 2 runs each, ≥ 60 s |
 | Recovery | Database made unavailable before a save commits (test double), restore, retry, no duplicates |
 | Mutation | Cosmic Ray on the in-scope modules; custom operators CMO-1 and CMO-2 |
-| CI quality gates | GitHub Actions on every PR: SonarQube, all tests, mutation; blocking |
-| Defect management and RCA | GitHub Issues; 5 Whys and fishbone for ≥ 2 major defects; Pareto |
+| CI quality gates | GitHub Actions on every PR: SonarQube, all tests, mutation; blocking (implemented in Phase 07: `.github/workflows/ci.yml`, required check on `main`; [ci-defects-quality-gates.md](ci-defects-quality-gates.md)) |
+| Defect management and RCA | GitHub Issues; 5 Whys and fishbone for ≥ 2 major defects; Pareto (Phase 07: 8 confirmed defects, issues #2-#9; only 1 major defect exists, so the second RCA is on an S3 defect) |
 
 Depth follows the risk level ([risk-register.md](risk-register.md) §4). As the brief requires:
 - each technique is applied wherever it fits W1 and W2, not just once;
@@ -133,7 +133,7 @@ Saved per phase under `evidence/phaseNN/`, with a README:
 - screenshots;
 - k6 raw output;
 - ZAP, Lighthouse and axe reports;
-- CI run links.
+- CI run links and the downloaded job logs (`evidence/phase07/ci/`).
 
 Failed runs are kept. No credentials are saved.
 

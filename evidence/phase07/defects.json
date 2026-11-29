@@ -1,0 +1,438 @@
+{
+ "_comment": "Phase 07 defect triage (2026-11-29). One entry per triaged item; written from the reproductions listed in 'evidence'. Only 'confirmed defect' entries are logged as GitHub Issues and counted in GQM-02 and the Pareto chart (scripts/defect_charts.py). Severity/priority scale: docs/progress-log.md section 4.",
+ "triage": [
+  {
+   "id": "DC-02",
+   "title": "Read-only string filled while read-only stays read-only after the flag is removed",
+   "classification": "confirmed defect",
+   "category": "Business rule / state",
+   "severity": "S2",
+   "priority": "P2",
+   "requirement": "FR-04 (state rules), F09/F22",
+   "risk": "PR-03",
+   "expected": "When the read-only flag is removed, the string returns to the state it had before (Unit.translate keeps original_state for read-only saves on purpose)",
+   "actual": "state and original_state are both 100; the string stays read-only and cannot be edited through the editor or the API",
+   "reproduction": "tests/team/whitebox/test_dc02.py (direct and through the real Fill read-only strings add-on); local runs 2026-11-28 and 2026-11-29; CI whitebox job",
+   "status": "Fix in progress (patch + PR)",
+   "action": "Fix with patches/weblate/0001 (patched application); report upstream with the regression test"
+  },
+  {
+   "id": "DC-01",
+   "title": "PUT /api/units/{id}/ can never succeed on a translation unit",
+   "classification": "confirmed defect",
+   "category": "API contract",
+   "severity": "S3",
+   "priority": "P3",
+   "requirement": "FR-01, FR-08 (API write path)",
+   "risk": "PR-05",
+   "expected": "Documented full update (docs/api.rst L3143-3153) updates a translation unit",
+   "actual": "400 'labels: This field is required' without labels; 403 'Source strings properties can be set only on source strings' with labels; for translator, reviewer and admin",
+   "reproduction": "evidence/phase03/09_probe_put.txt; strict xfail tests test_api_dc01_* in every API run (Phase 03 runs 4-7; CI run 2 on 2026-11-29)",
+   "status": "Triaged: won't fix in this project (upstream)",
+   "action": "Clients use PATCH (W1/W2 unaffected); report upstream"
+  },
+  {
+   "id": "OBS-21",
+   "title": "Cache outage makes a save stall for minutes before HTTP 500",
+   "classification": "confirmed defect",
+   "category": "Performance / recovery",
+   "severity": "S3",
+   "priority": "P3",
+   "requirement": "NFR-04, FR-01",
+   "risk": "PR-11",
+   "expected": "With the cache down, a save fails fast with an error the user can act on (as with a database outage: 500 at once)",
+   "actual": "Run 1 (Phase 06): no answer within 60 s. Run 2 (2026-11-29, 300 s client timeout): HTTP 500 after 198.7 s; an anonymous GET of /api/ took 138.0 s to fail. Nothing stored; retry after restart works",
+   "reproduction": "evidence/phase06/recovery/observations.jsonl; evidence/phase07/triage/obs21_reproduction.json; obs21_root_cause.txt",
+   "status": "Triaged: workaround documented, fix proposed",
+   "action": "Configure short cache connect timeouts and a bounded retry for the cache client; catch connection errors in get_cache_version (error reporter)"
+  },
+  {
+   "id": "OBS-12",
+   "title": "PATCH with state but no target gets the plural-count message",
+   "classification": "confirmed defect",
+   "category": "API contract",
+   "severity": "S3",
+   "priority": "P3",
+   "requirement": "FR-04",
+   "risk": "PR-03",
+   "expected": "400 'Please provide both state and target for a partial update' (F02 L4871)",
+   "actual": "400 'Number of plurals does not match the number of strings' (F02 L4865-4867); the request is still refused",
+   "reproduction": "tests/team/whitebox/test_api_update.py::F02ApiUnitUpdate::test_rule_rejections_leave_unit_unchanged (every white-box run, CI run 2)",
+   "status": "Triaged: won't fix in this project (upstream)",
+   "action": "Report upstream (order of the two checks)"
+  },
+  {
+   "id": "OBS-09",
+   "title": "OpenAPI StringStateEnum allows states 11, 12 and 100 that every manual write refuses",
+   "classification": "confirmed defect",
+   "category": "API contract",
+   "severity": "S4",
+   "priority": "P3",
+   "requirement": "FR-04",
+   "risk": "PR-03",
+   "expected": "The schema lists only the states a client may write (0, 10, 20, 30)",
+   "actual": "Schema enum includes 11, 12, 100; the view refuses them (BR-04)",
+   "reproduction": "GET /api/schema/ (Phase 02, Phase 03 generator); generated negative cases state-11/12/100 refused in every API run",
+   "status": "Triaged: won't fix in this project (upstream documentation)",
+   "action": "Report upstream (schema)"
+  },
+  {
+   "id": "OBS-08",
+   "title": "OpenAPI schema omits the q search parameter of GET .../units/",
+   "classification": "confirmed defect",
+   "category": "API contract",
+   "severity": "S4",
+   "priority": "P3",
+   "requirement": "FR-07",
+   "risk": "PR-05",
+   "expected": "Every accepted query parameter is in the schema",
+   "actual": "q is accepted by the units action but not listed",
+   "reproduction": "GET /api/schema/ (Phase 02); tests use q in every API run",
+   "status": "Triaged: won't fix in this project (upstream documentation)",
+   "action": "Report upstream (schema)"
+  },
+  {
+   "id": "OBS-15",
+   "title": "Saving after the session expired loses the typed translation",
+   "classification": "confirmed defect",
+   "category": "UI / usability",
+   "severity": "S3",
+   "priority": "P3",
+   "requirement": "FR-06",
+   "risk": "PR-12",
+   "expected": "The typed text survives a refused save (or a warning before it is lost)",
+   "actual": "'Permission Denied / CSRF verification failed' page with an explanation and Sign in link; nothing stored, the typed text is lost",
+   "reproduction": "uc06.spec.js E2 in every Playwright run (Phase 05 runs 1-3, Phase 06 desktop run, CI)",
+   "status": "Triaged: won't fix in this project (upstream)",
+   "action": "Report upstream as usability improvement"
+  },
+  {
+   "id": "OBS-06",
+   "title": "Approved string: text box editable for a translator although saving is disabled",
+   "classification": "confirmed defect",
+   "category": "UI / usability",
+   "severity": "S4",
+   "priority": "P3",
+   "requirement": "FR-11",
+   "risk": "PR-02",
+   "expected": "The text box is read-only when the user cannot save",
+   "actual": "The text box accepts typing while both save buttons are disabled; the server refuses a forced save (403)",
+   "reproduction": "evidence/phase01b/ui/11; uc05.spec.js main flow in every Playwright run",
+   "status": "Triaged: won't fix in this project (upstream)",
+   "action": "Report upstream as usability improvement"
+  },
+  {
+   "id": "OBS-01",
+   "title": "Empty-target branch of F02 unreachable through HTTP",
+   "classification": "observation",
+   "category": "-",
+   "severity": "-",
+   "priority": "-",
+   "requirement": "FR-04",
+   "risk": "PR-03",
+   "expected": "-",
+   "actual": "Serializer refuses blank text first; branch reached only by a direct call",
+   "reproduction": "test_api_update.py::test_non_empty_state_with_empty_target_branch",
+   "status": "Closed (code structure, no wrong outcome)",
+   "action": "None"
+  },
+  {
+   "id": "OBS-02",
+   "title": "Approve over-length text returns 200 with state 11",
+   "classification": "not a defect",
+   "category": "-",
+   "severity": "-",
+   "priority": "-",
+   "requirement": "FR-02",
+   "risk": "PR-05",
+   "expected": "-",
+   "actual": "Response reports the stored state 11 (Phase 03 T13)",
+   "reproduction": "evidence/phase03/01_probe_api_inputs.txt",
+   "status": "Closed in Phase 03",
+   "action": "None"
+  },
+  {
+   "id": "OBS-03",
+   "title": "Hard limit 10*(N+100) far above N",
+   "classification": "not a defect",
+   "category": "-",
+   "severity": "-",
+   "priority": "-",
+   "requirement": "FR-02, FR-03",
+   "risk": "PR-04",
+   "expected": "-",
+   "actual": "Designed two-level rule (BR-01)",
+   "reproduction": "BR-01 source",
+   "status": "Closed (by design)",
+   "action": "None"
+  },
+  {
+   "id": "OBS-04",
+   "title": "Glossary component created automatically",
+   "classification": "not a defect",
+   "category": "-",
+   "severity": "-",
+   "priority": "-",
+   "requirement": "-",
+   "risk": "-",
+   "expected": "-",
+   "actual": "Weblate feature",
+   "reproduction": "evidence/phase01b 06_seed_run2",
+   "status": "Closed (by design)",
+   "action": "None"
+  },
+  {
+   "id": "OBS-05",
+   "title": "No client-side maxlength in the editor",
+   "classification": "not a defect",
+   "category": "-",
+   "severity": "-",
+   "priority": "-",
+   "requirement": "FR-02, FR-03",
+   "risk": "PR-12",
+   "expected": "-",
+   "actual": "Server enforces both limits; counter shows 21/20 (BR-01 allows over-N text by design)",
+   "reproduction": "evidence/phase01b/ui/05-07",
+   "status": "Closed (by design)",
+   "action": "None"
+  },
+  {
+   "id": "OBS-07",
+   "title": "Fixture reset keeps change history",
+   "classification": "environmental limitation",
+   "category": "-",
+   "severity": "-",
+   "priority": "-",
+   "requirement": "-",
+   "risk": "PJ-02",
+   "expected": "-",
+   "actual": "Test-fixture artefact (reset restores text and state, not history)",
+   "reproduction": "evidence/phase01b/ui/02",
+   "status": "Closed (test environment)",
+   "action": "None"
+  },
+  {
+   "id": "OBS-10",
+   "title": "Lenient API inputs (number coerced to text, invalid page_size ignored, unterminated quote)",
+   "classification": "observation",
+   "category": "-",
+   "severity": "-",
+   "priority": "-",
+   "requirement": "FR-01, FR-07",
+   "risk": "PR-05",
+   "expected": "-",
+   "actual": "Django REST framework defaults (CharField coercion, pagination clamping); no rule outcome changes",
+   "reproduction": "evidence/phase03/01_probe_api_inputs.txt; generated lenient-* cases",
+   "status": "Closed (framework behaviour, recorded as API weakness)",
+   "action": "Mention in the completion report"
+  },
+  {
+   "id": "OBS-11",
+   "title": "API rate limit throttles automated runs (HTTP 429)",
+   "classification": "environmental limitation",
+   "category": "-",
+   "severity": "-",
+   "priority": "-",
+   "requirement": "-",
+   "risk": "PJ-02",
+   "expected": "-",
+   "actual": "Security control working as designed; admin override in the test environment",
+   "reproduction": "evidence/phase03/03_all_api_run2.txt; SC-07",
+   "status": "Closed (control, not a defect)",
+   "action": "None"
+  },
+  {
+   "id": "OBS-13",
+   "title": "SonarQube S2077 and S3516 in the analysed modules",
+   "classification": "not a defect",
+   "category": "-",
+   "severity": "-",
+   "priority": "-",
+   "requirement": "-",
+   "risk": "-",
+   "expected": "-",
+   "actual": "Reviewed false positives (parameters, DRF convention); S2077 resolved as false positive in every CI analysis (tests/team/sonar/reviewed_issues.json)",
+   "reproduction": "evidence/phase04/sonar; CI sonar job",
+   "status": "Closed (false positives)",
+   "action": "None"
+  },
+  {
+   "id": "OBS-14",
+   "title": "Editing clears the Needs editing tick",
+   "classification": "observation",
+   "category": "-",
+   "severity": "-",
+   "priority": "-",
+   "requirement": "FR-10",
+   "risk": "PR-12",
+   "expected": "-",
+   "actual": "Intended editor convenience, not announced",
+   "reproduction": "uc02.spec.js A1",
+   "status": "Closed (by design; usability note)",
+   "action": "None"
+  },
+  {
+   "id": "OBS-16",
+   "title": "Over-N text accepted with a warning",
+   "classification": "not a defect",
+   "category": "-",
+   "severity": "-",
+   "priority": "-",
+   "requirement": "FR-02",
+   "risk": "PR-04",
+   "expected": "-",
+   "actual": "BR-01 by design (stored as Needs rewriting)",
+   "reproduction": "uc06.spec.js main; usability UT-02",
+   "status": "Closed (by design)",
+   "action": "None"
+  },
+  {
+   "id": "OBS-17",
+   "title": "CSP allows inline styles",
+   "classification": "observation",
+   "category": "-",
+   "severity": "-",
+   "priority": "-",
+   "requirement": "FR-06",
+   "risk": "PR-13",
+   "expected": "-",
+   "actual": "Upstream default needed by the templates; script-src has no unsafe-inline",
+   "reproduction": "evidence/phase06/zap",
+   "status": "Accepted risk (hardening note)",
+   "action": "Mention in the completion report"
+  },
+  {
+   "id": "OBS-18",
+   "title": "Static files lack hardening headers",
+   "classification": "observation",
+   "category": "-",
+   "severity": "-",
+   "priority": "-",
+   "requirement": "FR-06",
+   "risk": "PR-13",
+   "expected": "-",
+   "actual": "nginx configuration of the image for /static/; Django pages send the headers",
+   "reproduction": "evidence/phase06/zap",
+   "status": "Accepted risk (deployment configuration)",
+   "action": "Mention in the completion report"
+  },
+  {
+   "id": "OBS-19",
+   "title": "Language cookie without SameSite",
+   "classification": "observation",
+   "category": "-",
+   "severity": "-",
+   "priority": "-",
+   "requirement": "FR-06",
+   "risk": "PR-13",
+   "expected": "-",
+   "actual": "Django default; holds only the interface language",
+   "reproduction": "evidence/phase06/zap, effective_settings.txt",
+   "status": "Accepted risk",
+   "action": "None"
+  },
+  {
+   "id": "OBS-20",
+   "title": "msgpack 1.2.1 with CVE-2026-114613",
+   "classification": "observation",
+   "category": "-",
+   "severity": "-",
+   "priority": "-",
+   "requirement": "FR-06",
+   "risk": "PR-13",
+   "expected": "-",
+   "actual": "No path decodes user-supplied MessagePack in this deployment",
+   "reproduction": "evidence/phase06/audit",
+   "status": "Accepted risk (upgrade recommended)",
+   "action": "Mention in the completion report"
+  }
+ ],
+ "rca": [
+  {
+   "id": "DC-02",
+   "severity": "S2",
+   "title": "read-only string keeps state 100 after the flag is removed",
+   "effect": "DC-02: string stays\nread-only (state 100)\nafter the read-only\nflag is removed",
+   "whys": [
+    "Why does the string stay read-only? Unit.update_state restores state = original_state when the flag is gone (L2155-2157), and original_state is 100.",
+    "Why is original_state 100? The Fill read-only add-on saved the text with STATE_READONLY; Unit.translate kept original_state on purpose (L3380-3383), but Unit.save_backend then set original_state = state (L2644).",
+    "Why does save_backend overwrite it? original_state is written in two methods of the same save path; the read-only exception was implemented only in translate(), not in save_backend(), which assigns it unconditionally.",
+    "Why was this not detected? Weblate's own add-on test (GettextAddonTest.test_read_only) checks only the filled text while the string is read-only; no test removes the flag afterwards, so the round trip read-only -> editable is never exercised.",
+    "Why is there no round-trip test? The two state fields are updated in several places (update_state, translate, save_backend, batch updates) without one owner of the invariant 'original_state never stores a Weblate-originated read-only state', so no single test target exists for it."
+   ],
+   "direct_cause": "Unconditional `self.original_state = self.state` in Unit.save_backend (S/trans/models/unit.py L2644).",
+   "root_cause": "Responsibility for original_state is split between translate() and save_backend(); the read-only exception exists in only one of them, and no test covers leaving the read-only state.",
+   "corrective": "patches/weblate/0001-DC-02-keep-original-state-on-read-only-saves.patch: keep original_state when the unit is saved as read-only. Delivered through a pull request; CI job 'Patched application' applies it to a copy of the pinned source.",
+   "verification": "Regression tests test_dc02.py (direct and through the real FillReadOnlyAddon) and test_unit_save.py::test_read_only_state_original_state fail without the patch and pass with it (CI runs on the fix PR); all 162 white-box tests and Weblate's own tests of the edited code pass on the patched application; every gate on the pinned release unchanged.",
+   "preventive": "Round-trip tests (enter and leave read-only) for every path that writes state; one helper that owns original_state updates; report upstream with the failing test so the fix lands in Weblate.",
+   "causes": {
+    "Code": [
+     "unconditional assignment L2644",
+     "exception only in translate() L3380-3383",
+     "comment states the intent, code does not"
+    ],
+    "Process": [
+     "upstream add-on test checks text only",
+     "no round-trip (flag removed) test",
+     "review did not compare both writers"
+    ],
+    "Data": [
+     "two coupled fields: state, original_state",
+     "100 stored as the 'original' state"
+    ],
+    "Configuration": [
+     "needs read-only flag + Fill add-on",
+     "flag set and removed at different times"
+    ],
+    "Environment": [
+     "none found: reproduced in test DB and Docker stack"
+    ],
+    "People": [
+     "rare feature combination",
+     "symptom appears long after the cause"
+    ]
+   }
+  },
+  {
+   "id": "OBS-21",
+   "severity": "S3 (not a major defect; second RCA required by the plan)",
+   "title": "cache outage makes a save stall before HTTP 500",
+   "effect": "OBS-21: save stalls\n2-3 min, then HTTP 500,\nwhen the cache\n(Valkey) is down",
+   "whys": [
+    "Why does the save take 2-3 minutes? Each cache access in the request fails only after about 38 s, and the request makes several (cache reads/locks, then the error report).",
+    "Why does one cache access take 38 s? redis-py 8.1 retries a failed connection 10 times with exponential backoff, and each attempt waits 3-4 s for the failing DNS lookup of the stopped container.",
+    "Why are the retries that long? Weblate's Docker settings configure the django-redis client without connect timeout or retry limits, so the library defaults (made for short network glitches) apply to a full outage.",
+    "Why does the error page itself add delay? The 500 error reporter (trans/debug.py get_post_parameters) collects version information, including get_cache_version, which contacts the cache again and catches only RuntimeError, not redis ConnectionError.",
+    "Why was it not noticed? Weblate's outage handling is designed for the database (fails at once); cache outages are not part of its documented recovery tests, and the defaults changed with newer redis-py versions."
+   ],
+   "direct_cause": "Unbounded-in-practice retry of every cache access (10 retries x 3-4 s DNS failure + backoff) during a cache outage.",
+   "root_cause": "Library default retry policy applied without project timeouts, combined with an error reporter that depends on the failed service.",
+   "corrective": "Proposed (configuration, not applied to the pinned stack): CACHES OPTIONS SOCKET_CONNECT_TIMEOUT/SOCKET_TIMEOUT of about 2 s and a bounded retry; catch redis ConnectionError in get_cache_version. Workaround documented: monitor and restart Valkey; retry the save (NFR-04 holds, nothing is lost).",
+   "verification": "Rerun tests/team/recovery/test_recovery.py (cache case) and reproduce_obs21.py with the changed settings: the save must end within the client's 60 s with an error, and the retry must still store exactly one change.",
+   "preventive": "Recovery test for every backing service in CI or the release checklist; review library default changes (redis-py upgrades) for timeout and retry behaviour; health check that alerts on a stopped cache.",
+   "causes": {
+    "Configuration": [
+     "no connect timeout / retry limit for django-redis",
+     "library default: 10 retries + backoff (redis-py 8.1)"
+    ],
+    "Code": [
+     "500 error reporter queries the cache again",
+     "get_cache_version catches only RuntimeError"
+    ],
+    "Environment": [
+     "Docker DNS: 3-4 s per failed lookup of 'cache'"
+    ],
+    "Data": [
+     "no data effect: nothing stored, retry stores 1 change"
+    ],
+    "Process": [
+     "cache outage not in upstream recovery tests",
+     "redis-py default changes not reviewed"
+    ],
+    "People": [
+     "user sees a frozen save, not an error"
+    ]
+   }
+  }
+ ]
+}
