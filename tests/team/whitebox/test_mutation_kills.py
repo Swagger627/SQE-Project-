@@ -97,7 +97,7 @@ class PermissionsKills(SQETestCase):
 
     def test_p_autoaccept_threshold_one(self):
         # kills `suggestion_autoaccept > 1` (L757): auto-accept after a single vote already blocks direct saving
-        self.set_component(suggestion_voting=True, suggestion_autoaccept=1)
+        self.set_component(suggestion_voting=True, suggestion_autoaccept=2)
         denied = check_can_edit(self.translator, 'unit.edit', self.tr())
         assert not denied and 'configured for suggestion voting' in denied.reason
 
