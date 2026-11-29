@@ -1,0 +1,53 @@
+{
+  "_comment": "The only mutants the CI mutation gate accepts as survivors. Each one was proven equivalent in Phase 04 (docs/white-box-testing.md section 7.4). A mutant is identified as in only_survivors.py: module file, operator, occurrence, start line and column in the pinned source. Any other survivor fails the gate; an entry that is no longer a survivor also fails it (the list must match the run).",
+  "equivalent": [
+    {
+      "id": "S03",
+      "module": "trans/validators.py",
+      "operator": "core/ReplaceComparisonOperator_Eq_Is",
+      "occurrence": 0,
+      "line": 109,
+      "column": 18,
+      "function": "F15",
+      "mutation": "if new_target == old_target: return  ->  if new_target is old_target: return",
+      "why_equivalent": "The two lists are never the same object, so the mutant continues for equal lists; for new == old every later check of F15 is false and nothing is raised, so the result equals the early return.",
+      "supporting_check": "line-by-line reading of F15 L109-125 (no data fact needed)"
+    },
+    {
+      "id": "S10",
+      "module": "auth/permissions.py",
+      "operator": "sqe/DropPermissionCondition",
+      "occurrence": 31,
+      "line": 673,
+      "column": 7,
+      "function": "F19",
+      "mutation": "if project and not check_enforced_2fa(...)  ->  if (not check_enforced_2fa(...))",
+      "why_equivalent": "project is always a saved Project (non-nullable foreign keys or the object itself; other types raise TypeError at L663-665), and Project defines no __bool__/__len__, so the dropped operand is always true.",
+      "supporting_check": "tests/team/whitebox/test_mutation_equivalents.py::test_s10_project_is_never_none"
+    },
+    {
+      "id": "S14",
+      "module": "auth/permissions.py",
+      "operator": "sqe/DropPermissionCondition",
+      "occurrence": 48,
+      "line": 756,
+      "column": 12,
+      "function": "F19",
+      "mutation": "condition without translation.suggestion_voting",
+      "why_equivalent": "The mutant differs only when auto-accept > 0 with voting off; Weblate refuses that state on every input path (Component.clean, WorkflowSetting.clean, forms, API serializers).",
+      "supporting_check": "tests/team/whitebox/test_mutation_equivalents.py::test_s14_auto_accept_requires_voting_on_every_input_path"
+    },
+    {
+      "id": "S17",
+      "module": "auth/permissions.py",
+      "operator": "core/ReplaceComparisonOperator_Gt_NotEq",
+      "occurrence": 0,
+      "line": 757,
+      "column": 46,
+      "function": "F19",
+      "mutation": "suggestion_autoaccept > 0  ->  suggestion_autoaccept != 0",
+      "why_equivalent": "Both sources are PositiveSmallIntegerField; the database refuses negative values, so > 0 and != 0 agree for every storable value.",
+      "supporting_check": "tests/team/whitebox/test_mutation_equivalents.py::test_s17_negative_auto_accept_cannot_be_stored"
+    }
+  ]
+}

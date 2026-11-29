@@ -1,0 +1,241 @@
+# SE3002 SQE project: CI quality gates (Phase 07). Design, thresholds and results: docs/ci-defects-quality-gates.md
+#
+# Every pull request to main and every push to main runs all gates. A failing test, a coverage, mutation or
+# SonarQube gate below its threshold, or a failing integrity check fails the job; "All quality gates" fails when
+# any gate did not succeed, and it is the required status check of main (branch protection), so such a pull request
+# cannot be merged. The release bundle ("deployment") is published only from main and only after every gate passed.
+# No step may ignore an error: scripts/ci/check_ci_config.py fails the run on continue-on-error, "|| true" and
+# similar escape hatches in this file or in any script it runs.
+name: CI quality gates
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  integrity:
+    name: Integrity (pinned source, CI configuration, documents)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Pinned Weblate source unchanged (2,693 files against upstream/MANIFEST.txt)
+        run: python3 -X utf8 scripts/verify_upstream.py
+      - name: No escape hatches; actions and images pinned
+        run: python3 -X utf8 scripts/ci/check_ci_config.py
+      - name: Document consistency (risks, PERT, identifiers, inventory lines, statuses, links)
+        run: python3 -X utf8 scripts/check_docs.py
+      - name: Docker Compose file of the local stack is valid
+        run: |
+          mkdir -p local
+          cp deploy/weblate/environment.example local/weblate.env
+          docker compose -f deploy/weblate/docker-compose.yml config --quiet
+          echo "compose file valid"
+
+  whitebox:
+    name: White-box tests and coverage gate (22 functions, 100% statements and branches)
+    needs: integrity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build the test image (pinned Weblate image + pinned test tools)
+        run: bash scripts/ci/ci.sh image
+      - name: White-box tests with statement and branch coverage, then the coverage gate
+        run: bash scripts/ci/ci.sh whitebox
+      - name: Coverage summary
+        if: always()
+        run: |
+          test -f out/whitebox/function_coverage.md
+          tail -n 6 out/whitebox/function_coverage.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: whitebox
+          path: |
+            out/whitebox/junit.xml
+            out/whitebox/coverage.xml
+            out/whitebox/coverage.json
+            out/whitebox/function_coverage.md
+            out/whitebox/html
+          if-no-files-found: error
+
+  mutation:
+    name: Mutation ${{ matrix.session }} shard ${{ matrix.shard }}
+    needs: integrity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { session: validators, shard: 0, shards: 4 }
+          - { session: validators, shard: 1, shards: 4 }
+          - { session: validators, shard: 2, shards: 4 }
+          - { session: validators, shard: 3, shards: 4 }
+          - { session: permissions, shard: 0, shards: 8 }
+          - { session: permissions, shard: 1, shards: 8 }
+          - { session: permissions, shard: 2, shards: 8 }
+          - { session: permissions, shard: 3, shards: 8 }
+          - { session: permissions, shard: 4, shards: 8 }
+          - { session: permissions, shard: 5, shards: 8 }
+          - { session: permissions, shard: 6, shards: 8 }
+          - { session: permissions, shard: 7, shards: 8 }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build the test image
+        run: bash scripts/ci/ci.sh image
+      - name: Cosmic Ray (core operators + CMO-1, CMO-2) on this shard
+        run: bash scripts/ci/ci.sh mutation ${{ matrix.session }} ${{ matrix.shard }} ${{ matrix.shards }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mutation-${{ matrix.session }}-${{ matrix.shard }}
+          path: out/mutation-ci/${{ matrix.session }}-${{ matrix.shard }}.sqlite
+          if-no-files-found: error
+
+  mutation-gate:
+    name: Mutation gate (all 275 mutants; only the 4 reviewed equivalent mutants may survive)
+    needs: mutation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: mutation-*
+          path: out/mutation-ci
+          merge-multiple: true
+      - name: Combine the shards and apply the gate
+        run: |
+          python3 -X utf8 tests/team/mutation/mutation_gate.py out/mutation-ci out/mutation-ci/mutation_gate.md
+      - name: Gate summary
+        if: always()
+        run: cat out/mutation-ci/mutation_gate.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: mutation-gate
+          path: out/mutation-ci
+          if-no-files-found: error
+
+  sonar:
+    name: SonarQube analysis and quality gate (overall code)
+    needs: whitebox
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: whitebox
+          path: out/whitebox
+      - name: SonarQube Community server, scanner, enforced quality gate
+        run: bash scripts/ci/sonar.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: sonarqube
+          path: |
+            out/sonar-ci/*.json
+            out/sonar-ci/scannerwork/report-task.txt
+          if-no-files-found: error
+
+  integration:
+    name: API, browser and security tests against the running Weblate stack
+    needs: integrity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Result folders writable by the test containers
+        run: |
+          mkdir -p out/api out/browser out/security
+          chmod -R 777 out
+      - name: Create random secrets for this runner (local/weblate.env, never uploaded)
+        shell: pwsh
+        run: ./scripts/weblate.ps1 init
+      - name: Start Weblate 2026.11.2, PostgreSQL and Valkey (pinned images)
+        shell: pwsh
+        run: ./scripts/weblate.ps1 up
+      - name: Seed the SQE fixture (project, strings, accounts, teams)
+        shell: pwsh
+        run: ./scripts/weblate.ps1 seed
+      - name: Fixture at baseline
+        shell: pwsh
+        run: ./scripts/weblate.ps1 verify
+      - name: API tests (pytest + Requests; generated EP/BVA cases)
+        shell: pwsh
+        run: ./scripts/weblate.ps1 test-api
+      - name: Fixture reset after the API tests
+        shell: pwsh
+        run: ./scripts/weblate.ps1 reset
+      - name: Browser tests (Playwright + Chromium; use cases, usability, axe-core, FR-12, access matrix)
+        shell: pwsh
+        run: ./scripts/browser.ps1 test
+      - name: Security control tests (cookies, CSRF, origin, headers, tokens, lockout, rate limits)
+        shell: pwsh
+        run: ./scripts/security.ps1 controls
+      - name: Fixture back at baseline after all tests
+        shell: pwsh
+        run: ./scripts/weblate.ps1 verify
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: integration
+          path: |
+            out/api/junit.xml
+            out/browser/junit.xml
+            out/browser/html
+            out/security/junit_controls.xml
+            out/security/controls.jsonl
+          if-no-files-found: warn
+
+  quality-gates:
+    name: All quality gates
+    needs: [integrity, whitebox, mutation, mutation-gate, sonar, integration]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Every gate must have succeeded (a skipped or cancelled gate counts as failed)
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          echo "$RESULTS" | python3 -c '
+          import json, sys
+          needs = json.load(sys.stdin)
+          for job, r in needs.items():
+              print(job + ": " + r["result"])
+          failed = [j for j, r in needs.items() if r["result"] != "success"]
+          sys.exit(f"QUALITY GATES FAILED: {failed}" if failed else 0)'
+          echo "ALL QUALITY GATES PASSED"
+
+  deploy:
+    name: Deploy (publish the verified release bundle; main only, after all gates)
+    needs: quality-gates
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build the release bundle (stack definition, test assets, documents, baseline manifest)
+        run: |
+          mkdir -p out/release
+          git archive --format=tar.gz -o "out/release/sqe-weblate-${GITHUB_SHA::12}.tar.gz" HEAD \
+            README.md deploy docker scripts tests docs upstream/BASELINE.md upstream/MANIFEST.txt
+          sha256sum out/release/*.tar.gz | tee out/release/SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-bundle
+          path: out/release
+          if-no-files-found: error

@@ -1,0 +1,12 @@
+{
+  "_comment": "SonarQube issues the team reviewed and resolved as false positives. scripts/ci/sonar.sh resolves exactly these (rule + file + line must match an open issue, otherwise the CI step fails) with the justification as a comment, so the review is visible in SonarQube. Every other issue counts against the quality gate.",
+  "false_positive": [
+    {
+      "rule": "python:S2077",
+      "file": "upstream/weblate/weblate/trans/models/unit.py",
+      "line": 252,
+      "observation": "OBS-13",
+      "justification": "Batch update of source units: only quoted model identifiers and column types enter the SQL text; every value is a query parameter, as the code comment states. Reviewed in Phase 04 (docs/white-box-testing.md section 6, docs/test-basis.md OBS-13)."
+    }
+  ]
+}

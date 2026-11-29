@@ -76,7 +76,34 @@ def main(json_path, out_md):
               f"{totals.get('covered_branches', 0)}/{totals.get('num_branches', 0)} | {pct(totals.get('covered_branches', 0), totals.get('num_branches', 0)):.1f} |"]
     open(out_md, 'w', encoding='utf-8', newline='\n').write('\n'.join(lines) + '\n')
     print('\n'.join(lines[-6:]))
+    return rows, i
+
+
+def gate(rows, i):
+    """CI coverage gate (--gate): every one of the 22 in-scope functions must have 100% statements and branches.
+
+    The scope is fixed by source_inventory.FUNCTIONS minus the 5 functions listed in IN_SCOPE_EXCLUDED (disclosed in
+    docs/test-basis.md section 5). The gate also fails when the scope is not exactly 22 functions or a function's
+    file is missing from the coverage report, so a shrinking scope cannot produce a green result.
+    """
+    problems = []
+    in_scope = [r for r in rows if r[0] not in IN_SCOPE_EXCLUDED]
+    if len(in_scope) != 22:
+        problems.append(f'{len(in_scope)} in-scope functions, expected 22')
+    for fid, path, qual, lo, hi, hl, tl, hb, tb, ml, mb in in_scope:
+        if ml == ['file not imported'] or tl == 0:
+            problems.append(f'{fid} {qual}: no coverage data')
+        elif hl < tl or hb < tb:
+            problems.append(f'{fid} {qual}: statements {hl}/{tl}, branches {hb}/{tb}; missing lines {ml}, branches {mb}')
+    if i[0] < i[1] or i[2] < i[3]:
+        problems.append(f'in-scope totals: statements {i[0]}/{i[1]}, branches {i[2]}/{i[3]}')
+    for p in problems:
+        print(f'FAIL: {p}')
+    print('COVERAGE GATE ' + ('FAILED' if problems else f'PASSED: 22 functions, statements {i[0]}/{i[1]} (100%), branches {i[2]}/{i[3]} (100%)'))
+    return 1 if problems else 0
 
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2])
+    result = main(sys.argv[1], sys.argv[2])
+    if '--gate' in sys.argv[3:]:
+        sys.exit(gate(*result))
