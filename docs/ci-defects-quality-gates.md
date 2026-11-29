@@ -1,7 +1,7 @@
 # CI quality gates, blocked and documented-fix pull requests, defect management (Phase 07)
 
 Phase 07, 2026-11-29. Shared phase coordinated by Student 1 (Faseeh, CI and white-box lead). Repository
-`Swagger627/SQE-Project-` (private; public for about two hours on 2026-11-29, see section 8), pinned Weblate 2026.11.2
+`Swagger627/SQE-Project-` (public on the owner's approval since 2026-11-29 12:54 UTC; section 8 also records an earlier, unauthorised public period and its reversal), pinned Weblate 2026.11.2
 (`3562388dd005298e3d2c06562987dd3e07be1c89`). Every result below comes from a real GitHub Actions run or a real local
 run; the raw logs and data are in `evidence/phase07/` (index: [evidence/phase07/README.md](../evidence/phase07/README.md)).
 
@@ -10,15 +10,15 @@ run; the raw logs and data are in `evidence/phase07/` (index: [evidence/phase07/
 | Rubric item (brief: "Mutation and CI quality gate", "Defect management and RCA") | Result | Status |
 |---|---|---|
 | GitHub Actions on every pull request: SonarQube, all tests, mutation | Workflow `.github/workflows/ci.yml` runs on every PR to `main` and every push to `main`: integrity, white-box tests, API, browser and security tests, all 275 mutants, SonarQube, patched-application tests | COMPLETE |
-| Block merge and deployment on failures or below thresholds | Final job "All quality gates" fails when any gate fails or is skipped; the deploy job runs only after it, only on `main` (deployment is blocked in every case). The merge block was enforced by branch protection while the repository was public and demonstrated on PR #1 (`BLOCKED`); since the repository is private again, GitHub Free does not enforce branch protection, so a failing PR shows red checks but is not technically prevented from merging (section 4.4) | PARTIAL (merge block needs GitHub Pro or a public repository) |
+| Block merge and deployment on failures or below thresholds | Final job "All quality gates" fails when any gate fails or is skipped; it is the required check of `main` (branch protection, enforced for everyone including administrators); the deploy job runs only after it, only on `main`. Enforcement was tested as an administrator on a probe branch with the same rule: pushing PR #1's failing commit and deleting the branch were rejected (section 4.4) | COMPLETE |
 | Thresholds justified from evidence | Coverage 100% / 100% of the 22 functions (Phase 04), mutation: only the 4 proven equivalent mutants may survive, all 275 executed (Phase 04), SonarQube gate on overall code (Phase 04 measures) (section 4) | COMPLETE |
 | No escape hatches | `scripts/ci/check_ci_config.py` fails the run on `continue-on-error`, `\|\| true`, `\|\| :`, `\|\| exit 0`, `set +e`; verified to fail on injected violations (section 4.5) | COMPLETE |
 | One pull request the pipeline blocked | PR #1: one weakened boundary value; all tests pass, coverage 100%, **mutation gate fails**, merge state `BLOCKED` while protection was enforced (section 6); now kept as a draft | COMPLETE |
-| One documented fix through a PR, fails before, passes after | PR #10 fixes defect DC-02 (issue #2) with a reviewed patch to a copy of Weblate: run with the regression tests only **failed**, run with the fix **passed** (section 7) | COMPLETE (open, merge awaits team approval) |
-| Defects logged with severity, priority, lifecycle, triage | 23 items triaged: 8 confirmed defects (GitHub issues #2-#9), 15 observations or not defects (section 9) | COMPLETE |
+| One documented fix through a PR, fails before, passes after | PR #10 fixes defect DC-02 (issue #2) with a reviewed patch to a copy of Weblate: run with the regression tests only **failed**, run with the fix **passed**; merged as `ecb7e96`, `main` run 46264870491 green, issue #2 closed (section 7) | COMPLETE |
+| Defects logged with severity, priority, lifecycle, triage | 23 items triaged: 8 confirmed defects (GitHub issues #2-#9; #2 closed after its fix), 15 observations or not defects (section 9) | COMPLETE |
 | RCA with corrective and preventive actions (2 × 5 Whys + fishbone) | DC-02 (S2, the only major defect) and OBS-21 (S3) (section 10) | COMPLETE (1 major defect exists, not 2; section 10) |
 | Pareto analysis | 8 confirmed defects in 4 categories (section 11) | COMPLETE (small sample, section 11) |
-| GQM and monitoring | GQM-01 12/12, GQM-02 3.05 per KLOC, GQM-03 undefined (no closed defect yet); actual hours UNKNOWN (section 12) | PARTIAL (effort data missing) |
+| GQM and monitoring | GQM-01 12/12, GQM-02 3.05 per KLOC, GQM-03 0% (0 reopened of 1 closed); actual hours UNKNOWN (section 12) | PARTIAL (effort data missing) |
 
 ## 2. CI architecture
 
@@ -37,7 +37,7 @@ mutation gate after all shards; "All quality gates" after everything; deploy las
 | Mutation gate | after all shards | `tests/team/mutation/mutation_gate.py` combines the 12 sessions | a killable survivor; a listed equivalent mutant no longer survives; a mutant missing, run twice or abnormal; total ≠ 275 |
 | SonarQube | after White-box | `bash scripts/ci/sonar.sh`: SonarQube Community 26.10 and scanner 12.4 (pinned digests) on the runner, gate "SQE overall code", `tests/team/sonar/ci_gate.py` waits for the result | gate status not OK after the analysis (section 4.3) |
 | API, browser and security tests | after Integrity | `./scripts/weblate.ps1 init/up/seed/verify/test-api/reset`, `./scripts/browser.ps1 test`, `./scripts/security.ps1 controls`, `weblate.ps1 verify` (PowerShell 7 on the Linux runner) | any API, Playwright or control test fails; the fixture is not back at its baseline |
-| Patched application (added by PR #10; on `main` once PR #10 is merged) | after Integrity | `bash scripts/ci/ci.sh patched` (`tests/team/whitebox/run_patched.sh`) | a patch does not apply; a white-box test fails with `SQE_APPLICATION=patched`; a Weblate test of the patched code fails |
+| Patched application (added by PR #10, on `main` since `ecb7e96`) | after Integrity | `bash scripts/ci/ci.sh patched` (`tests/team/whitebox/run_patched.sh`) | a patch does not apply; a white-box test fails with `SQE_APPLICATION=patched`; a Weblate test of the patched code fails |
 | All quality gates | always, after all of the above | checks `needs.*.result` | any gate not `success` (failed, **skipped** or cancelled) |
 | Deploy | after All quality gates, only on a push to `main` | `git archive` of the stack definition, tests, scripts, documents and the baseline manifest + SHA-256 (artifact `release-bundle`) | never runs for a PR or after a failed gate |
 
@@ -53,9 +53,8 @@ Design decisions:
 - **Actions pinned to commit SHAs, images pinned by digest**, both enforced by `check_ci_config.py`.
 - **Measured cost** (from the run records in `evidence/phase07/ci/*/run.json`): about 11-14 minutes wall time and
   106-120 job-minutes per full run (6 recorded runs). On the former private plan (2,000 free minutes a month) that
-  would allow about 17 runs a month (risk PJ-03). The six recorded runs ran while the repository was public (free
-  minutes, 4-vCPU runners); now that it is private again, runs count against the 2,000 included minutes and may be
-  slower on the smaller private-repository runners (not yet measured).
+  would allow about 17 runs a month (risk PJ-03). As a public repository the minutes are free; one run
+  (46263181749) ran while the repository was private and took 12 min 10 s.
 
 ## 3. Real GitHub Actions runs
 
@@ -67,6 +66,8 @@ Design decisions:
 | [46256204841](https://github.com/Swagger627/SQE-Project-/actions/runs/46256204841) | PR #10, `fix/dc02-read-only-original-state`, `a62a584` | **failure** | 14 min 30 s | Documented fix, before: regression tests without the fix | `ci/run-46256204841-pr10-before-fix/`, Figure 7.9 |
 | [46257430739](https://github.com/Swagger627/SQE-Project-/actions/runs/46257430739) | PR #10, `f3be0e8` | cancelled | 23 s | The fix commit; cancelled by the concurrency rule when `83dee55` was pushed 12 s later (line-ending rule for patches, section 7) | `ci/run-46257430739-pr10-cancelled/` |
 | [46257445024](https://github.com/Swagger627/SQE-Project-/actions/runs/46257445024) | PR #10, `83dee55` | **success** | 12 min 20 s | Documented fix, after: all gates green including the patched application | `ci/run-46257445024-pr10-after-fix/`, Figure 7.10 |
+| [46263181749](https://github.com/Swagger627/SQE-Project-/actions/runs/46263181749) | PR #11, `524bcd5` | **success** | 12 min 10 s | The only run while the repository was private (2,000-minute plan); all gates green | GitHub |
+| [46264870491](https://github.com/Swagger627/SQE-Project-/actions/runs/46264870491) | push, `main`, `ecb7e96` (PR #10 merged) | **success** | 12 min 39 s | DC-02 fix on `main`: every gate including the patched application; deploy ran | GitHub |
 | [46259869029](https://github.com/Swagger627/SQE-Project-/actions/runs/46259869029) | PR #11 (this documentation), `b356cff` | **success** | 10 min 41 s | All gates green; first run that exports SonarQube's stored gate definition | `ci/run-46259869029-pr11-docs/` |
 
 ## 4. Quality gates and thresholds
@@ -170,15 +171,17 @@ Configured on 2026-11-29 at about 11:11 UTC by the repository owner (Swagger627)
 it. The merge is prevented by the branch protection rule: while the required check is not successful, the PR's merge
 state is `BLOCKED` (Figure 7.7), also for administrators. This was verified on PR #1 while the rule was enforced.
 
-**Current status (private repository, GitHub Free).** GitHub keeps the rule but does not enforce it: `GET
-/branches/main/protection` answers 403 "Upgrade to GitHub Pro or make this repository public to enable this feature",
-`GET /branches/main` reports `protected: false`, and PR #1's merge state changed from `BLOCKED` to `UNSTABLE` (failing
-checks, merge possible). The workflow still runs on every PR and still fails, and the deploy job still never runs
-after a failed gate, but the merge itself is only prevented by the team's process. As a safeguard PR #1 was converted
-to a draft (a draft cannot be merged until it is marked ready). Enforcement returns without other changes if
-Swagger627 has GitHub Pro (included in the GitHub Student Developer Pack) or if the team decides to make the
-repository public, for example at submission, when the brief asks for a public link
-(`evidence/phase07/visibility_restore.txt`).
+**History of the rule.** The rule was enforced from about 11:11 UTC on 2026-11-29 while the repository was public.
+When the repository was made private again at 12:30:56 UTC (section 8), GitHub Free stopped enforcing it and then
+removed it (`GET /branches/main/protection`: 403, later 404 "Branch not protected"); PR #1's merge state changed from
+`BLOCKED` to `UNSTABLE`, so PR #1 was converted to a draft as a safeguard. After the owner approved a public
+repository (12:54:37 UTC), the same rule was created again and enforcement was **tested**, not inferred: on a
+throwaway branch with the identical rule, as an administrator, pushing PR #1's commit `0d5610b` was rejected
+("GH006: Protected branch update failed ... Required status check "All quality gates" is failing"), and deleting the
+branch was rejected ("Cannot delete this branch"); a force-push was also rejected (GitHub named the failing check as
+the reason; force pushes are disabled in the rule). The probe branch was then removed. `GET /branches/main` reports
+`protected: true` with enforcement level `everyone`; PR #1, marked ready for the check, showed `mergeable_state:
+blocked` and was returned to draft (`evidence/phase07/visibility_restore.txt`).
 
 ### 4.5 Gate sensitivity checks (local, real tool runs on modified input)
 
@@ -224,7 +227,8 @@ BVA gap found in Phase 04.
 | BP-03 | G10 | same run, other gates | Integrity, SonarQube, API/browser/security pass | all passed | PASS | Figure 7.5 |
 | BP-04 | G10 | "All quality gates", deploy | All quality gates fails; deploy not run | failure; deploy skipped | PASS | Figure 7.5 |
 | BP-05 | G10 (merge block) | branch protection on `main` (enforced while public) | merge prevented | merge state `BLOCKED`; required check `All quality gates` = fail | PASS (11:23-12:30 UTC) | Figure 7.7 |
-| BP-06 | G10 (merge block) | repository private again (GitHub Free), 12:30:56 UTC | merge prevented | protection not enforced: merge state `UNSTABLE`; PR #1 made a draft as a safeguard | LIMITATION | `visibility_restore.txt` |
+| BP-06 | G10 (merge block) | repository private again (GitHub Free), 12:30:56-12:54:37 UTC | merge prevented | protection not enforced, then removed: merge state `UNSTABLE`; PR #1 made a draft | LIMITATION (temporary) | `visibility_restore.txt` |
+| BP-07 | G10 (merge block) | rule re-created after the approved public change; administrator pushes PR #1's commit to a probe branch with the same rule, then tries to delete it | both rejected | push rejected (required check failing), deletion rejected; `main` protected, enforcement `everyone`; PR #1 `blocked` | PASS | `visibility_restore.txt` |
 
 ![PR 1 run](../evidence/phase07/screenshots/p07-05-pr1-run-blocked.png)
 
@@ -238,7 +242,7 @@ mutation gate failed on exactly one killable survivor, S21 at `permissions.py` L
 
 ![Branch protection](../evidence/phase07/screenshots/p07-07-branch-protection.png)
 
-*Figure 7.7. `./scripts/ci/ci_evidence.ps1 protection` (GitHub API): the protection rule of `main`, PR #1 `BLOCKED`
+*Figure 7.7. `./scripts/ci/ci_evidence.ps1 protection` (GitHub API, captured while the rule was enforced): the protection rule of `main`, PR #1 `BLOCKED`
 with the failing required check, PR #10 `CLEAN` with every check passing.*
 
 Reproduce: `git switch demo/blocked-weakened-boundary-test; ./scripts/whitebox.ps1 quick` (all pass), then
@@ -286,6 +290,7 @@ document the defect on the pinned release):
 | FX-03 | G10 "passes after" | commits `f3be0e8` (patch) + `83dee55` (LF rule), run 46257445024 | all gates pass | patch applied; white-box 162 passed, 2 skipped (pinned-only tests); Weblate 685 passed, 27 skipped; every gate green; merge state `CLEAN` | PASS | Figures 7.8, 7.10, 7.7 |
 | FX-04 | no regression on the pinned release | same run, the other gates | unchanged | coverage 410/410 + 268/268, 275 mutants with the 4 equivalents, SonarQube OK, API/browser/security pass | PASS | `ci/run-46257445024-pr10-after-fix/` |
 | FX-05 | local reproduction | `./scripts/whitebox.ps1 patched` without / with the patch | fail / pass | 4 failed (incl. `test_call_paths`, see below) / 162 + 685 passed | PASS after correction | `triage/dc02_patched_local_*.txt` |
+| FX-06 | G10, issue #2 | merge PR #10 (`ecb7e96`); `main` run 46264870491 | all gates green on `main`; issue closed | success, deploy ran; issue #2 closed with the verification comment | PASS | GitHub run, issue #2 |
 
 ![PR 10 commits](../evidence/phase07/screenshots/p07-08-pr10-commits.png)
 
@@ -310,9 +315,12 @@ repository in the fixture) and on running the add-on at installation; it now ins
 only the commit. The patch file needed `patches/** text eol=lf` in `.gitattributes`, or Windows checkouts
 (core.autocrlf=true) would turn it to CRLF and `git apply` would reject it.
 
-**Merge.** PR #10 is ready (`CLEAN`) but not merged: the brief requires the students' own review, so Student 1
-(owner of the fix) and a second student review it and authorise the merge. When it is merged, issue #2 closes and
-GQM-03 gets its first closed defect.
+**Merge.** PR #10 was merged on 2026-11-29 at 12:56 UTC with a normal merge commit, `ecb7e96`, after the owner
+(Faseeh, Student 1) authorised it and stated that Mughees Hiader (Student 2) and Mazhar (Student 3) had approved
+proceeding; the branch rule requires no GitHub review, and none was submitted on their behalf. The fix commit's
+"Fixes #2" keyword closed issue #2 automatically at the merge; run 46264870491 on `main` then passed every gate
+(including the patched application) and the verification was added to the issue. The first merge request through the
+CLI timed out on GitHub's side (HTTP 504) without merging; it was repeated once through the REST API.
 
 ## 8. Repository visibility
 
@@ -331,6 +339,15 @@ and gitleaks 8.28.0 (1,108 findings, all false positives: SonarQube issue UUIDs,
 fixtures) (`evidence/phase07/secret_scan_history.txt`). The CI logs saved as evidence were scanned for Weblate,
 SonarQube and GitHub token patterns: 0 hits (runner-only secrets are masked).
 
+**Final state.** On 2026-11-29 the repository owner (Faseeh, Student 1) explicitly approved a public repository,
+replacing the earlier requirement. Before the change the whole history was scanned again (4,369 blobs of all refs:
+none of the 9 local secret values, no token or cookie patterns) and personal data the evidence did not need was
+redacted in the current files (the Windows account name in 3 evidence files and 1 failed-attempt screenshot, Student 1's
+address in one environment record; listed in `evidence/phase07/README.md`). The repository has been **public since
+12:54:37 UTC**. Still public by design or by history: commit author names and addresses (Student 1 a personal
+address, Students 2 and 3 GitHub noreply addresses), Student 1's address in `scripts/switch-student.ps1` (it sets
+that attribution), and the unredacted versions in earlier commits (history was not rewritten).
+
 ## 9. Defect triage
 
 Policy: progress-log.md §4 (log only after two reproductions with evidence; severity S1-S4, priority P1-P3).
@@ -343,7 +360,7 @@ paths is `evidence/phase07/defects.json`.
 
 | ID (issue) | Requirement / risk | Input / action | Expected | Actual | Severity / priority | Status | Evidence |
 |---|---|---|---|---|---|---|---|
-| DC-02 ([#2](https://github.com/Swagger627/SQE-Project-/issues/2)) | FR-04 / PR-03 | translated string → read-only flag → filled while read-only (directly or by the Fill read-only add-on) → flag removed | string returns to its earlier state (Translated) | state and original_state 100: stays read-only, cannot be edited in the editor or the API | **S2** / P2 | Fix in PR #10 (passes CI); merge awaits review | `test_dc02.py`, Figures 7.9-7.10 |
+| DC-02 ([#2](https://github.com/Swagger627/SQE-Project-/issues/2)) | FR-04 / PR-03 | translated string → read-only flag → filled while read-only (directly or by the Fill read-only add-on) → flag removed | string returns to its earlier state (Translated) | state and original_state 100: stays read-only, cannot be edited in the editor or the API | **S2** / P2 | **Closed**: fixed by PR #10 (`ecb7e96`), verified on `main` (run 46264870491) | `test_dc02.py`, Figures 7.9-7.10 |
 | DC-01 ([#3](https://github.com/Swagger627/SQE-Project-/issues/3)) | FR-01, FR-08 (API) / PR-05 | `PUT /api/units/{id}/` as translator, reviewer, admin | documented full update succeeds | 400 "labels required" without labels; 403 "Source strings properties can be set only on source strings" with labels | S3 / P3 | Won't fix here (upstream); workaround PATCH | `phase03/09_probe_put.txt`; strict xfails in every API run (CI too) |
 | OBS-21 ([#4](https://github.com/Swagger627/SQE-Project-/issues/4)) | NFR-04, FR-01 / PR-11 | save while the cache (Valkey) is stopped | fails fast with an error | run 1 (Phase 06): no answer in 60 s; run 2 (2026-11-29, 300 s timeout): HTTP 500 after 198.7 s, anonymous GET 500 after 138.0 s; nothing stored | S3 / P3 | Triaged; configuration fix proposed (section 10.2) | `triage/obs21_reproduction.json`, `obs21_root_cause.txt` |
 | OBS-12 ([#5](https://github.com/Swagger627/SQE-Project-/issues/5)) | FR-04 / PR-03 | `PATCH` with `state` but no `target` | 400 "Please provide both state and target..." | 400 "Number of plurals does not match..." (still refused) | S3 / P3 | Won't fix here (upstream) | `test_api_update.py::test_rule_rejections_leave_unit_unchanged` |
@@ -356,8 +373,9 @@ DC-02 was proposed as S3 in Phase 04 because it lies outside the W1/W2 flows; th
 definition (S2: a wrong state with no workaround; the editor and the API both refuse to edit a read-only string),
 which judges the outcome, not how often the path is used. Its priority is P2 because a fix was available.
 
-Lifecycle (progress-log.md §4): all eight are **Triaged**; DC-02 is **In progress** (fix PR passing). No defect is
-Fixed, Verified, Closed or Reopened yet. The two reproductions per defect: DC-02 local runs on 2026-11-28 and
+Lifecycle (progress-log.md §4): DC-02 went Triaged, In progress (PR #10), Fixed (merged), Verified (`main` run
+46264870491), **Closed**; the other seven are **Triaged** with the dispositions above. No defect was reopened. The
+two reproductions per defect: DC-02 local runs on 2026-11-28 and
 2026-11-29 plus CI; DC-01 Phase 03 runs 4-7 plus CI; OBS-21 Phase 06 and 2026-11-29; OBS-12 every white-box run;
 OBS-08/09 Phase 02 schema export and the 2026-11-29 check; OBS-06/15 every Playwright run (Phases 05-07).
 
@@ -464,10 +482,10 @@ must not be read as a ranking by risk.
 |---|---|---|---|---|---|---|
 | GQM-01 | FULLY VERIFIED FRs ÷ 12 × 100% | 12 | 12 | **100%** | traceability.md | unchanged since Phase 06; every mandatory level ran and passed, now also in CI |
 | GQM-02 | confirmed defects in the in-scope functions ÷ KLOC of the 22 functions | 3 (DC-01 in F02, DC-02 in F09/F22, OBS-12 in F02) | 0.985 KLOC | **3.05 per KLOC** | issues #2, #3, #5; source_inventory.py | first measurement with confirmed defects (was 0 before triage). All 8 confirmed defects ÷ 0.985 = 8.12 per KLOC for comparison (5 lie outside the functions: schema, UI, cache configuration) |
-| GQM-03 | defects reopened ÷ defects closed × 100% | 0 | 0 | **undefined** | GitHub issues | no defect closed yet; DC-02 closes when PR #10 is merged |
+| GQM-03 | defects reopened ÷ defects closed × 100% | 0 | 1 (DC-02) | **0%** | GitHub issue history (#2 closed once, never reopened) | first value; one closed defect is too few to judge whether fixes hold |
 
-Trend: GQM-01 has two measurements (0/12 until Phase 05, 12/12 after Phase 06); GQM-02 and GQM-03 have one, so no
-trend can be stated yet.
+Trend: GQM-01 has two measurements (0/12 until Phase 05, 12/12 after Phase 06); GQM-02 and GQM-03 have one each,
+so no trend can be stated yet.
 
 **Effort (actual vs PERT).** The effort log in `estimation.md` has no entry: actual hours of Phases 01-07 were
 not recorded by the students and are **UNKNOWN**. They are not reconstructed here. E06 (CI gates, 10.67 h expected)
@@ -477,8 +495,8 @@ comparison cannot be made unless the students add their own records.
 
 ## 13. Limitations
 
-- The repository is private on GitHub Free, so branch protection is not enforced: the merge block of failing PRs
-  currently depends on the team's process (PR #1 is a draft). Enforcement needs GitHub Pro or a public repository.
+- The repository was public without proper authorisation for about 1 h 46 min (section 8), and the merge block
+  was not enforced while it was private (12:30-12:54 UTC).
 - Branch protection requires no human review; the "student review" of PR #10 is a process rule, not a GitHub setting.
 - The SonarQube coverage condition (34%) is a floor at the measured value of whole modules; the real coverage
   requirement is the 100% gate of the 22 functions (QG-02).
@@ -497,8 +515,7 @@ comparison cannot be made unless the students add their own records.
   on all 275 mutants (only 4 proven equivalent survivors), on a SonarQube gate that evaluates overall code, and on
   source integrity, in about 11-14 minutes on hosted runners.
 - It demonstrably fails: an innocent-looking boundary-value change passed every test and the coverage gate but was
-  stopped by the mutation gate and blocked from merging (PR #1, while branch protection was enforced; on the private
-  repository the block is not enforced by GitHub Free).
+  stopped by the mutation gate and blocked from merging (PR #1; enforcement re-tested after the final visibility change).
 - A real Weblate defect (DC-02) was fixed through PR #10 with a one-line reviewed patch: its regression tests failed
   before and pass after, with 685 of Weblate's own tests and every other gate still passing; the pinned release is untouched.
 - Triage confirmed 8 defects (1 S2, 4 S3, 3 S4), half of them API-contract mismatches; RCA found a split

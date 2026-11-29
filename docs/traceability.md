@@ -53,7 +53,7 @@ are triaged in Phase 08.
 | High risks linked to a requirement and a D3 test set | PR-01, PR-02, PR-04, PR-07, PR-08 (5/5); PJ-01 is a project risk |
 | Observations added in Phase 06 | OBS-17 to OBS-21 (test-basis.md §4: CSP inline styles, static-file headers, language cookie, msgpack advisory, cache outage hangs a save) |
 | Continuous integration (Phase 07) | Every test level above, the 100% coverage gate and all 275 mutants run on every pull request; `main` passed all gates (run 46255042714: white-box 161 + 1 xfail, API 178 + 2 xfail, browser 47/47, controls 11/11; ci-defects-quality-gates.md §3) |
-| Confirmed defects (Phase 07 triage, issues #2-#9) | 8: DC-02 (FR-04, PR-03, S2; fix PR #10), DC-01 (FR-01/FR-08, PR-05), OBS-12 (FR-04, PR-03), OBS-09 (FR-04, PR-03), OBS-08 (FR-07, PR-05), OBS-21 (FR-01/NFR-04, PR-11), OBS-15 (FR-06, PR-12), OBS-06 (FR-11, PR-02); none changes a FULLY VERIFIED status: each requirement's own rule holds, the defects lie in the API contract, usability, outage handling or a path outside W1/W2 (ci-defects-quality-gates.md §9) |
+| Confirmed defects (Phase 07 triage, issues #2-#9) | 8: DC-02 (FR-04, PR-03, S2; fixed by PR #10, closed), DC-01 (FR-01/FR-08, PR-05), OBS-12 (FR-04, PR-03), OBS-09 (FR-04, PR-03), OBS-08 (FR-07, PR-05), OBS-21 (FR-01/NFR-04, PR-11), OBS-15 (FR-06, PR-12), OBS-06 (FR-11, PR-02); none changes a FULLY VERIFIED status: each requirement's own rule holds, the defects lie in the API contract, usability, outage handling or a path outside W1/W2 (ci-defects-quality-gates.md §9) |
 
 ## 3. Rules, risks and tests (reverse view)
 

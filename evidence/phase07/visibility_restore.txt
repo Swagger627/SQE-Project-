@@ -23,5 +23,19 @@ State verified just after the change:
   PR #1 0d5610b OPEN UNSTABLE (failing checks, but merging is no longer prevented); PR #10 CLEAN; PR #11 CLEAN
   Safeguard: PR #1 converted to a draft (gh pr ready 1 --undo), so it cannot be merged until someone marks it ready.
 
+Later the same day (owner's explicit approval, replacing the private requirement):
+  12:54:37  made public again after a second full-history scan (4,369 blobs, 0 secrets) and redactions
+           (evidence/phase07/README.md); GitHub removed the old protection rule while the repository was private
+           (GET /branches/main/protection -> 404 "Branch not protected"), so the identical rule was created again:
+           required check "All quality gates" (app 15368), enforce_admins true, force pushes false, deletions false;
+           GET /branches/main -> protected true, enforcement_level "everyone".
+  Enforcement test on a throwaway branch "protection-probe" with the identical rule, as administrator Swagger627:
+    push of PR #1 commit 0d5610b -> rejected: "GH006: Protected branch update failed ... Required status check
+      "All quality gates" is failing." (protected branch hook declined)
+    force-push of 4a94c62 -> rejected (GitHub reported the failing required check)
+    delete the branch -> rejected: "Cannot delete this branch"
+    probe rule removed and probe branch deleted afterwards; main unchanged (0ff9f10 at that time)
+  PR #1 marked ready for the check: mergeStateStatus BLOCKED, mergeable_state "blocked"; returned to draft.
+
 Not claimed: that nobody saw or copied the repository while it was public. The counters above are GitHub's and may
 lag; anything fetched in that window may persist outside GitHub. History was not rewritten.

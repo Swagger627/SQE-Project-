@@ -60,7 +60,7 @@ python tests/team/api/generate_cases.py   # regenerate EP/BVA cases from the foc
 ./scripts/whitebox.ps1 down   # remove the throwaway test database and SonarQube
 ./scripts/browser.ps1 test -Desktop   # Playwright use cases, usability, accessibility on the real desktop (screenshots)
 ./scripts/browser.ps1 lighthouse      # Lighthouse audits of the W1/W2 screens
-./scripts/whitebox.ps1 patched  # patched application: pinned Weblate + patches/weblate/*.patch (after PR #10)
+./scripts/whitebox.ps1 patched  # patched application: pinned Weblate + patches/weblate/*.patch (DC-02 fix)
 bash scripts/ci/ci.sh whitebox   # the CI jobs on any Linux Docker host (image | whitebox | mutation <s> <n> <N> | patched)
 ./scripts/switch-student.ps1 2 # select the student doing the work (1, 2 or 3; docs/environment.md section 9)
 python scripts/verify_upstream.py --online   # check upstream/weblate is unmodified
