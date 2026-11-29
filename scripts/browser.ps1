@@ -49,7 +49,10 @@ if ($LASTEXITCODE -ne 0) {
     if ($LASTEXITCODE -ne 0) { throw 'browser image build failed' }
 }
 New-Item -ItemType Directory -Force (Join-Path $repo 'out/browser') | Out-Null
-$common = @('run', '--rm', '--network', 'sqe-weblate_default', '--shm-size', '1g',
+# mount point of the tmpfs below: the suite is mounted read-only, so the folder must exist before the container starts
+# (on a fresh checkout, e.g. in CI, the git-ignored node_modules folder does not exist yet)
+New-Item -ItemType Directory -Force (Join-Path $repo 'tests/team/browser/node_modules') | Out-Null
+$common =@('run', '--rm', '--network', 'sqe-weblate_default', '--shm-size', '1g',
     '-v', "${repo}/tests/team/browser:/opt/sqe/suite:ro", '--tmpfs', '/opt/sqe/suite/node_modules', '-v', "${repo}/out:/work/out",
     '-v', "${repo}/local/sqe-accounts.env:/secrets/sqe-accounts.env:ro", '-v', "${repo}:/work/repo:ro",
     '-e', 'SQE_WEBLATE_URL=http://weblate:8080', '-e', "SQE_A11Y_LABEL=$env:SQE_A11Y_LABEL", '-e', "SQE_PROXY=$env:SQE_PROXY",
