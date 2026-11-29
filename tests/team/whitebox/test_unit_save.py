@@ -23,7 +23,7 @@ from weblate.utils.state import (
     STATE_TRANSLATED,
 )
 
-from sqe_base import SQETestCase
+from sqe_base import DC02_FIXED, SQETestCase
 
 STALE = ('The review state of this string has changed from Waiting for review to Needs editing while you were editing it. '
          'Reload the editor and review your changes before saving.')
@@ -154,11 +154,11 @@ class F09Translate(SQETestCase):
     def test_read_only_state_original_state(self):
         # translate() skips `original_state = state` for STATE_READONLY (L3380-3383, used by the read-only add-on),
         # but save_backend() then sets original_state = state unconditionally (L2644). Observed result: both 100.
-        # Recorded as defect candidate DC-02 for triage (test-basis.md); this test documents current behaviour.
+        # Defect DC-02 (test_dc02.py). Pinned release: both 100. Patched application (DC-02 fixed): the earlier 20 is kept.
         unit = self.set_unit(self.unit(), 'Ahoj\n', STATE_TRANSLATED)
         unit.translate(self.translator, 'Ahoj\n', STATE_READONLY)
         stored = fresh(unit)
-        assert (stored.state, stored.original_state) == (STATE_READONLY, STATE_READONLY)
+        assert (stored.state, stored.original_state) == (STATE_READONLY, STATE_TRANSLATED if DC02_FIXED else STATE_READONLY)
         # On an unchanged save, save_backend returns before L2644, so the preserved value is visible in memory:
         unit = self.set_unit(self.unit(), 'Ahoj\n', STATE_READONLY)
         Unit.objects.filter(pk=unit.pk).update(original_state=STATE_TRANSLATED)

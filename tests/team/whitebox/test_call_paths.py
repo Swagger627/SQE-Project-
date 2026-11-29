@@ -24,10 +24,14 @@ from weblate.utils.state import STATE_APPROVED, STATE_FUZZY, STATE_TRANSLATED
 from sqe_base import SQETestCase
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', '..', 'scripts'))
-from source_inventory import FUNCTIONS, ROOT, find  # noqa: E402
+import weblate  # noqa: E402
+from source_inventory import FUNCTIONS, find  # noqa: E402
 
 OUT = os.path.join(os.environ.get('SQE_OUT', 'out/whitebox'), 'call_paths.json')
-WEBLATE = os.path.realpath(ROOT)
+# the Weblate package actually imported: upstream/weblate/weblate for the pinned release, or the patched copy
+# (tests/team/whitebox/run_patched.sh), whose patches keep every line number
+WEBLATE = os.path.dirname(os.path.realpath(weblate.__file__))
+ROOT = WEBLATE
 
 
 def inventory_index():
