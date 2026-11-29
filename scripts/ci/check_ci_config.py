@@ -18,7 +18,7 @@ import sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 HATCHES = [r'continue-on-error', r'\|\|\s*true\b', r'\|\|\s*:(\s|$)', r'\|\|\s*exit\s+0\b', r'\bset\s+\+e\b']
 # every file the workflow executes (shell scripts, Python gates, test-container scripts)
-PIPELINE = ['.github/workflows/*.yml', 'scripts/ci/*.sh', 'scripts/ci/*.py', 'tests/team/mutation/run_shard.sh',
+PIPELINE = ['.github/workflows/*.yml', 'scripts/ci/*.sh', 'scripts/ci/*.py', 'tests/team/mutation/run_shard.sh', 'tests/team/whitebox/run_patched.sh',
             'tests/team/mutation/shard.py', 'tests/team/mutation/mutation_gate.py', 'tests/team/sonar/ci_gate.py',
             'tests/team/whitebox/function_coverage.py']
 IMAGES = ['.github/workflows/*.yml', 'scripts/ci/*.sh', 'deploy/weblate/docker-compose.yml', 'docker/*/Dockerfile',
